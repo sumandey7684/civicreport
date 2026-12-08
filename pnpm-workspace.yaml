@@ -1,0 +1,17 @@
+# Root workspace config for pnpm 12+ (settings moved here from package.json).
+#
+# Force ethereumjs-abi onto the npm registry so it is not a git exotic subdependency.
+# Cause: eth-sig-util@1.4.2 (via @walletconnect/web3-provider → web3-provider-engine)
+# declares "git+https://github.com/ethereumjs/ethereumjs-abi.git".
+# ethereumjs-abi@0.6.8 is published on the npm registry with matching version + integrity.
+overrides:
+  ethereumjs-abi: 0.6.8
+
+# Explicitly allow only the packages whose lifecycle scripts this project needs.
+# Keeps blockExoticSubdeps / ignored-builds security enabled for everything else.
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  keccak: true
+  secp256k1: true
+  protobufjs: true
