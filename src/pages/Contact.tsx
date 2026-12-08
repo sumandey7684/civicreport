@@ -9,17 +9,58 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-/** Contact methods already published in the site Footer — not invented here. */
-const CONTACT_METHODS = [
+/** Official BMC contacts supplied for this page — not invented. */
+const BMC_ADDRESS =
+  "Bhubaneswar Municipal Corporation, BMC - ICOMC Tower, Unit-IX, In front of Satya Nagar Kali Temple on Janpath, Bhubaneswar- 751022, Odisha, India.";
+
+const BMC_CHANNELS = [
   {
-    label: "Email",
-    value: "support@civicreport.gov.in",
-    href: "mailto:support@civicreport.gov.in",
+    label: "Info email",
+    value: "info@bmc.gov.in",
+    href: "mailto:info@bmc.gov.in",
   },
   {
-    label: "Phone",
-    value: "+91 77352 48493",
-    href: "tel:+917735248493",
+    label: "Grievance email",
+    value: "grievance@bmc.gov.in",
+    href: "mailto:grievance@bmc.gov.in",
+  },
+  {
+    label: "WhatsApp",
+    value: "8280282000",
+    href: "https://wa.me/918280282000",
+  },
+  {
+    label: "Helpline",
+    value: "1929",
+    href: "tel:1929",
+  },
+  {
+    label: "Website",
+    value: "www.bmc.gov.in",
+    href: "http://www.bmc.gov.in",
+  },
+] as const;
+
+const BMC_OFFICERS = [
+  {
+    role: "Commissioner",
+    value: "91-674-2431403 (O)",
+    href: "tel:+916742431403",
+  },
+  {
+    role: "Addl. Commissioner",
+    value: "91-674-2431547 (O)",
+    href: "tel:+916742431547",
+  },
+  {
+    role: "OIC Grievance",
+    value: "91-674-2431402 (O)",
+    href: "tel:+916742431402",
+  },
+  {
+    role: "Complaint diary",
+    value: "At BMC Office",
+    href: null,
   },
 ] as const;
 
@@ -148,7 +189,7 @@ const Contact = () => {
           title: "Message not sent",
           description:
             data.error ||
-            "The contact service did not accept the message. Try again later or use email.",
+            "The contact service did not accept the message. Try again later or use a BMC channel below.",
           variant: "destructive",
         });
       }
@@ -156,7 +197,7 @@ const Contact = () => {
       toast({
         title: "Message not sent",
         description:
-          "Could not reach the contact service. Use the email or phone listed on this page, or try again when the service is available.",
+          "Could not reach the contact service. Use the BMC email, helpline, or WhatsApp listed on this page.",
         variant: "destructive",
       });
     } finally {
@@ -183,7 +224,6 @@ const Contact = () => {
             </button>
 
             <div className="mt-6 grid gap-12 lg:grid-cols-12 lg:gap-16">
-              {/* Intro + verified contact methods */}
               <div className="lg:col-span-5">
                 <p className="text-xs font-medium text-muted-foreground">
                   Contact
@@ -195,48 +235,96 @@ const Contact = () => {
                   Contact us
                 </h1>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
-                  Questions about reporting, the map, or your account can go
-                  here. Use the form when the contact service is running, or
-                  reach the project through the details below.
+                  Use the form for CivicReport platform questions. For municipal
+                  grievances and civic services in Bhubaneswar, use the official
+                  BMC channels listed below.
                 </p>
 
-                <dl className="mt-10 divide-y divide-border border-y border-border">
-                  {CONTACT_METHODS.map((method) => (
-                    <div
-                      key={method.label}
-                      className="grid gap-1 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
-                    >
-                      <dt className="text-sm text-muted-foreground sm:col-span-3">
-                        {method.label}
-                      </dt>
-                      <dd className="sm:col-span-9">
-                        <a
-                          href={method.href}
-                          className="text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                <div className="mt-10 space-y-8">
+                  <div>
+                    <h2 className="text-xs font-medium text-muted-foreground">
+                      Bhubaneswar Municipal Corporation
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-foreground">
+                      {BMC_ADDRESS}
+                    </p>
+                  </div>
+
+                  <dl className="divide-y divide-border border-y border-border">
+                    {BMC_CHANNELS.map((channel) => (
+                      <div
+                        key={channel.label}
+                        className="grid gap-1 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                      >
+                        <dt className="text-sm text-muted-foreground sm:col-span-4">
+                          {channel.label}
+                        </dt>
+                        <dd className="sm:col-span-8">
+                          <a
+                            href={channel.href}
+                            target={
+                              channel.href.startsWith("http")
+                                ? "_blank"
+                                : undefined
+                            }
+                            rel={
+                              channel.href.startsWith("http")
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            className="text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            {channel.value}
+                          </a>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div>
+                    <h2 className="text-xs font-medium text-muted-foreground">
+                      Officers
+                    </h2>
+                    <dl className="mt-3 divide-y divide-border border-y border-border">
+                      {BMC_OFFICERS.map((officer) => (
+                        <div
+                          key={officer.role}
+                          className="grid gap-1 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-4"
                         >
-                          {method.value}
-                        </a>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                  CivicReport is an academic civic-tech project. The contacts
-                  above are project support channels, not a government office
-                  desk.
-                </p>
+                          <dt className="text-sm text-muted-foreground sm:col-span-5">
+                            {officer.role}
+                          </dt>
+                          <dd className="sm:col-span-7">
+                            {officer.href ? (
+                              <a
+                                href={officer.href}
+                                className="text-sm font-medium tabular-nums text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                {officer.value}
+                              </a>
+                            ) : (
+                              <span className="text-sm text-foreground">
+                                {officer.value}
+                              </span>
+                            )}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
               </div>
 
-              {/* Form */}
               <div className="lg:col-span-7">
                 <div className="rounded-md border border-border bg-background p-5 sm:p-8">
                   <h2 className="text-lg font-medium tracking-tight text-foreground">
                     Send a message
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Messages are delivered only when the contact service accepts
-                    them. If sending fails, use email or phone instead.
+                    For CivicReport account or platform help. Municipal
+                    complaints are better directed to BMC email, helpline 1929,
+                    or WhatsApp. Messages here are delivered only when the
+                    contact service accepts them.
                   </p>
 
                   <form
