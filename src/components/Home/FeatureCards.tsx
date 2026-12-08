@@ -20,7 +20,7 @@ const features = [
     icon: Camera,
     title: "Smart Issue Reporting",
     description:
-      "Capture and report civic issues with AI-powered categorization and location detection.",
+      "Capture and report civic issues with photo uploads, issue categorization, and location detection.",
     badge: "Mobile-First",
   },
   {
@@ -53,9 +53,9 @@ const features = [
   },
   {
     icon: Shield,
-    title: "Government Grade Security",
+    title: "Data Privacy & Security",
     description:
-      "Enterprise-level security with data privacy compliance for government use.",
+      "Protects reports and account data with privacy-minded access controls for civic use.",
     badge: "Secure",
   },
 ];

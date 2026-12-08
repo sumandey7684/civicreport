@@ -6,11 +6,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 
 export const CTA = () => {
-  const navigate = useNavigate();
-
   return (
     <section
       className="border-t border-border bg-background py-16 sm:py-20 lg:py-24"
@@ -44,7 +41,6 @@ export const CTA = () => {
             <Button
               size="lg"
               className="btn-civic-primary h-11 px-6 text-base"
-              onClick={() => navigate("/report")}
               aria-label="Report Your First Issue"
             >
               <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
@@ -73,7 +69,7 @@ export const CTA = () => {
             {[
               {
                 icon: Shield,
-                title: "Government Verified",
+                title: "Privacy focused",
                 description:
                   "Designed for civic use with privacy and secure access practices in mind.",
               },
