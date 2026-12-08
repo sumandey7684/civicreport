@@ -1,49 +1,15 @@
-/* Hero-only surfaces — keeps chrome quiet and type readable over video */
+/* Hero composition — quiet foundation; richness lives in HeroVisual */
 
 .hero-section {
   isolation: isolate;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    hsl(var(--background) / 0.72) 0%,
-    hsl(var(--background) / 0.88) 55%,
-    hsl(var(--background) / 0.96) 100%
-  );
-}
-
-.dark .hero-overlay {
-  background: linear-gradient(
-    180deg,
-    hsl(var(--background) / 0.78) 0%,
-    hsl(var(--background) / 0.9) 55%,
-    hsl(var(--background) / 0.96) 100%
-  );
-}
-
-.hero-role-card {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.hero-role-card:focus-within {
-  border-color: hsl(var(--ring));
-}
-
-/* Keep mobile report FAB clear of the global chat control */
-.hero-mobile-fab {
-  bottom: 5.5rem !important;
-  right: 1.25rem !important;
-  box-shadow: var(--shadow-elevated) !important;
+  min-height: calc(100svh - 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 @media (min-width: 640px) {
-  .hero-mobile-fab {
-    bottom: 6rem !important;
-    right: 1.5rem !important;
+  .hero-section {
+    min-height: calc(100svh - 4rem);
   }
 }
