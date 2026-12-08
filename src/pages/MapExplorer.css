@@ -1,0 +1,76 @@
+/* Map Explorer — quiet chrome; map stays the bright surface */
+
+.map-explorer-canvas .leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: hsl(var(--muted));
+  font-family: inherit;
+}
+
+.map-explorer-canvas .leaflet-control-zoom a {
+  color: hsl(var(--foreground)) !important;
+  background: hsl(var(--background)) !important;
+  border-color: hsl(var(--border)) !important;
+  border-radius: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+}
+
+.map-explorer-canvas .leaflet-control-zoom a:hover {
+  background: hsl(var(--muted)) !important;
+}
+
+.map-explorer-canvas .leaflet-control-attribution {
+  background: hsl(var(--background) / 0.9) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 10px !important;
+  border: 0 !important;
+}
+
+.map-explorer-canvas .leaflet-popup-content-wrapper {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  box-shadow: none;
+  padding: 0;
+}
+
+.map-explorer-canvas .leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.map-explorer-canvas .leaflet-popup-tip {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: none;
+}
+
+.map-explorer-canvas .leaflet-popup-close-button {
+  color: hsl(var(--muted-foreground)) !important;
+  padding: 6px 8px 0 0 !important;
+}
+
+.civic-ward-marker {
+  background: transparent;
+  border: 0;
+}
+
+.civic-ward-marker-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--background));
+  box-shadow: 0 0 0 1px hsl(var(--border));
+}
+
+.civic-ward-marker.is-selected .civic-ward-marker-dot {
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 0 2px hsl(var(--primary));
+}
