@@ -1,248 +1,391 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Header } from "@/components/Layout/Header";
 import { Footer } from "@/components/Layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Mail, Phone, MapPin, Clock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
+
+/** Contact methods already published in the site Footer — not invented here. */
+const CONTACT_METHODS = [
+  {
+    label: "Email",
+    value: "support@civicreport.gov.in",
+    href: "mailto:support@civicreport.gov.in",
+  },
+  {
+    label: "Phone",
+    value: "+91 77352 48493",
+    href: "tel:+917735248493",
+  },
+] as const;
+
+type FormState = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+type FieldErrors = Partial<Record<keyof FormState, string>>;
+
+const INITIAL_FORM: FormState = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Existing contact API on the Express server (port 5000). */
+const CONTACT_ENDPOINT = "http://localhost:5000/api/contact";
+
+function validate(form: FormState): FieldErrors {
+  const errors: FieldErrors = {};
+  if (!form.name.trim()) errors.name = "Enter your name.";
+  if (!form.email.trim()) {
+    errors.email = "Enter your email.";
+  } else if (!EMAIL_PATTERN.test(form.email.trim())) {
+    errors.email = "Enter a valid email address.";
+  }
+  if (!form.subject.trim()) errors.subject = "Enter a subject.";
+  if (!form.message.trim()) {
+    errors.message = "Enter a message.";
+  } else if (form.message.trim().length < 10) {
+    errors.message = "Message should be at least 10 characters.";
+  }
+  return errors;
+}
 
 const Contact = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState<FormState>(INITIAL_FORM);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>(
+    {}
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      const res = await fetch("http://localhost:5000/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        toast({
-          title: "Message sent successfully!",
-          description: "We'll get back to you within 24 hours.",
-        });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        toast({
-          title: "Failed to send message",
-          description: data.error || "Please try again later.",
-          variant: "destructive"
-        });
-      }
-    } catch (err: any) {
-      toast({
-        title: "Failed to send message",
-        description: err.message || "Please try again later.",
-        variant: "destructive"
+  const updateField = (field: keyof FormState, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (touched[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        const fieldError = validate({ ...formData, [field]: value })[field];
+        if (fieldError) next[field] = fieldError;
+        else delete next[field];
+        return next;
       });
     }
-    setIsSubmitting(false);
+  };
+
+  const markTouched = (field: keyof FormState) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      const fieldError = validate(formData)[field];
+      if (fieldError) next[field] = fieldError;
+      else delete next[field];
+      return next;
+    });
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const nextErrors = validate(formData);
+    setErrors(nextErrors);
+    setTouched({
+      name: true,
+      email: true,
+      subject: true,
+      message: true,
+    });
+    if (Object.keys(nextErrors).length > 0) {
+      toast({
+        title: "Check the form",
+        description: "Fix the highlighted fields before sending.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+        }),
+      });
+
+      let data: { success?: boolean; error?: string } = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      if (res.ok && data.success) {
+        toast({
+          title: "Message sent",
+          description:
+            "Your message reached the contact service. A reply will use the email you provided.",
+        });
+        setFormData(INITIAL_FORM);
+        setErrors({});
+        setTouched({});
+      } else {
+        toast({
+          title: "Message not sent",
+          description:
+            data.error ||
+            "The contact service did not accept the message. Try again later or use email.",
+          variant: "destructive",
+        });
+      }
+    } catch {
+      toast({
+        title: "Message not sent",
+        description:
+          "Could not reach the contact service. Use the email or phone listed on this page, or try again when the service is available.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-  <div className="min-h-screen bg-white text-black dark:bg-dark-blue-gradient dark:text-white">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
-      
-      <main className="pt-20 pb-12">
-        <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-4 mb-6"
-            >
-              <Button
-                variant="outline"
-                onClick={() => navigate('/')}
-                className="btn-framer-ghost"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
-              </Button>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-4">
-                Contact Us
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl">
-                Get in touch with our team. We're here to help you with any questions about the platform or civic issues.
-              </p>
-            </motion.div>
-          </div>
-        </section>
 
-        <section className="py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="space-y-8"
-              >
-                <div>
-                  <h2 className="text-3xl font-bold mb-6">Get in Touch</h2>
-                  <p className="text-muted-foreground text-lg">
-                    Have questions about reporting issues, using the platform, or need technical support? 
-                    We're here to help you make the most of CivicReport.
+      <main className="flex-1">
+        <section
+          className="border-b border-border"
+          aria-labelledby="contact-heading"
+        >
+          <div className="container mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Back to home
+            </button>
+
+            <div className="mt-6 grid gap-12 lg:grid-cols-12 lg:gap-16">
+              {/* Intro + verified contact methods */}
+              <div className="lg:col-span-5">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Contact
+                </p>
+                <h1
+                  id="contact-heading"
+                  className="mt-3 max-w-md text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                >
+                  Contact us
+                </h1>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                  Questions about reporting, the map, or your account can go
+                  here. Use the form when the contact service is running, or
+                  reach the project through the details below.
+                </p>
+
+                <dl className="mt-10 divide-y divide-border border-y border-border">
+                  {CONTACT_METHODS.map((method) => (
+                    <div
+                      key={method.label}
+                      className="grid gap-1 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                    >
+                      <dt className="text-sm text-muted-foreground sm:col-span-3">
+                        {method.label}
+                      </dt>
+                      <dd className="sm:col-span-9">
+                        <a
+                          href={method.href}
+                          className="text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {method.value}
+                        </a>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                  CivicReport is an academic civic-tech project. The contacts
+                  above are project support channels, not a government office
+                  desk.
+                </p>
+              </div>
+
+              {/* Form */}
+              <div className="lg:col-span-7">
+                <div className="rounded-md border border-border bg-background p-5 sm:p-8">
+                  <h2 className="text-lg font-medium tracking-tight text-foreground">
+                    Send a message
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Messages are delivered only when the contact service accepts
+                    them. If sending fails, use email or phone instead.
                   </p>
-                </div>
 
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <Mail className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Email</h3>
-                      <p className="text-muted-foreground">support@civicreport.gov.in</p>
-                      <p className="text-muted-foreground">admin@civicreport.gov.in</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <Phone className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Phone</h3>
-                      <p className="text-muted-foreground">+91 674-123-4567</p>
-                      <p className="text-muted-foreground">Toll-free: 1800-XXX-XXXX</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <MapPin className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Address</h3>
-                      <p className="text-muted-foreground">
-                        Bhubaneswar Municipal Corporation<br />
-                        BMC Bhawan, Unit-III<br />
-                        Bhubaneswar, Odisha 751001
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <Clock className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Office Hours</h3>
-                      <p className="text-muted-foreground">
-                        Monday - Friday: 9:00 AM - 6:00 PM<br />
-                        Saturday: 9:00 AM - 1:00 PM<br />
-                        Sunday: Closed
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)]">
-                  <CardHeader>
-                    <CardTitle className="text-2xl">Send us a Message</CardTitle>
-                    <CardDescription>
-                      Fill out the form below and we'll get back to you as soon as possible.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                      <div className="grid md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium">Name</label>
-                          <Input
-                            placeholder="Your full name"
-                            value={formData.name}
-                            onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                            required
-                          />
-                        </div>
-                        
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium">Email</label>
-                          <Input
-                            type="email"
-                            placeholder="your.email@example.com"
-                            value={formData.email}
-                            onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                            required
-                          />
-                        </div>
-                      </div>
-
+                  <form
+                    onSubmit={handleSubmit}
+                    className="mt-8 space-y-5"
+                    noValidate
+                  >
+                    <div className="grid gap-5 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Subject</label>
+                        <Label htmlFor="contact-name">Name</Label>
                         <Input
-                          placeholder="What's this about?"
-                          value={formData.subject}
-                          onChange={(e) => setFormData(prev => ({ ...prev, subject: e.target.value }))}
-                          required
+                          id="contact-name"
+                          name="name"
+                          autoComplete="name"
+                          placeholder="Your name"
+                          value={formData.name}
+                          onChange={(e) => updateField("name", e.target.value)}
+                          onBlur={() => markTouched("name")}
+                          aria-invalid={!!errors.name}
+                          aria-describedby={
+                            errors.name ? "contact-name-error" : undefined
+                          }
+                          className={cn(
+                            "h-10 border-border bg-background shadow-none",
+                            errors.name && "border-destructive"
+                          )}
                         />
+                        {errors.name ? (
+                          <p
+                            id="contact-name-error"
+                            className="text-xs text-destructive"
+                            role="alert"
+                          >
+                            {errors.name}
+                          </p>
+                        ) : null}
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Message</label>
-                        <Textarea
-                          placeholder="Tell us more details..."
-                          value={formData.message}
-                          onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                          rows={5}
-                          required
+                        <Label htmlFor="contact-email">Email</Label>
+                        <Input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          autoComplete="email"
+                          placeholder="you@example.com"
+                          value={formData.email}
+                          onChange={(e) => updateField("email", e.target.value)}
+                          onBlur={() => markTouched("email")}
+                          aria-invalid={!!errors.email}
+                          aria-describedby={
+                            errors.email ? "contact-email-error" : undefined
+                          }
+                          className={cn(
+                            "h-10 border-border bg-background shadow-none",
+                            errors.email && "border-destructive"
+                          )}
                         />
+                        {errors.email ? (
+                          <p
+                            id="contact-email-error"
+                            className="text-xs text-destructive"
+                            role="alert"
+                          >
+                            {errors.email}
+                          </p>
+                        ) : null}
                       </div>
+                    </div>
 
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-subject">Subject</Label>
+                      <Input
+                        id="contact-subject"
+                        name="subject"
+                        placeholder="What is this about?"
+                        value={formData.subject}
+                        onChange={(e) => updateField("subject", e.target.value)}
+                        onBlur={() => markTouched("subject")}
+                        aria-invalid={!!errors.subject}
+                        aria-describedby={
+                          errors.subject ? "contact-subject-error" : undefined
+                        }
+                        className={cn(
+                          "h-10 border-border bg-background shadow-none",
+                          errors.subject && "border-destructive"
+                        )}
+                      />
+                      {errors.subject ? (
+                        <p
+                          id="contact-subject-error"
+                          className="text-xs text-destructive"
+                          role="alert"
+                        >
+                          {errors.subject}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="contact-message">Message</Label>
+                      <Textarea
+                        id="contact-message"
+                        name="message"
+                        placeholder="Share the details we need to help"
+                        value={formData.message}
+                        onChange={(e) => updateField("message", e.target.value)}
+                        onBlur={() => markTouched("message")}
+                        rows={6}
+                        aria-invalid={!!errors.message}
+                        aria-describedby={
+                          errors.message ? "contact-message-error" : undefined
+                        }
+                        className={cn(
+                          "resize-y border-border bg-background shadow-none",
+                          errors.message && "border-destructive"
+                        )}
+                      />
+                      {errors.message ? (
+                        <p
+                          id="contact-message-error"
+                          className="text-xs text-destructive"
+                          role="alert"
+                        >
+                          {errors.message}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                       <Button
                         type="submit"
-                        className="btn-framer-primary w-full"
                         disabled={isSubmitting}
+                        className="h-11 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
                       >
-                        {isSubmitting ? (
-                          <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
-                            Sending...
-                          </>
-                        ) : (
-                          'Send Message'
-                        )}
+                        {isSubmitting ? "Sending…" : "Send message"}
                       </Button>
-                    </form>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                      <p className="text-xs text-muted-foreground sm:max-w-xs sm:text-right">
+                        Requires the local contact service on port 5000.
+                      </p>
+                    </div>
+                  </form>
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );
