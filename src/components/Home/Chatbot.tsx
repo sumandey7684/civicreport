@@ -12,7 +12,7 @@ const FAQs: Array<{ q: RegExp; a: string }> = [
   { q: /contact|support|help/i, a: "You can reach the team via the Contact page. Provide a brief description and your email." },
   { q: /categories|types|what can i report/i, a: "You can report roads, streetlights, garbage, drainage, buildings, and other civic infrastructure issues." },
   { q: /photo|image|picture|upload/i, a: "Please upload clear images (JPEG/PNG/WebP). Avoid photos with faces for privacy. Max size is shown on the form." },
-  { q: /admin|dashboard/i, a: "Admins can track and manage all incoming reports in the Admin Dashboard." },
+  { q: /dashboard|account|my reports/i, a: "Open your Account or Dashboard to track the civic issues you have submitted." },
 ];
 
 function answerFromKnowledgeBase(message: string): string {

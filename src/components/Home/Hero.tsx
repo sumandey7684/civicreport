@@ -6,7 +6,6 @@ import {
   Camera,
   MapPin,
   Users,
-  Shield,
   CheckCircle,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -83,9 +82,9 @@ export const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Role selection — subordinate to primary path */}
+          {/* Citizen portal — subordinate to primary path */}
           <motion.div
-            className="grid gap-4 sm:grid-cols-2 lg:col-span-6"
+            className="lg:col-span-6"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.4, ease: "easeOut" }}
@@ -123,42 +122,6 @@ export const Hero = () => {
                 aria-label="Continue as Citizen"
               >
                 Continue as Citizen
-              </Button>
-            </div>
-
-            <div
-              className="hero-role-card rounded-lg border border-border bg-card/95 p-5 shadow-[var(--shadow-card)] backdrop-blur-sm"
-              role="region"
-              aria-label="Admin Dashboard"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-secondary/10">
-                <Shield className="h-5 w-5 text-secondary" aria-hidden="true" />
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Admin Dashboard
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <CheckCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
-                    aria-hidden="true"
-                  />
-                  <span>View and manage all reported issues</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
-                    aria-hidden="true"
-                  />
-                  <span>Track resolution progress and analytics</span>
-                </li>
-              </ul>
-              <Button
-                className="mt-5 h-10 w-full bg-secondary text-secondary-foreground hover:bg-secondary/90"
-                onClick={() => navigate("/admin")}
-                aria-label="Continue as Admin"
-              >
-                Continue as Admin
               </Button>
             </div>
           </motion.div>
