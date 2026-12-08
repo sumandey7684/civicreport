@@ -1,130 +1,119 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Camera,
-  MapPin,
-  Bell,
-  Users,
-  BarChart3,
-  Shield,
-} from "lucide-react";
-import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
-const features = [
+type Capability = {
+  title: string;
+  description: string;
+  href?: string;
+  actionLabel?: string;
+};
+
+/**
+ * Capabilities grounded in existing product surfaces only.
+ * Routes: /report, /map, /account, /privacy-policy.
+ */
+const capabilities: Capability[] = [
   {
-    icon: Camera,
-    title: "Smart Issue Reporting",
+    title: "Issue reporting",
     description:
-      "Capture and report civic issues with photo uploads, issue categorization, and location detection.",
-    badge: "Mobile-First",
+      "File a civic problem with a photo, category, and location so the record starts with evidence.",
+    href: "/report",
+    actionLabel: "Report an issue",
   },
   {
-    icon: MapPin,
-    title: "Interactive Map Explorer",
+    title: "Map explorer",
     description:
-      "Visualize community issues on an interactive map with real-time status updates.",
-    badge: "Real-time",
+      "Browse reported issues by ward and area to see what is already on record nearby.",
+    href: "/map",
+    actionLabel: "Open the map",
   },
   {
-    icon: Bell,
-    title: "Smart Notifications",
+    title: "Report tracking",
     description:
-      "Get instant updates on your reported issues and community developments.",
-    badge: "Instant",
+      "Return to your account to follow the civic issues you submitted and their current status.",
+    href: "/account",
+    actionLabel: "View account",
   },
   {
-    icon: BarChart3,
-    title: "Progress Insights",
+    title: "Status updates",
     description:
-      "Track resolution times, issue trends, and community engagement metrics.",
-    badge: "Insights",
+      "Receive notices when a report moves forward so progress does not disappear after filing.",
   },
   {
-    icon: Users,
-    title: "Community Engagement",
+    title: "Privacy and access",
     description:
-      "Collaborate with fellow citizens and earn civic engagement badges.",
-    badge: "Social",
-  },
-  {
-    icon: Shield,
-    title: "Data Privacy & Security",
-    description:
-      "Protects reports and account data with privacy-minded access controls for civic use.",
-    badge: "Secure",
+      "Protected routes and a published privacy policy keep reporting behind authenticated access where required.",
+    href: "/privacy-policy",
+    actionLabel: "Read privacy policy",
   },
 ];
 
 export const FeatureCards = () => {
+  const navigate = useNavigate();
+
   return (
     <section
       className="border-t border-border bg-background py-16 sm:py-20 lg:py-24"
       aria-labelledby="features-heading"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"
-        >
-          <p className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Platform features
-          </p>
-          <h2
-            id="features-heading"
-            className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-          >
-            Built for modern civic engagement
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Comprehensive tools designed for citizens to report issues and
-            follow progress in their communities.
-          </p>
-        </motion.div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: index * 0.04, ease: "easeOut" }}
-              viewport={{ once: true }}
-              className="flex"
+        <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-12 lg:gap-12 lg:pb-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-medium text-muted-foreground">
+              Capabilities
+            </p>
+            <h2
+              id="features-heading"
+              className="mt-3 max-w-sm text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
             >
-              <Card className="card-civic flex h-full w-full flex-col border-border bg-card shadow-none transition-colors hover:border-primary/30">
-                <CardHeader className="space-y-4 pb-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-muted">
-                      <feature.icon
-                        className="h-5 w-5 text-primary"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <span className="rounded-md border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                      {feature.badge}
-                    </span>
-                  </div>
-                  <CardTitle className="text-lg font-semibold leading-snug text-foreground">
-                    {feature.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <CardDescription className="text-sm leading-relaxed text-muted-foreground">
-                    {feature.description}
-                  </CardDescription>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+              Tools for filing and following civic issues
+            </h2>
+          </div>
+          <div className="flex items-end lg:col-span-7">
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+              CivicReport covers the path from a photo-backed report to a public
+              map record and an account view you can check again later.
+            </p>
+          </div>
         </div>
+
+        <ol className="mt-2">
+          {capabilities.map((item, index) => (
+            <li
+              key={item.title}
+              className="grid gap-3 border-b border-border py-7 sm:grid-cols-12 sm:gap-6 sm:py-8"
+            >
+              <div className="sm:col-span-1">
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="sm:col-span-4">
+                <h3 className="text-base font-medium text-foreground sm:text-lg">
+                  {item.title}
+                </h3>
+              </div>
+
+              <div className="sm:col-span-5">
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.9375rem]">
+                  {item.description}
+                </p>
+              </div>
+
+              <div className="sm:col-span-2 sm:flex sm:justify-end sm:self-start">
+                {item.href && item.actionLabel ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate(item.href!)}
+                    className="text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {item.actionLabel}
+                  </button>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
