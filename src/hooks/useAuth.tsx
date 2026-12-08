@@ -23,7 +23,6 @@ interface AuthContextType {
   profile: Profile | null;
   session: string | null; // JWT token
   loading: boolean;
-  isAdmin: boolean;
   signOut: () => void;
   refreshUser: () => Promise<void>;
 }
@@ -103,14 +102,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     await fetchCurrentUser();
   };
 
-  const isAdmin = profile?.role === 'admin';
-
   const value: AuthContextType = {
     user,
     profile,
     session,
     loading,
-    isAdmin,
     signOut,
     refreshUser,
   };

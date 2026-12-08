@@ -27,7 +27,7 @@ const quickLinks = [
 const platformLinks = [
   { href: "tel:+917735248493", label: "Help Center" },
   { href: "#", label: "API Documentation" },
-  { href: "#", label: "Admin Portal" },
+  { href: "/account", label: "My Account" },
   { href: "tel:+917735248493", label: "Contact Support" },
 ];
 
@@ -121,9 +121,8 @@ export const Footer = () => {
               </span>
             </a>
             <p className="civic-footer-muted max-w-xs text-sm leading-relaxed">
-              A civic reporting platform for citizens and administrators to
-              document issues, track progress, and collaborate on local
-              improvements.
+              A civic reporting platform for citizens to document issues, track
+              progress, and collaborate on local improvements.
             </p>
 
             {/* Newsletter UI preserved; no backend subscription service yet */}

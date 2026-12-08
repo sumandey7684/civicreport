@@ -14,14 +14,12 @@ import ReportIssue from "./pages/ReportIssue";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
-import AdminDashboard from "./pages/AdminDashboard";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 import DashboardPage from "@/pages/Dashboard";
 import Account from "./pages/Account";
 import ResetPassword from "./pages/ResetPassword";
 import Chatbot from "@/components/Home/Chatbot";
-import AdminLogin from "./pages/AdminLogin";
 import SettingsPage from "./pages/SettingsPage";
 import VerifyIdentity from "./pages/VerifyIdentity";
 import Signup from "./pages/Signup";
@@ -52,10 +50,6 @@ const App: React.FC = () => (
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-
-            {/* Admin */}
-            <Route path="/admin" element={<ProtectedRoute requireAdmin><AdminDashboard /></ProtectedRoute>} />
-            <Route path="/admin-login" element={<AdminLogin />} />
 
             {/* Account / User */}
             <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />

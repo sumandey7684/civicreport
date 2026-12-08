@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 /**
  * Homepage impact areas — no fabricated platform-wide metrics.
- * Account/Admin dashboards own live counts from authenticated data.
+ * Account dashboards own live counts from authenticated data.
  * These cards describe outcomes the product is built to support.
  */
 const impactAreas = [
@@ -25,7 +25,7 @@ const impactAreas = [
     icon: Clock,
     label: "Resolution Time",
     description:
-      "Help administrators monitor how long issues take and where delays occur.",
+      "Help communities see how long issues take and where delays occur.",
     accent: "secondary" as const,
   },
   {
@@ -87,8 +87,8 @@ export const Stats = () => {
             Delivering results for communities
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            CivicReport is built around outcomes citizens and administrators can
-            follow — without presenting unverified headline figures here.
+            CivicReport is built around outcomes citizens can follow — without
+            presenting unverified headline figures here.
           </p>
         </motion.div>
 

@@ -39,10 +39,10 @@ const features = [
   },
   {
     icon: BarChart3,
-    title: "Analytics Dashboard",
+    title: "Progress Insights",
     description:
       "Track resolution times, issue trends, and community engagement metrics.",
-    badge: "Admin",
+    badge: "Insights",
   },
   {
     icon: Users,
@@ -84,8 +84,8 @@ export const FeatureCards = () => {
             Built for modern civic engagement
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Comprehensive tools designed for citizens, administrators, and
-            government officials to collaborate effectively.
+            Comprehensive tools designed for citizens to report issues and
+            follow progress in their communities.
           </p>
         </motion.div>
 
