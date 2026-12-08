@@ -1,19 +1,12 @@
 import React, { useState, useRef } from "react";
-import { Header } from "@/components/Layout/Header";
-import { Footer } from "@/components/Layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { ArrowLeft, Users, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { authApi } from "@/lib/api";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
+import { AuthFormShell } from "@/components/auth/AuthFormShell";
 
 // --- SIGNUP FORM TYPES & VALIDATORS ---
 type FormState = {
@@ -78,6 +71,7 @@ const signupValidators = {
 // --- MAIN COMPONENT ---
 const Login = () => {
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -257,508 +251,276 @@ const Login = () => {
     }
   };
 
-  // -------- SIGNUP FORM --------
+  // -------- SIGNUP FORM (embedded mode — behavior preserved) --------
   if (mode === "signup") {
     return (
-      <div className="min-h-screen bg-background flex flex-col">
-        <Header />
-        <main className="flex-1 flex items-center justify-center py-8 px-2">
-          <div className="w-full max-w-lg mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-            >
-              <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)]">
-                <CardHeader className="text-center space-y-2">
-                  <CardTitle className="text-3xl font-bold">Sign Up</CardTitle>
-                  <CardDescription>
-                    Create your CivicReport account
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {signupSuccess ? (
-                    <div className="text-center py-8">
-                      <div className="text-green-600 text-2xl font-semibold mb-2">
-                        Registration Successful!
-                      </div>
-                      <div className="text-muted-foreground mb-4">
-                        You can now log in to your account.
-                      </div>
-                      <Button
-                        className="btn-framer-primary w-full"
-                        onClick={() => {
-                          setMode("login");
-                          setSignupSuccess(false);
-                        }}
-                      >
-                        Go to Login
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        className="mt-2 w-full"
-                        onClick={() => {
-                          setSignupForm(initialForm);
-                          setSignupErrors({});
-                          setSignupTouched({});
-                          setSignupSuccess(false);
-                          setAadhaarMasked(false);
-                          aadhaarInputRef.current?.blur();
-                        }}
-                      >
-                        Register another account
-                      </Button>
-                    </div>
-                  ) : (
-                    <form
-                      onSubmit={handleSignupSubmit}
-                      className="space-y-5"
-                      autoComplete="off"
-                      aria-busy={signupSubmitting}
-                    >
-                      {/* Full Name */}
-                      <div>
-                        <label
-                          htmlFor="fullName"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Full Name
-                        </label>
-                        <Input
-                          id="fullName"
-                          name="fullName"
-                          type="text"
-                          placeholder="Enter your full name"
-                          value={signupForm.fullName}
-                          onChange={handleSignupChange}
-                          onBlur={handleSignupBlur}
-                          autoComplete="name"
-                          aria-invalid={!!signupErrors.fullName}
-                          aria-describedby="fullName-error"
-                          disabled={signupSubmitting}
-                          className={`transition-all ${
-                            signupErrors.fullName && signupTouched.fullName
-                              ? "border-red-500 focus:ring-red-400"
-                              : ""
-                          }`}
-                        />
-                        <div
-                          id="fullName-error"
-                          className={`text-xs text-red-600 mt-1 min-h-[18px] transition-all`}
-                          aria-live="polite"
-                        >
-                          {signupTouched.fullName && signupErrors.fullName}
-                        </div>
-                      </div>
-                      {/* Email */}
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Email Address
-                        </label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          placeholder="Enter your email"
-                          value={signupForm.email}
-                          onChange={handleSignupChange}
-                          onBlur={handleSignupBlur}
-                          autoComplete="email"
-                          aria-invalid={!!signupErrors.email}
-                          aria-describedby="email-error"
-                          disabled={signupSubmitting}
-                          className={`transition-all ${
-                            signupErrors.email && signupTouched.email
-                              ? "border-red-500 focus:ring-red-400"
-                              : ""
-                          }`}
-                        />
-                        <div
-                          id="email-error"
-                          className="text-xs text-red-600 mt-1 min-h-[18px] transition-all"
-                          aria-live="polite"
-                        >
-                          {signupTouched.email && signupErrors.email}
-                        </div>
-                      </div>
-                      {/* Phone */}
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Phone Number
-                        </label>
-                        <Input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          placeholder="e.g. 987-654-3210"
-                          value={signupForm.phone}
-                          onChange={handleSignupChange}
-                          onBlur={handleSignupBlur}
-                          autoComplete="tel"
-                          aria-invalid={!!signupErrors.phone}
-                          aria-describedby="phone-error"
-                          disabled={signupSubmitting}
-                          inputMode="numeric"
-                          pattern="\d{3}-\d{3}-\d{4}"
-                          className={`transition-all ${
-                            signupErrors.phone && signupTouched.phone
-                              ? "border-red-500 focus:ring-red-400"
-                              : ""
-                          }`}
-                        />
-                        <div
-                          id="phone-error"
-                          className="text-xs text-red-600 mt-1 min-h-[18px] transition-all"
-                          aria-live="polite"
-                        >
-                          {signupTouched.phone && signupErrors.phone}
-                        </div>
-                      </div>
-                      {/* Address */}
-                      <div>
-                        <label
-                          htmlFor="address"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Residential Address
-                        </label>
-                        <textarea
-                          id="address"
-                          name="address"
-                          placeholder="Enter your address"
-                          value={signupForm.address}
-                          onChange={handleSignupChange}
-                          onBlur={handleSignupBlur}
-                          autoComplete="street-address"
-                          aria-invalid={!!signupErrors.address}
-                          aria-describedby="address-error"
-                          disabled={signupSubmitting}
-                          className={`transition-all w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-                            signupErrors.address && signupTouched.address
-                              ? "border-red-500 focus:ring-red-400"
-                              : ""
-                          }`}
-                          rows={2}
-                          style={{ resize: "vertical" }}
-                        />
-                        <div
-                          id="address-error"
-                          className="text-xs text-red-600 mt-1 min-h-[18px] transition-all"
-                          aria-live="polite"
-                        >
-                          {signupTouched.address && signupErrors.address}
-                        </div>
-                      </div>
-                      {/* Aadhaar */}
-                      <div>
-                        <label
-                          htmlFor="aadhaar"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Aadhaar Card Number
-                        </label>
-                        <Input
-                          id="aadhaar"
-                          name="aadhaar"
-                          type={aadhaarMasked ? "password" : "text"}
-                          placeholder="12-digit Aadhaar number"
-                          value={
-                            !signupForm.aadhaar
-                              ? ""
-                              : aadhaarMasked
-                              ? "*".repeat(signupForm.aadhaar.length - 4) +
-                                signupForm.aadhaar.slice(-4)
-                              : signupForm.aadhaar
-                          }
-                          onChange={handleSignupChange}
-                          onBlur={() => {
-                            setSignupTouched((prev) => ({
-                              ...prev,
-                              aadhaar: true,
-                            }));
-                            setAadhaarMasked(true);
-                          }}
-                          onFocus={() => setAadhaarMasked(false)}
-                          autoComplete="off"
-                          aria-invalid={!!signupErrors.aadhaar}
-                          aria-describedby="aadhaar-error"
-                          disabled={signupSubmitting}
-                          inputMode="numeric"
-                          pattern="\d{12}"
-                          ref={aadhaarInputRef}
-                          className={`transition-all tracking-widest ${
-                            signupErrors.aadhaar && signupTouched.aadhaar
-                              ? "border-red-500 focus:ring-red-400"
-                              : ""
-                          }`}
-                          maxLength={12}
-                        />
-                        <div
-                          id="aadhaar-error"
-                          className="text-xs text-red-600 mt-1 min-h-[18px] transition-all"
-                          aria-live="polite"
-                        >
-                          {signupTouched.aadhaar && signupErrors.aadhaar}
-                        </div>
-                      </div>
-                      {/* Password */}
-                      <div>
-                        <label
-                          htmlFor="password"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Password
-                        </label>
-                        <div className="relative">
-                          <Input
-                            id="password"
-                            name="password"
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Create a password"
-                            value={signupForm.password}
-                            onChange={handleSignupChange}
-                            onBlur={handleSignupBlur}
-                            autoComplete="new-password"
-                            aria-invalid={!!signupErrors.password}
-                            aria-describedby="password-error"
-                            disabled={signupSubmitting}
-                            className={`transition-all pr-10 ${
-                              signupErrors.password && signupTouched.password
-                                ? "border-red-500 focus:ring-red-400"
-                                : ""
-                            }`}
-                          />
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            aria-label={
-                              showPassword ? "Hide password" : "Show password"
-                            }
-                            className="absolute right-2 top-2 h-6"
-                            onClick={() => setShowPassword((v) => !v)}
-                            tabIndex={-1}
-                            disabled={signupSubmitting}
-                          >
-                            {showPassword ? (
-                              <EyeOff className="h-4 w-4" />
-                            ) : (
-                              <Eye className="h-4 w-4" />
-                            )}
-                          </Button>
-                        </div>
-                      </div>
-                      {/* Confirm Password */}
-                      <div>
-                        <label
-                          htmlFor="confirmPassword"
-                          className="block text-sm font-medium text-foreground mb-1"
-                        >
-                          Confirm Password
-                        </label>
-                        <div className="relative">
-                          <Input
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            type={showConfirm ? "text" : "password"}
-                            placeholder="Re-enter your password"
-                            value={signupForm.confirmPassword}
-                            onChange={handleSignupChange}
-                            onBlur={handleSignupBlur}
-                            autoComplete="new-password"
-                            aria-invalid={!!signupErrors.confirmPassword}
-                            aria-describedby="confirmPassword-error"
-                            disabled={signupSubmitting}
-                            className={`transition-all pr-10 ${
-                              signupErrors.confirmPassword &&
-                              signupTouched.confirmPassword
-                                ? "border-red-500 focus:ring-red-400"
-                                : ""
-                            }`}
-                          />
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            aria-label={
-                              showConfirm ? "Hide password" : "Show password"
-                            }
-                            className="absolute right-2 top-2 h-6"
-                            onClick={() => setShowConfirm((v) => !v)}
-                            tabIndex={-1}
-                            disabled={signupSubmitting}
-                          >
-                            {showConfirm ? (
-                              <EyeOff className="h-4 w-4" />
-                            ) : (
-                              <Eye className="h-4 w-4" />
-                            )}
-                          </Button>
-                        </div>
-                        <div
-                          id="confirmPassword-error"
-                          className="text-xs text-red-600 mt-1 min-h-[18px] transition-all"
-                          aria-live="polite"
-                        >
-                          {signupTouched.confirmPassword &&
-                            signupErrors.confirmPassword}
-                        </div>
-                      </div>
-                      {/* Submit & Reset */}
-                      <div className="flex flex-col gap-2 mt-4">
-                        <Button
-                          type="submit"
-                          className="btn-framer-primary w-full"
-                          disabled={signupSubmitting || !isSignupValid()}
-                          aria-disabled={signupSubmitting || !isSignupValid()}
-                        >
-                          {signupSubmitting ? "Registering..." : "Sign Up"}
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          className="w-full"
-                          onClick={() => {
-                            setSignupForm(initialForm);
-                            setSignupErrors({});
-                            setSignupTouched({});
-                            setSignupSuccess(false);
-                            setAadhaarMasked(false);
-                            aadhaarInputRef.current?.blur();
-                          }}
-                          disabled={signupSubmitting}
-                        >
-                          Reset Form
-                        </Button>
-                      </div>
-                      {/* Already have account */}
-                      <div className="text-center mt-3">
-                        <span className="text-sm text-muted-foreground">
-                          Already have an account?{" "}
-                          <button
-                            type="button"
-                            className="text-primary hover:underline font-medium"
-                            onClick={() => setMode("login")}
-                            disabled={signupSubmitting}
-                          >
-                            Login
-                          </button>
-                        </span>
-                      </div>
-                    </form>
-                  )}
-                </CardContent>
-              </Card>
-              <Button
-                variant="outline"
-                className="mt-6 w-full btn-framer-ghost"
-                onClick={() => navigate("/")}
-                aria-label="Back to Home"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
-              </Button>
-            </motion.div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
-  // -------- LOGIN FORM --------
-  return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main className="pt-20 pb-12">
-        <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-4 mb-6"
-            >
-              <Button
-                variant="outline"
-                onClick={() => navigate("/")}
-                className="btn-framer-ghost"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
-              </Button>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-center"
-            >
-              <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-4">
-                Citizen Login
+      <AuthSplitLayout>
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: "easeOut" }}
+          className="mx-auto w-full max-w-lg"
+        >
+          <div className="rounded-lg border border-border bg-card p-6 shadow-[var(--shadow-card)] sm:p-8">
+            <div className="mb-6 space-y-1 text-center sm:text-left">
+              <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+                Sign Up
               </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Sign in to access your citizen account
+              <p className="text-sm text-muted-foreground">
+                Create your CivicReport account
               </p>
-            </motion.div>
-          </div>
-        </section>
+            </div>
 
-        <section className="py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-md">
-            <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)]">
-              <CardHeader className="text-center space-y-4">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                  <Users className="h-8 w-8 text-primary" />
+            {signupSuccess ? (
+              <div className="py-8 text-center">
+                <div className="mb-2 text-2xl font-semibold text-secondary">
+                  Registration Successful!
                 </div>
-                <CardTitle className="text-2xl">Welcome Back</CardTitle>
-                <CardDescription>
-                  Enter your credentials to access your citizen account
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form
-                  onSubmit={handleSubmit}
-                  className="space-y-6"
-                  aria-busy={loading}
+                <div className="mb-4 text-muted-foreground">
+                  You can now log in to your account.
+                </div>
+                <Button
+                  className="w-full"
+                  onClick={() => {
+                    setMode("login");
+                    setSignupSuccess(false);
+                  }}
                 >
+                  Go to Login
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="mt-2 w-full"
+                  onClick={() => {
+                    setSignupForm(initialForm);
+                    setSignupErrors({});
+                    setSignupTouched({});
+                    setSignupSuccess(false);
+                    setAadhaarMasked(false);
+                    aadhaarInputRef.current?.blur();
+                  }}
+                >
+                  Register another account
+                </Button>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSignupSubmit}
+                className="space-y-5"
+                autoComplete="off"
+                aria-busy={signupSubmitting}
+              >
+                <div>
+                  <label
+                    htmlFor="fullName"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Full Name
+                  </label>
                   <Input
-                    type="email"
-                    placeholder="Email"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        email: e.target.value,
-                      }))
-                    }
-                    required
-                    aria-label="Email"
-                    aria-invalid={!!error}
-                    disabled={loading}
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={signupForm.fullName}
+                    onChange={handleSignupChange}
+                    onBlur={handleSignupBlur}
+                    autoComplete="name"
+                    aria-invalid={!!signupErrors.fullName}
+                    aria-describedby="fullName-error"
+                    disabled={signupSubmitting}
+                    className={`transition-all ${
+                      signupErrors.fullName && signupTouched.fullName
+                        ? "border-red-500 focus:ring-red-400"
+                        : ""
+                    }`}
                   />
+                  <div
+                    id="fullName-error"
+                    className="mt-1 min-h-[18px] text-xs text-red-600 transition-all"
+                    aria-live="polite"
+                  >
+                    {signupTouched.fullName && signupErrors.fullName}
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Email Address
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    value={signupForm.email}
+                    onChange={handleSignupChange}
+                    onBlur={handleSignupBlur}
+                    autoComplete="email"
+                    aria-invalid={!!signupErrors.email}
+                    aria-describedby="email-error"
+                    disabled={signupSubmitting}
+                    className={`transition-all ${
+                      signupErrors.email && signupTouched.email
+                        ? "border-red-500 focus:ring-red-400"
+                        : ""
+                    }`}
+                  />
+                  <div
+                    id="email-error"
+                    className="mt-1 min-h-[18px] text-xs text-red-600 transition-all"
+                    aria-live="polite"
+                  >
+                    {signupTouched.email && signupErrors.email}
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Phone Number
+                  </label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="e.g. 987-654-3210"
+                    value={signupForm.phone}
+                    onChange={handleSignupChange}
+                    onBlur={handleSignupBlur}
+                    autoComplete="tel"
+                    aria-invalid={!!signupErrors.phone}
+                    aria-describedby="phone-error"
+                    disabled={signupSubmitting}
+                    inputMode="numeric"
+                    pattern="\d{3}-\d{3}-\d{4}"
+                    className={`transition-all ${
+                      signupErrors.phone && signupTouched.phone
+                        ? "border-red-500 focus:ring-red-400"
+                        : ""
+                    }`}
+                  />
+                  <div
+                    id="phone-error"
+                    className="mt-1 min-h-[18px] text-xs text-red-600 transition-all"
+                    aria-live="polite"
+                  >
+                    {signupTouched.phone && signupErrors.phone}
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="address"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Residential Address
+                  </label>
+                  <textarea
+                    id="address"
+                    name="address"
+                    placeholder="Enter your address"
+                    value={signupForm.address}
+                    onChange={handleSignupChange}
+                    onBlur={handleSignupBlur}
+                    autoComplete="street-address"
+                    aria-invalid={!!signupErrors.address}
+                    aria-describedby="address-error"
+                    disabled={signupSubmitting}
+                    className={`w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-all placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+                      signupErrors.address && signupTouched.address
+                        ? "border-red-500 focus:ring-red-400"
+                        : ""
+                    }`}
+                    rows={2}
+                    style={{ resize: "vertical" }}
+                  />
+                  <div
+                    id="address-error"
+                    className="mt-1 min-h-[18px] text-xs text-red-600 transition-all"
+                    aria-live="polite"
+                  >
+                    {signupTouched.address && signupErrors.address}
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="aadhaar"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Aadhaar Card Number
+                  </label>
+                  <Input
+                    id="aadhaar"
+                    name="aadhaar"
+                    type={aadhaarMasked ? "password" : "text"}
+                    placeholder="12-digit Aadhaar number"
+                    value={
+                      !signupForm.aadhaar
+                        ? ""
+                        : aadhaarMasked
+                        ? "*".repeat(signupForm.aadhaar.length - 4) +
+                          signupForm.aadhaar.slice(-4)
+                        : signupForm.aadhaar
+                    }
+                    onChange={handleSignupChange}
+                    onBlur={() => {
+                      setSignupTouched((prev) => ({
+                        ...prev,
+                        aadhaar: true,
+                      }));
+                      setAadhaarMasked(true);
+                    }}
+                    onFocus={() => setAadhaarMasked(false)}
+                    autoComplete="off"
+                    aria-invalid={!!signupErrors.aadhaar}
+                    aria-describedby="aadhaar-error"
+                    disabled={signupSubmitting}
+                    inputMode="numeric"
+                    pattern="\d{12}"
+                    ref={aadhaarInputRef}
+                    className={`tracking-widest transition-all ${
+                      signupErrors.aadhaar && signupTouched.aadhaar
+                        ? "border-red-500 focus:ring-red-400"
+                        : ""
+                    }`}
+                    maxLength={12}
+                  />
+                  <div
+                    id="aadhaar-error"
+                    className="mt-1 min-h-[18px] text-xs text-red-600 transition-all"
+                    aria-live="polite"
+                  >
+                    {signupTouched.aadhaar && signupErrors.aadhaar}
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Password
+                  </label>
                   <div className="relative">
                     <Input
+                      id="password"
+                      name="password"
                       type={showPassword ? "text" : "password"}
-                      placeholder="Password"
-                      value={formData.password}
-                      onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          password: e.target.value,
-                        }))
-                      }
-                      required
-                      aria-label="Password"
-                      aria-invalid={!!error}
-                      disabled={loading}
+                      placeholder="Create a password"
+                      value={signupForm.password}
+                      onChange={handleSignupChange}
+                      onBlur={handleSignupBlur}
+                      autoComplete="new-password"
+                      aria-invalid={!!signupErrors.password}
+                      aria-describedby="password-error"
+                      disabled={signupSubmitting}
+                      className={`pr-10 transition-all ${
+                        signupErrors.password && signupTouched.password
+                          ? "border-red-500 focus:ring-red-400"
+                          : ""
+                      }`}
                     />
                     <Button
                       type="button"
@@ -768,9 +530,9 @@ const Login = () => {
                         showPassword ? "Hide password" : "Show password"
                       }
                       className="absolute right-2 top-2 h-6"
-                      onClick={() => setShowPassword(!showPassword)}
+                      onClick={() => setShowPassword((v) => !v)}
                       tabIndex={-1}
-                      disabled={loading}
+                      disabled={signupSubmitting}
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -779,64 +541,254 @@ const Login = () => {
                       )}
                     </Button>
                   </div>
-
-                  {error && (
-                    <div
-                      className="text-red-600 text-sm text-center"
-                      role="alert"
-                      tabIndex={-1}
-                    >
-                      {error}
-                    </div>
-                  )}
-
-                  <div className="flex gap-2">
-                    <Button
-                      type="submit"
-                      className="btn-framer-primary w-full"
-                      disabled={loading}
-                    >
-                      {loading ? "Signing In..." : "Sign In"}
-                    </Button>
+                </div>
+                <div>
+                  <label
+                    htmlFor="confirmPassword"
+                    className="mb-1 block text-sm font-medium text-foreground"
+                  >
+                    Confirm Password
+                  </label>
+                  <div className="relative">
+                    <Input
+                      id="confirmPassword"
+                      name="confirmPassword"
+                      type={showConfirm ? "text" : "password"}
+                      placeholder="Re-enter your password"
+                      value={signupForm.confirmPassword}
+                      onChange={handleSignupChange}
+                      onBlur={handleSignupBlur}
+                      autoComplete="new-password"
+                      aria-invalid={!!signupErrors.confirmPassword}
+                      aria-describedby="confirmPassword-error"
+                      disabled={signupSubmitting}
+                      className={`pr-10 transition-all ${
+                        signupErrors.confirmPassword &&
+                        signupTouched.confirmPassword
+                          ? "border-red-500 focus:ring-red-400"
+                          : ""
+                      }`}
+                    />
                     <Button
                       type="button"
-                      className="btn-framer-outline w-full"
-                      onClick={() => navigate("/account")}
-                      disabled={loading}
+                      variant="ghost"
+                      size="sm"
+                      aria-label={
+                        showConfirm ? "Hide password" : "Show password"
+                      }
+                      className="absolute right-2 top-2 h-6"
+                      onClick={() => setShowConfirm((v) => !v)}
+                      tabIndex={-1}
+                      disabled={signupSubmitting}
                     >
-                      Account
+                      {showConfirm ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
                     </Button>
                   </div>
-
-                  <div className="text-center space-y-2">
-                    <p className="text-sm text-muted-foreground">
-                      Don't have an account?{" "}
-                      <button
-                        type="button"
-                        className="text-primary hover:underline font-medium"
-                        onClick={() => setMode("signup")}
-                        disabled={loading}
-                      >
-                        Sign up here
-                      </button>
-                    </p>
+                  <div
+                    id="confirmPassword-error"
+                    className="mt-1 min-h-[18px] text-xs text-red-600 transition-all"
+                    aria-live="polite"
+                  >
+                    {signupTouched.confirmPassword &&
+                      signupErrors.confirmPassword}
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-col gap-2">
+                  <Button
+                    type="submit"
+                    className="w-full"
+                    disabled={signupSubmitting || !isSignupValid()}
+                    aria-disabled={signupSubmitting || !isSignupValid()}
+                  >
+                    {signupSubmitting ? "Registering..." : "Sign Up"}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="w-full"
+                    onClick={() => {
+                      setSignupForm(initialForm);
+                      setSignupErrors({});
+                      setSignupTouched({});
+                      setSignupSuccess(false);
+                      setAadhaarMasked(false);
+                      aadhaarInputRef.current?.blur();
+                    }}
+                    disabled={signupSubmitting}
+                  >
+                    Reset Form
+                  </Button>
+                </div>
+                <div className="mt-3 text-center">
+                  <span className="text-sm text-muted-foreground">
+                    Already have an account?{" "}
                     <button
                       type="button"
-                      className="text-sm text-primary hover:underline"
-                      onClick={() => navigate("/reset-password")}
-                      disabled={loading}
+                      className="font-medium text-primary hover:underline"
+                      onClick={() => setMode("login")}
+                      disabled={signupSubmitting}
                     >
-                      Forgot your password?
+                      Login
                     </button>
-                  </div>
-                </form>
-              </CardContent>
-            </Card>
+                  </span>
+                </div>
+              </form>
+            )}
           </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+          <Button
+            variant="outline"
+            className="mt-6 w-full"
+            onClick={() => navigate("/")}
+            aria-label="Back to Home"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Home
+          </Button>
+        </motion.div>
+      </AuthSplitLayout>
+    );
+  }
+
+  // -------- LOGIN FORM --------
+  return (
+    <AuthSplitLayout>
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: "easeOut" }}
+      >
+        <AuthFormShell
+          title="Welcome back"
+          description="Sign in to your CivicReport citizen account to report issues and track progress."
+          footer={
+            <div className="space-y-3 text-center text-sm">
+              <p className="text-muted-foreground">
+                Don&apos;t have an account?{" "}
+                <button
+                  type="button"
+                  className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  onClick={() => setMode("signup")}
+                  disabled={loading}
+                >
+                  Sign up here
+                </button>
+              </p>
+              <button
+                type="button"
+                className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={() => navigate("/reset-password")}
+                disabled={loading}
+              >
+                Forgot your password?
+              </button>
+            </div>
+          }
+        >
+          <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading}>
+            <div className="space-y-2">
+              <label
+                htmlFor="login-email"
+                className="text-sm font-medium text-foreground"
+              >
+                Email
+              </label>
+              <Input
+                id="login-email"
+                type="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    email: e.target.value,
+                  }))
+                }
+                required
+                aria-label="Email"
+                aria-invalid={!!error}
+                disabled={loading}
+                autoComplete="email"
+                className="h-11"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="login-password"
+                className="text-sm font-medium text-foreground"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      password: e.target.value,
+                    }))
+                  }
+                  required
+                  aria-label="Password"
+                  aria-invalid={!!error}
+                  disabled={loading}
+                  autoComplete="current-password"
+                  className="h-11 pr-10"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-1.5 top-1.5 h-8 w-8 px-0"
+                  onClick={() => setShowPassword(!showPassword)}
+                  tabIndex={-1}
+                  disabled={loading}
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            {error && (
+              <div
+                className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-2 text-center text-sm text-destructive"
+                role="alert"
+                tabIndex={-1}
+              >
+                {error}
+              </div>
+            )}
+
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
+              <Button type="submit" className="h-11 w-full" disabled={loading}>
+                {loading ? "Signing In..." : "Sign In"}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 w-full"
+                onClick={() => navigate("/account")}
+                disabled={loading}
+              >
+                Account
+              </Button>
+            </div>
+          </form>
+        </AuthFormShell>
+      </motion.div>
+    </AuthSplitLayout>
   );
 };
 
