@@ -27,13 +27,13 @@ const LanguageSwitcher: React.FC = () => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="outline"
+          variant="ghost"
           size="icon"
-          className="h-9 w-9"
+          className="h-9 w-9 text-muted-foreground hover:text-foreground"
           aria-label={`Language: ${currentLanguage.name}`}
           title={currentLanguage.name}
         >
-          <Languages className="h-4 w-4" />
+          <Languages className="h-4 w-4" strokeWidth={1.5} />
           <span className="sr-only">{currentLanguage.short}</span>
         </Button>
       </DropdownMenuTrigger>

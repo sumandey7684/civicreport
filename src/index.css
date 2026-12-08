@@ -28,17 +28,21 @@
 
 @layer base {
   :root {
-    /* Civic Editorial — cool ink neutrals + government blue + eco green */
-    --background: 225 25% 97%;
-    --foreground: 222 20% 16%;
+    /*
+      Light foundation — pure white / neutral greys.
+      Blue = interactive accent only. Green = success/resolution only.
+      Values are HSL channels for Tailwind: hsl(var(--token))
+    */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 0 0% 9%; /* #171717 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 20% 16%;
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 0 0% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 20% 16%;
+    --popover-foreground: 0 0% 9%;
 
-    /* Government Blue — primary brand / accent */
+    /* Government Blue — primary actions / links / focus */
     --primary: 215 85% 45%;
     --primary-foreground: 0 0% 100%;
     --primary-soft: 215 85% 96%;
@@ -50,11 +54,11 @@
     --secondary-soft: 145 40% 95%;
     --secondary-hover: 145 55% 32%;
 
-    /* Neutral grays (cool-tinted) */
-    --muted: 225 16% 94%;
-    --muted-foreground: 220 10% 40%;
-    --accent: 225 16% 93%;
-    --accent-foreground: 222 20% 16%;
+    /* Neutral greys (no blue tint) */
+    --muted: 0 0% 96%; /* #F5F5F5 */
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
 
     /* Status */
     --success: 145 55% 38%;
@@ -65,27 +69,23 @@
     --destructive-foreground: 0 0% 100%;
 
     /* UI */
-    --border: 220 14% 88%;
-    --input: 225 16% 94%;
+    --border: 0 0% 90%;
+    --input: 0 0% 96%;
     --ring: 215 85% 45%;
 
-    /* Quiet surfaces — no hue-to-hue chrome gradients */
+    /* Quiet solid surfaces — no hue-to-hue chrome gradients */
     --gradient-civic: hsl(var(--primary));
-    --gradient-subtle: linear-gradient(
-      180deg,
-      hsl(var(--background)),
-      hsl(var(--muted))
-    );
+    --gradient-subtle: hsl(var(--muted));
     --gradient-hero: hsl(var(--primary));
     --gradient-card: hsl(var(--card));
     --gradient-glass: hsl(var(--background) / 0.92);
 
     /* Neutral shadows (no colored glow) */
-    --shadow-soft: 0 2px 8px -2px hsl(222 20% 16% / 0.08);
-    --shadow-card: 0 1px 3px hsl(222 20% 16% / 0.06);
-    --shadow-elevated: 0 8px 24px -8px hsl(222 20% 16% / 0.12);
-    --shadow-glow: 0 2px 8px -2px hsl(222 20% 16% / 0.08);
-    --shadow-inner: inset 0 1px 2px hsl(222 20% 16% / 0.04);
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.06);
+    --shadow-elevated: 0 8px 24px -8px hsl(0 0% 0% / 0.12);
+    --shadow-glow: 0 2px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-inner: inset 0 1px 2px hsl(0 0% 0% / 0.04);
 
     --blur-glass: blur(12px);
     --transition-smooth: color 0.2s ease, background-color 0.2s ease,
@@ -96,39 +96,43 @@
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-foreground: 0 0% 20%;
     --sidebar-primary: 215 85% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 90%;
     --sidebar-ring: 215 85% 45%;
   }
 
   .dark {
-    --background: 220 22% 8%;
-    --foreground: 220 15% 94%;
+    /*
+      Dark foundation — pure black / neutral dark surfaces.
+      No navy or blue-grey page chrome.
+    */
+    --background: 0 0% 0%; /* #000000 */
+    --foreground: 0 0% 96%; /* #F5F5F5 */
 
-    --card: 220 20% 11%;
-    --card-foreground: 220 15% 94%;
+    --card: 0 0% 4%; /* #0A0A0A */
+    --card-foreground: 0 0% 96%;
 
-    --popover: 220 20% 11%;
-    --popover-foreground: 220 15% 94%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 96%;
 
     --primary: 215 85% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 215 40% 16%;
+    --primary-soft: 215 40% 14%;
     --primary-hover: 215 85% 64%;
 
     --secondary: 145 50% 42%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-soft: 145 30% 14%;
+    --secondary-soft: 145 30% 12%;
     --secondary-hover: 145 50% 48%;
 
-    --muted: 220 18% 14%;
-    --muted-foreground: 220 10% 65%;
-    --accent: 220 18% 16%;
-    --accent-foreground: 220 15% 94%;
+    --muted: 0 0% 8%; /* #141414 */
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 8%;
+    --accent-foreground: 0 0% 96%;
 
     --success: 145 50% 42%;
     --success-foreground: 0 0% 100%;
@@ -137,25 +141,21 @@
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 16% 20%;
-    --input: 220 18% 16%;
+    --border: 0 0% 16%; /* #292929 */
+    --input: 0 0% 4%; /* #0A0A0A */
     --ring: 215 85% 58%;
 
     --gradient-civic: hsl(var(--primary));
-    --gradient-subtle: linear-gradient(
-      180deg,
-      hsl(var(--background)),
-      hsl(var(--muted))
-    );
+    --gradient-subtle: hsl(var(--muted));
     --gradient-hero: hsl(var(--primary));
     --gradient-card: hsl(var(--card));
     --gradient-glass: hsl(var(--background) / 0.85);
 
-    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.35);
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.45);
     --shadow-card: 0 1px 0 hsl(0 0% 100% / 0.04);
-    --shadow-elevated: 0 8px 24px -8px hsl(0 0% 0% / 0.45);
-    --shadow-glow: 0 2px 8px -2px hsl(0 0% 0% / 0.35);
-    --shadow-inner: inset 0 1px 2px hsl(0 0% 0% / 0.25);
+    --shadow-elevated: 0 8px 24px -8px hsl(0 0% 0% / 0.55);
+    --shadow-glow: 0 2px 8px -2px hsl(0 0% 0% / 0.45);
+    --shadow-inner: inset 0 1px 2px hsl(0 0% 0% / 0.35);
 
     --blur-glass: blur(12px);
     --transition-smooth: color 0.2s ease, background-color 0.2s ease,
@@ -163,13 +163,13 @@
     --transition-bounce: transform 0.2s ease;
     --transition-elastic: transform 0.2s ease;
 
-    --sidebar-background: 220 22% 8%;
-    --sidebar-foreground: 220 15% 94%;
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 96%;
     --sidebar-primary: 215 85% 58%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 18% 14%;
-    --sidebar-accent-foreground: 220 15% 94%;
-    --sidebar-border: 220 16% 20%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 16%;
     --sidebar-ring: 215 85% 58%;
   }
 }

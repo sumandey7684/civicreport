@@ -1,12 +1,15 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark" | "system";
+export type Theme = "light" | "dark";
 
 type ThemeProviderContextType = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  actualTheme: "light" | "dark";
+  /** Resolved theme applied to the document (same as `theme` — no system mode). */
+  actualTheme: Theme;
 };
+
+const STORAGE_KEY = "theme";
 
 const ThemeProviderContext = createContext<ThemeProviderContextType | undefined>(
   undefined
@@ -20,72 +23,72 @@ export function useTheme() {
   return context;
 }
 
+/**
+ * Resolve persisted preference.
+ * - Explicit light/dark are kept.
+ * - Legacy `system` migrates once to the OS preference at migration time.
+ * - Missing / unknown values default to light.
+ */
+export function resolveStoredTheme(
+  stored: string | null,
+  prefersDark = false
+): Theme {
+  if (stored === "light" || stored === "dark") return stored;
+  if (stored === "system") {
+    return prefersDark ? "dark" : "light";
+  }
+  return "light";
+}
+
+function applyThemeClass(theme: Theme) {
+  const root = window.document.documentElement;
+  root.classList.remove("light", "dark");
+  root.classList.add(theme);
+  root.style.colorScheme = theme;
+}
+
 interface ThemeProviderProps {
   children: React.ReactNode;
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as Theme) || "system";
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "light";
+
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+    const resolved = resolveStoredTheme(stored, prefersDark);
+
+    // Persist migration away from `system` (and normalize unknown values)
+    if (stored !== resolved) {
+      localStorage.setItem(STORAGE_KEY, resolved);
     }
-    return "system";
+
+    applyThemeClass(resolved);
+    return resolved;
   });
 
-  const [actualTheme, setActualTheme] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    const root = window.document.documentElement;
-    
-    const updateTheme = () => {
-      let resolvedTheme: "light" | "dark";
-      
-      if (theme === "system") {
-        resolvedTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-      } else {
-        resolvedTheme = theme;
-      }
-      
-      setActualTheme(resolvedTheme);
-      
-      // Remove existing theme classes
-      root.classList.remove("light", "dark");
-      // Add the resolved theme class
-      root.classList.add(resolvedTheme);
-      
-      // Update CSS custom properties for smooth transitions
-      root.style.setProperty("--theme-transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)");
-    };
-
-    updateTheme();
-    
-    // Listen for system theme changes when in system mode
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () => {
-      if (theme === "system") {
-        updateTheme();
-      }
-    };
-    
-    mediaQuery.addEventListener("change", handleChange);
-    
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [theme]);
-
-  useEffect(() => {
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const value = {
-    theme,
-    setTheme,
-    actualTheme,
+  const setTheme = (next: Theme) => {
+    setThemeState(next);
+    localStorage.setItem(STORAGE_KEY, next);
+    applyThemeClass(next);
   };
 
+  useEffect(() => {
+    applyThemeClass(theme);
+    localStorage.setItem(STORAGE_KEY, theme);
+  }, [theme]);
+
   return (
-    <ThemeProviderContext.Provider value={value}>
+    <ThemeProviderContext.Provider
+      value={{
+        theme,
+        setTheme,
+        actualTheme: theme,
+      }}
+    >
       {children}
     </ThemeProviderContext.Provider>
   );
