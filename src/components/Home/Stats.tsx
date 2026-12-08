@@ -1,143 +1,145 @@
-import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Users, CheckCircle, Clock, MapPin } from "lucide-react";
+import { Users, CheckCircle, Clock, MapPin, Shield, Camera } from "lucide-react";
 import { motion } from "framer-motion";
 
-const stats = [
+/**
+ * Homepage impact areas — no fabricated platform-wide metrics.
+ * Account/Admin dashboards own live counts from authenticated data.
+ * These cards describe outcomes the product is built to support.
+ */
+const impactAreas = [
   {
     icon: CheckCircle,
-    value: "1,247",
     label: "Issues Resolved",
-    description: "Successfully completed this month",
-    trend: "+23%",
-    color: "success"
+    description:
+      "Track issues from report through resolution so communities can see progress.",
+    accent: "success" as const,
   },
   {
     icon: Users,
-    value: "25,000+",
     label: "Active Citizens",
-    description: "Engaged community members",
-    trend: "+12%",
-    color: "primary"
+    description:
+      "Give residents a clear path to report problems and follow updates.",
+    accent: "primary" as const,
   },
   {
     icon: Clock,
-    value: "4.2 days",
-    label: "Avg Resolution Time",
-    description: "Faster than previous quarter",
-    trend: "-15%",
-    color: "secondary"
+    label: "Resolution Time",
+    description:
+      "Help administrators monitor how long issues take and where delays occur.",
+    accent: "secondary" as const,
   },
   {
     icon: MapPin,
-    value: "150+",
     label: "Areas Covered",
-    description: "Across all districts",
-    trend: "+8%",
-    color: "warning"
-  }
+    description:
+      "Explore reports by location so teams can focus on neighborhoods that need attention.",
+    accent: "primary" as const,
+  },
 ];
 
-const colorMap = {
-  primary: "from-primary/20 to-primary/5",
-  secondary: "from-secondary/20 to-secondary/5", 
-  success: "from-success/20 to-success/5",
-  warning: "from-warning/20 to-warning/5"
-};
+const focusAreas = [
+  {
+    icon: Users,
+    title: "Citizen Satisfaction",
+    description:
+      "Support follow-up after resolutions so teams can learn from resident feedback.",
+  },
+  {
+    icon: Shield,
+    title: "Platform Availability",
+    description: "Keep reporting and tracking available when citizens need them.",
+  },
+  {
+    icon: Camera,
+    title: "Faster Resolution",
+    description:
+      "Help teams move from paper-style intake to photo-backed digital reports.",
+  },
+];
 
-const iconColorMap = {
-  primary: "text-primary bg-primary/10",
-  secondary: "text-secondary bg-secondary/10",
-  success: "text-success bg-success/10", 
-  warning: "text-warning bg-warning/10"
+const accentIcon = {
+  primary: "bg-primary/10 text-primary",
+  secondary: "bg-secondary/10 text-secondary",
+  success: "bg-success/10 text-success",
 };
 
 export const Stats = () => {
   return (
-    <section className="py-20 lg:py-32 bg-gradient-to-b from-background/50 to-muted/20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      className="border-t border-border bg-muted/30 py-16 sm:py-20 lg:py-24"
+      aria-labelledby="impact-heading"
+    >
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="text-center space-y-4 mb-16"
+          className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"
         >
-          <Badge className="bg-secondary/10 text-secondary border-secondary/20 px-4 py-2">
-            📊 Platform Impact
-          </Badge>
-          <h2 className="text-3xl lg:text-5xl font-bold text-foreground">
-            Delivering Results for
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              {" "}Communities
-            </span>
+          <p className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Platform impact
+          </p>
+          <h2
+            id="impact-heading"
+            className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+          >
+            Delivering results for communities
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Real metrics from our platform showcase the positive impact on civic engagement and issue resolution.
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            CivicReport is built around outcomes citizens and administrators can
+            follow — without presenting unverified headline figures here.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, index) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {impactAreas.map((area, index) => (
             <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
+              key={area.label}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.35, delay: index * 0.04, ease: "easeOut" }}
               viewport={{ once: true }}
-              className={`card-civic p-6 bg-gradient-to-br ${colorMap[stat.color as keyof typeof colorMap]} hover:scale-105 transition-all duration-300 group`}
+              className="rounded-lg border border-border bg-card p-5 shadow-[var(--shadow-card)]"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className={`h-12 w-12 rounded-xl ${iconColorMap[stat.color as keyof typeof iconColorMap]} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
-                    <stat.icon className="h-6 w-6" />
-                  </div>
-                  <Badge className={`bg-${stat.color}/20 text-${stat.color} border-${stat.color}/30`}>
-                    <TrendingUp className="h-3 w-3 mr-1" />
-                    {stat.trend}
-                  </Badge>
-                </div>
-                
-                <div>
-                  <div className="text-3xl font-bold text-foreground mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="font-semibold text-foreground text-lg mb-1">
-                    {stat.label}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    {stat.description}
-                  </div>
-                </div>
+              <div
+                className={`mb-4 flex h-10 w-10 items-center justify-center rounded-md ${accentIcon[area.accent]}`}
+              >
+                <area.icon className="h-5 w-5" aria-hidden="true" />
               </div>
+              <h3 className="text-base font-semibold text-foreground">
+                {area.label}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {area.description}
+              </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Additional Impact Metrics */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.35, delay: 0.1, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="mt-16 grid md:grid-cols-3 gap-8"
+          className="mt-12 grid gap-8 border-t border-border pt-12 sm:grid-cols-3"
         >
-          <div className="text-center p-6">
-            <div className="text-4xl font-bold text-primary mb-2">98.5%</div>
-            <div className="text-lg font-semibold text-foreground mb-1">Citizen Satisfaction</div>
-            <div className="text-muted-foreground">Based on post-resolution surveys</div>
-          </div>
-          
-          <div className="text-center p-6">
-            <div className="text-4xl font-bold text-secondary mb-2">24/7</div>
-            <div className="text-lg font-semibold text-foreground mb-1">Platform Availability</div>
-            <div className="text-muted-foreground">Continuous service uptime</div>
-          </div>
-          
-          <div className="text-center p-6">
-            <div className="text-4xl font-bold text-success mb-2">50%</div>
-            <div className="text-lg font-semibold text-foreground mb-1">Faster Resolution</div>
-            <div className="text-muted-foreground">Compared to traditional methods</div>
-          </div>
+          {focusAreas.map((item) => (
+            <div key={item.title} className="text-center sm:text-left">
+              <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background">
+                <item.icon
+                  className="h-4 w-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
+              </div>
+              <h3 className="text-base font-semibold text-foreground">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
