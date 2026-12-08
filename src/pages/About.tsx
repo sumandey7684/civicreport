@@ -1,202 +1,324 @@
-import React from 'react';
+import React from "react";
 import { Header } from "@/components/Layout/Header";
 import { Footer } from "@/components/Layout/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Shield, Users, MapPin, Award, Target, Zap } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+
+const principles = [
+  {
+    title: "Open reporting",
+    description:
+      "Civic issues enter the record with a photo, category, and location so the details stay attached to the case.",
+  },
+  {
+    title: "Citizen participation",
+    description:
+      "Anyone with an account can file a problem from their neighborhood and return later to check its status.",
+  },
+  {
+    title: "A clear path to follow-up",
+    description:
+      "The product path is report, review, progress, and resolution—so filed issues do not disappear into informal channels.",
+  },
+];
+
+const steps = [
+  {
+    title: "Report an issue",
+    description:
+      "Describe the problem, add a photo, choose a category, and attach a location so the record starts with evidence.",
+  },
+  {
+    title: "Keep the record organized",
+    description:
+      "Reports use categories and location context so they can be reviewed and forwarded along the existing workflow.",
+  },
+  {
+    title: "Track what happens next",
+    description:
+      "Return to your account and notification feed to see whether a report has moved forward.",
+  },
+];
+
+/** Quiet route-line mark — same civic signature used sparingly on the homepage. */
+function RouteMark({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 320 200"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M28 148 C72 148 88 72 140 72 C192 72 208 148 268 148"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        className="text-border"
+      />
+      <path
+        d="M28 148 C72 148 88 72 140 72"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        className="text-primary"
+      />
+      <circle cx="28" cy="148" r="4" className="fill-background stroke-border" strokeWidth="1.5" />
+      <circle cx="140" cy="72" r="5" className="fill-primary stroke-background" strokeWidth="2" />
+      <circle cx="268" cy="148" r="4" className="fill-background stroke-border" strokeWidth="1.5" />
+    </svg>
+  );
+}
 
 const About = () => {
   const navigate = useNavigate();
 
   return (
-  <div className="min-h-screen bg-white text-black dark:bg-dark-blue-gradient dark:text-white">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
-      
-      <main className="pt-20 pb-12">
-        <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-12">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-4 mb-6"
-            >
-              <Button
-                variant="outline"
-                onClick={() => navigate('/')}
-                className="btn-framer-ghost"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
-              </Button>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-4">
-                About CivicReport
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl">
-                Empowering citizens to build better communities through technology-driven civic engagement and transparent governance.
-              </p>
-            </motion.div>
+
+      <main className="flex-1">
+        {/* Intro */}
+        <section
+          className="border-b border-border"
+          aria-labelledby="about-heading"
+        >
+          <div className="container mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <button
+                  type="button"
+                  onClick={() => navigate("/")}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Back to home
+                </button>
+
+                <p className="mt-6 text-xs font-medium text-muted-foreground">
+                  About
+                </p>
+                <h1
+                  id="about-heading"
+                  className="mt-3 max-w-2xl text-3xl font-medium tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+                >
+                  Civic reporting for neighborhoods that need a public record
+                </h1>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                  CivicReport helps citizens file civic problems with photos and
+                  location, browse what is already on the map, and follow status
+                  from an authenticated account.
+                </p>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Button
+                    size="lg"
+                    className="h-11 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+                    onClick={() => navigate("/report")}
+                  >
+                    Report an issue
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-11 rounded-md border-border bg-transparent px-6 text-sm font-medium text-foreground hover:bg-muted"
+                    onClick={() => navigate("/map")}
+                  >
+                    Open the map
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex items-end justify-start lg:col-span-5 lg:justify-end">
+                <RouteMark className="h-36 w-full max-w-sm text-foreground sm:h-44" />
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-4xl mx-auto space-y-12"
-            >
-              <div className="text-center space-y-6">
-                <h2 className="text-3xl font-bold">Our Mission</h2>
-                <p className="text-lg text-muted-foreground">
-                  CivicReport is a revolutionary platform designed to bridge the gap between citizens and government authorities. 
-                  We enable efficient reporting, tracking, and resolution of civic issues while promoting transparency and accountability in governance.
+        {/* Purpose */}
+        <section
+          className="border-b border-border bg-background py-16 sm:py-20 lg:py-24"
+          aria-labelledby="purpose-heading"
+        >
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-4">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Purpose
+                </p>
+                <h2
+                  id="purpose-heading"
+                  className="mt-3 max-w-xs text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                >
+                  Bridge citizens and the issues they report
+                </h2>
+              </div>
+              <div className="space-y-5 lg:col-span-7 lg:col-start-6">
+                <p className="text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                  CivicReport is a crowdsourced issue reporting system. It gives
+                  people a structured way to put local problems on record—
+                  potholes, waste, lighting, and other neighborhood concerns—
+                  instead of relying only on informal channels.
+                </p>
+                <p className="text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                  Reports stay attached to location and status so citizens can
+                  see what has been filed nearby and check whether their own
+                  submissions have moved forward.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Principles — retained from prior About themes, without icon cards */}
+        <section
+          className="border-b border-border bg-muted/20 py-16 sm:py-20 lg:py-24"
+          aria-labelledby="principles-heading"
+        >
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-12 lg:gap-12 lg:pb-12">
+              <div className="lg:col-span-5">
+                <p className="text-xs font-medium text-muted-foreground">
+                  What guides the product
+                </p>
+                <h2
+                  id="principles-heading"
+                  className="mt-3 max-w-sm text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                >
+                  Transparency, participation, and follow-through
+                </h2>
+              </div>
+              <div className="flex items-end lg:col-span-7">
+                <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                  These themes come from the existing About content. They
+                  describe how CivicReport is meant to work—not awards or
+                  unverified impact claims.
+                </p>
+              </div>
+            </div>
+
+            <ol className="mt-2">
+              {principles.map((item, index) => (
+                <li
+                  key={item.title}
+                  className="grid gap-3 border-b border-border py-7 sm:grid-cols-12 sm:gap-6 sm:py-8"
+                >
+                  <div className="sm:col-span-1">
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="sm:col-span-4">
+                    <h3 className="text-base font-medium text-foreground sm:text-lg">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <div className="sm:col-span-7">
+                    <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.9375rem]">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section
+          className="border-b border-border bg-background py-16 sm:py-20 lg:py-24"
+          aria-labelledby="how-heading"
+        >
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-muted-foreground">
+                How it works
+              </p>
+              <h2
+                id="how-heading"
+                className="mt-3 text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+              >
+                From a filed report to a status you can check
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                The flow mirrors the live product surfaces: report form, map
+                explorer, and account tracking.
+              </p>
+            </div>
+
+            <ol className="mt-12 divide-y divide-border border-y border-border">
+              {steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid gap-4 py-8 sm:grid-cols-12 sm:gap-8 sm:py-10"
+                >
+                  <div className="sm:col-span-2">
+                    <span className="font-mono text-sm tabular-nums text-muted-foreground">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="sm:col-span-4">
+                    <h3 className="text-lg font-medium tracking-tight text-foreground">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <div className="sm:col-span-6">
+                    <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section
+          className="bg-background py-16 sm:py-20 lg:py-24"
+          aria-labelledby="about-cta-heading"
+        >
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+              <div className="lg:col-span-7">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Get started
+                </p>
+                <h2
+                  id="about-cta-heading"
+                  className="mt-3 max-w-xl text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                >
+                  Put a local issue on record
+                </h2>
+                <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                  File a report with photo and location, explore wards on the
+                  map, or open your account to follow status. Questions about
+                  the platform belong on the contact page.
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.6 }}
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
+                <Button
+                  size="lg"
+                  className="h-11 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90"
+                  onClick={() => navigate("/report")}
                 >
-                  <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)] h-full">
-                    <CardHeader>
-                      <Shield className="h-12 w-12 text-primary mb-4" />
-                      <CardTitle>Transparent Governance</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription>
-                        Promoting accountability through open reporting and real-time status tracking of civic issues.
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
+                  Report an issue
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-11 rounded-md border-border bg-transparent px-6 text-sm font-medium text-foreground hover:bg-muted"
+                  onClick={() => navigate("/contact")}
                 >
-                  <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)] h-full">
-                    <CardHeader>
-                      <Users className="h-12 w-12 text-primary mb-4" />
-                      <CardTitle>Community Engagement</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription>
-                        Building stronger communities by encouraging active citizen participation in local governance.
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.6 }}
-                >
-                  <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)] h-full">
-                    <CardHeader>
-                      <Zap className="h-12 w-12 text-primary mb-4" />
-                      <CardTitle>Efficient Resolution</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription>
-                        Streamlining the process from issue reporting to resolution with smart assignment and tracking.
-                      </CardDescription>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+                  Contact
+                </Button>
               </div>
-
-              <div className="space-y-8">
-                <h2 className="text-3xl font-bold text-center">How It Works</h2>
-                
-                <div className="grid md:grid-cols-3 gap-8">
-                  <motion.div
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4, duration: 0.6 }}
-                    className="text-center space-y-4"
-                  >
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                      <span className="text-2xl font-bold text-primary">1</span>
-                    </div>
-                    <h3 className="text-xl font-semibold">Report Issues</h3>
-                    <p className="text-muted-foreground">
-                      Citizens can easily report civic problems with photos, location, and detailed descriptions.
-                    </p>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: -40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.6 }}
-                    className="text-center space-y-4"
-                  >
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                      <span className="text-2xl font-bold text-primary">2</span>
-                    </div>
-                    <h3 className="text-xl font-semibold">Smart Assignment</h3>
-                    <p className="text-muted-foreground">
-                      Issues are automatically categorized and assigned to relevant departments for quick action.
-                    </p>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, x: 40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.6, duration: 0.6 }}
-                    className="text-center space-y-4"
-                  >
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                      <span className="text-2xl font-bold text-primary">3</span>
-                    </div>
-                    <h3 className="text-xl font-semibold">Track Progress</h3>
-                    <p className="text-muted-foreground">
-                      Real-time updates keep citizens informed about the status and resolution of their reports.
-                    </p>
-                  </motion.div>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-3xl p-8 text-center space-y-6">
-                <h2 className="text-3xl font-bold">Built for SIH 2025</h2>
-                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                  This platform represents our commitment to leveraging technology for better governance. 
-                  Designed with citizens at the heart, built for the future of civic engagement.
-                </p>
-                <div className="flex flex-wrap justify-center gap-4">
-                  <div className="flex items-center gap-2 bg-background/50 px-4 py-2 rounded-full">
-                    <Target className="h-5 w-5 text-primary" />
-                    <span className="font-medium">Innovation</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-background/50 px-4 py-2 rounded-full">
-                    <Shield className="h-5 w-5 text-primary" />
-                    <span className="font-medium">Security</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-background/50 px-4 py-2 rounded-full">
-                    <Award className="h-5 w-5 text-primary" />
-                    <span className="font-medium">Excellence</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );
