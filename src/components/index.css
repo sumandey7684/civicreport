@@ -18,148 +18,116 @@ All colors MUST be HSL.
 */
 
 @layer base {
+  /*
+    Mirror of src/index.css foundations.
+    Active app entry imports src/index.css; this file stays aligned
+    so the unused alternate entry cannot reintroduce blue-tinted tokens.
+  */
   :root {
-    /* Civic Tech Government Color Palette */
-    --background: 225 25% 97%;
-    --foreground: 0 0% 20%;
-
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 20%;
-
+    --card-foreground: 0 0% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 20%;
-
-    /* Government Blue - Primary Brand */
-    --primary: 215 85% 50%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 215 85% 45%;
     --primary-foreground: 0 0% 100%;
     --primary-soft: 215 85% 96%;
-    --primary-hover: 215 85% 45%;
-
-    /* Eco Green - Secondary Actions */
-    --secondary: 145 63% 49%;
+    --primary-hover: 215 85% 38%;
+    --secondary: 145 55% 38%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-soft: 145 63% 95%;
-    --secondary-hover: 145 63% 44%;
-
-    /* Neutral Grays */
-    --muted: 225 15% 95%;
+    --secondary-soft: 145 40% 95%;
+    --secondary-hover: 145 55% 32%;
+    --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
-    --accent: 225 15% 93%;
-    --accent-foreground: 0 0% 20%;
-
-    /* Status Colors */
-    --success: 145 63% 49%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+    --success: 145 55% 38%;
     --success-foreground: 0 0% 100%;
-    --warning: 35 90% 55%;
-    --warning-foreground: 0 0% 20%;
-    --destructive: 0 75% 55%;
+    --warning: 35 85% 45%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
-
-    /* UI Elements */
-    --border: 225 15% 88%;
-    --input: 225 15% 93%;
-    --ring: 215 85% 50%;
-
-    /* Framer-Inspired Design Tokens */
-    --gradient-civic: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 50%, hsl(var(--primary)) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
-    --gradient-glass: linear-gradient(135deg, hsl(var(--background) / 0.8), hsl(var(--muted) / 0.6));
-    
-    /* Advanced Shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.1);
-    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.08);
-    --shadow-elevated: 0 8px 30px -6px hsl(var(--primary) / 0.15);
-    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
-    --shadow-inner: inset 0 2px 4px hsl(0 0% 0% / 0.06);
-    
-    /* Interactive Effects */
-    --blur-glass: blur(16px);
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    --transition-elastic: all 0.8s cubic-bezier(0.68, -0.6, 0.32, 1.6);
-
+    --border: 0 0% 90%;
+    --input: 0 0% 96%;
+    --ring: 215 85% 45%;
+    --gradient-civic: hsl(var(--primary));
+    --gradient-subtle: hsl(var(--muted));
+    --gradient-hero: hsl(var(--primary));
+    --gradient-card: hsl(var(--card));
+    --gradient-glass: hsl(var(--background) / 0.92);
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.06);
+    --shadow-elevated: 0 8px 24px -8px hsl(0 0% 0% / 0.12);
+    --shadow-glow: 0 2px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-inner: inset 0 1px 2px hsl(0 0% 0% / 0.04);
+    --blur-glass: blur(12px);
+    --transition-smooth: color 0.2s ease, background-color 0.2s ease,
+      border-color 0.2s ease, box-shadow 0.2s ease;
+    --transition-bounce: transform 0.2s ease;
+    --transition-elastic: transform 0.2s ease;
     --radius: 0.5rem;
-
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 215 85% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 215 85% 45%;
   }
 
   .dark {
-    /* Dark Mode for Government Platform */
-    --background: 215 25% 8%;
-    --foreground: 225 15% 95%;
-
-    --card: 215 25% 10%;
-    --card-foreground: 225 15% 95%;
-
-    --popover: 215 25% 10%;
-    --popover-foreground: 225 15% 95%;
-
-    --primary: 215 85% 55%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 215 85% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 215 85% 15%;
-    --primary-hover: 215 85% 60%;
-
-    --secondary: 145 63% 54%;
+    --primary-soft: 215 40% 14%;
+    --primary-hover: 215 85% 64%;
+    --secondary: 145 50% 42%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-soft: 145 63% 15%;
-    --secondary-hover: 145 63% 59%;
-
-    --muted: 215 25% 15%;
-    --muted-foreground: 225 15% 65%;
-    --accent: 215 25% 18%;
-    --accent-foreground: 225 15% 95%;
-
-    --success: 145 63% 54%;
+    --secondary-soft: 145 30% 12%;
+    --secondary-hover: 145 50% 48%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 8%;
+    --accent-foreground: 0 0% 96%;
+    --success: 145 50% 42%;
     --success-foreground: 0 0% 100%;
-    --warning: 35 90% 60%;
-    --warning-foreground: 0 0% 20%;
-    --destructive: 0 75% 60%;
+    --warning: 35 85% 52%;
+    --warning-foreground: 0 0% 10%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 215 25% 20%;
-    --input: 215 25% 18%;
-    --ring: 215 85% 55%;
-
-    --gradient-civic: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 50%, hsl(var(--primary)) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
-    --gradient-glass: linear-gradient(135deg, hsl(var(--background) / 0.1), hsl(var(--muted) / 0.05));
-    
-    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.2);
-    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.3);
-    --shadow-elevated: 0 8px 30px -6px hsl(var(--primary) / 0.25);
-    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.4);
-    --shadow-inner: inset 0 2px 4px hsl(0 0% 0% / 0.2);
-    
-    --blur-glass: blur(16px);
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    --transition-elastic: all 0.8s cubic-bezier(0.68, -0.6, 0.32, 1.6);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --border: 0 0% 16%;
+    --input: 0 0% 4%;
+    --ring: 215 85% 58%;
+    --gradient-civic: hsl(var(--primary));
+    --gradient-subtle: hsl(var(--muted));
+    --gradient-hero: hsl(var(--primary));
+    --gradient-card: hsl(var(--card));
+    --gradient-glass: hsl(var(--background) / 0.85);
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.45);
+    --shadow-card: 0 1px 0 hsl(0 0% 100% / 0.04);
+    --shadow-elevated: 0 8px 24px -8px hsl(0 0% 0% / 0.55);
+    --shadow-glow: 0 2px 8px -2px hsl(0 0% 0% / 0.45);
+    --shadow-inner: inset 0 1px 2px hsl(0 0% 0% / 0.35);
+    --blur-glass: blur(12px);
+    --transition-smooth: color 0.2s ease, background-color 0.2s ease,
+      border-color 0.2s ease, box-shadow 0.2s ease;
+    --transition-bounce: transform 0.2s ease;
+    --transition-elastic: transform 0.2s ease;
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 215 85% 58%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 215 85% 58%;
   }
 }
 
