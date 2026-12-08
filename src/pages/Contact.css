@@ -1,0 +1,29 @@
+/* Contact — quiet interaction polish */
+
+.contact-field:focus-visible {
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+}
+
+.contact-row:hover {
+  background: hsl(var(--muted) / 0.35);
+}
+
+.contact-quick:active,
+.contact-officer:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-quick,
+  .contact-officer,
+  .contact-row span,
+  .contact-quick span {
+    transition: none !important;
+  }
+
+  .contact-quick:hover,
+  .contact-officer:hover {
+    transform: none;
+  }
+}
