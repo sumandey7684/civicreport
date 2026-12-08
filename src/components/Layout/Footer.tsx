@@ -56,15 +56,10 @@ const socialLinks = [
 
 export const Footer = () => {
   const [email, setEmail] = useState("");
-  const [isSubscribed, setIsSubscribed] = useState(false);
 
+  // No subscription backend yet — prevent navigation only; do not fake success.
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setIsSubscribed(true);
-      setEmail("");
-      setTimeout(() => setIsSubscribed(false), 3000);
-    }
   };
 
   return (
@@ -131,7 +126,7 @@ export const Footer = () => {
               improvements.
             </p>
 
-            {/* Existing newsletter — behavior preserved */}
+            {/* Newsletter UI preserved; no backend subscription service yet */}
             <div className="space-y-2 pt-1">
               <p className="civic-footer-heading">Stay updated</p>
               <p className="civic-footer-muted text-xs leading-relaxed">
@@ -155,9 +150,8 @@ export const Footer = () => {
                   type="submit"
                   size="sm"
                   className="h-9 shrink-0 bg-[hsl(var(--footer-accent))] text-white hover:bg-[hsl(var(--footer-accent)/0.9)]"
-                  disabled={isSubscribed}
                 >
-                  {isSubscribed ? "Subscribed!" : "Subscribe"}
+                  Subscribe
                   <Send className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               </form>
