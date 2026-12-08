@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import {
   Shield,
   Github,
@@ -7,64 +7,56 @@ import {
   Mail,
   Facebook,
   Send,
-  ArrowRight,
+  Phone,
+  MapPin,
+  Camera,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import { Separator } from "@/components/ui/separator";
+import "./Footer.css";
 
-const footerLinks = {
-  navigation: [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/report", label: "Report Issue" },
-    { href: "/map", label: "Map Explorer" },
-    { href: "/contact", label: "Contact" },
-  ],
-  support: [
-    { href: "tel:+917735248493", label: "Help Center" },
-    { href: "#", label: "API Documentation" },
-    { href: "#", label: "Admin Portal" },
-    { href: "tel:+917735248493", label: "Contact Support" },
-  ],
-  legal: [
-    { href: "/privacy-policy", label: "Privacy Policy" },
-    { href: "#", label: "Terms of Service" },
-    { href: "#", label: "Data Protection" },
-    { href: "#", label: "Accessibility" },
-  ],
-};
+const quickLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/report", label: "Report Issue" },
+  { href: "/map", label: "Map Explorer" },
+  { href: "/contact", label: "Contact" },
+];
+
+const platformLinks = [
+  { href: "tel:+917735248493", label: "Help Center" },
+  { href: "#", label: "API Documentation" },
+  { href: "#", label: "Admin Portal" },
+  { href: "tel:+917735248493", label: "Contact Support" },
+];
+
+const legalLinks = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "#", label: "Terms of Service" },
+  { href: "#", label: "Data Protection" },
+  { href: "#", label: "Accessibility" },
+];
 
 const socialLinks = [
-  { Icon: Facebook, color: "blue", href: "#" },
-  { Icon: Twitter, color: "sky", href: "https://www.x.com/sumxnnn" },
+  { Icon: Facebook, href: "#", label: "Facebook" },
+  { Icon: Twitter, href: "https://www.x.com/sumxnnn", label: "X / Twitter" },
   {
     Icon: Linkedin,
-    color: "blue",
     href: "https://www.linkedin.com/in/subhasish-rath-926b902a4",
+    label: "LinkedIn",
   },
-  { Icon: Github, color: "slate", href: "https://www.github.com/sumandey7684" },
-  { Icon: Mail, color: "red", href: "#" },
+  {
+    Icon: Github,
+    href: "https://www.github.com/sumandey7684",
+    label: "GitHub",
+  },
+  { Icon: Mail, href: "#", label: "Email" },
 ];
 
 export const Footer = () => {
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const footerRef = useRef(null);
-  const isInView = useInView(footerRef, { once: true, margin: "-100px" });
-
-  // Parallax
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const parallaxX = useTransform(mouseX, [0, 1000], [-20, 20]);
-  const parallaxY = useTransform(mouseY, [0, 1000], [-20, 20]);
-  const handleMouseMove = (event: React.MouseEvent) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseX.set(event.clientX - rect.left);
-    mouseY.set(event.clientY - rect.top);
-  };
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,213 +67,226 @@ export const Footer = () => {
     }
   };
 
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { type: "spring" as const, stiffness: 150, damping: 25 },
-    },
-  };
-
-  const linkVariants = {
-    rest: { x: 0, color: "hsl(var(--muted-foreground))" },
-    hover: {
-      x: 8,
-      color: "hsl(var(--primary))",
-      textShadow: "0 0 8px hsl(var(--primary)/0.6)",
-      transition: { type: "spring" as const, stiffness: 400, damping: 17 },
-    },
-  };
-
-  const socialIconVariants = {
-    rest: { scale: 1, rotate: 0 },
-    hover: {
-      scale: 1.2,
-      rotate: [0, -10, 10, -5, 0],
-      y: -4,
-      transition: {
-        type: "spring" as const,
-        stiffness: 300,
-        damping: 15,
-        rotate: { duration: 0.4, ease: "easeInOut" as const },
-      },
-    },
-  };
-
   return (
-    <motion.footer
-      ref={footerRef}
-      onMouseMove={handleMouseMove}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={itemVariants}
-      className="relative bg-gradient-to-br from-background via-muted/20 to-background border-t border-border overflow-hidden"
-    >
-      {/* Parallax Animated Background */}
-      <motion.div className="absolute inset-0 pointer-events-none">
-        <motion.div
-          style={{ x: parallaxX, y: parallaxY }}
-          className="absolute inset-0 bg-gradient-to-t from-primary/5 via-transparent to-secondary/3"
-        />
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-primary/20 rounded-full blur-sm"
-            style={{ left: `${10 + i * 15}%`, top: `${20 + i * 10}%` }}
-            animate={{
-              x: [0, 100, 0],
-              y: [0, -50, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 8 + i * 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: i * 1.5,
-            }}
-          />
-        ))}
-      </motion.div>
+    <footer className="civic-footer mt-auto">
+      {/* A. Top CTA band */}
+      <div className="civic-footer-cta">
+        <div className="container mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-12">
+          <div className="max-w-xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-[hsl(var(--footer-fg))] sm:text-3xl">
+              Ready to improve your community?
+            </h2>
+            <p className="civic-footer-muted mt-2 text-sm leading-relaxed sm:text-base">
+              Report civic issues with photos and location, or explore reports
+              already filed across your area.
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <Button
+              asChild
+              size="lg"
+              className="h-11 bg-[hsl(var(--footer-accent))] px-6 text-white hover:bg-[hsl(var(--footer-accent)/0.9)]"
+            >
+              <a href="/report">
+                <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
+                Report Issue
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-11 border-[hsl(var(--footer-border))] bg-transparent px-6 text-[hsl(var(--footer-fg))] hover:bg-[hsl(220_35%_14%)] hover:text-[hsl(var(--footer-fg))]"
+            >
+              <a href="/map">
+                <MapPin className="mr-2 h-4 w-4" aria-hidden="true" />
+                Map Explorer
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
-        <div className="grid lg:grid-cols-5 md:grid-cols-3 gap-12">
-          {/* Brand & Newsletter */}
-          <motion.div
-            className="lg:col-span-2 space-y-8"
-            variants={itemVariants}
-          >
-            <motion.div className="space-y-6">
-              <div className="flex items-center space-x-3">
-                <motion.div
-                  className="flex h-12 w-12 items-center justify-center rounded-xl gradient-civic shadow-lg"
-                  whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                >
-                  <Shield className="h-7 w-7 text-white" />
-                </motion.div>
-                <div>
-                  <h3 className="text-2xl font-bold text-foreground">
-                    Civic Report
-                  </h3>
-                  <p className="text-sm text-primary font-medium">
-                    Building Smarter Communities Together
-                  </p>
-                </div>
-              </div>
-              <p className="text-base text-muted-foreground leading-relaxed max-w-md">
-                Empowering citizens and government to collaborate for better
-                communities through innovative technology solutions.
-              </p>
-            </motion.div>
+      {/* B. Main footer */}
+      <div className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {/* Brand */}
+          <div className="space-y-5 sm:col-span-2 lg:col-span-1">
+            <a href="/" className="inline-flex items-center gap-3 !text-[hsl(var(--footer-fg))]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[hsl(var(--footer-accent))]">
+                <Shield className="h-5 w-5 text-white" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-base font-semibold leading-tight">
+                  CivicReport
+                </span>
+                <span className="civic-footer-muted block text-xs">
+                  Building smarter communities together
+                </span>
+              </span>
+            </a>
+            <p className="civic-footer-muted max-w-xs text-sm leading-relaxed">
+              A civic reporting platform for citizens and administrators to
+              document issues, track progress, and collaborate on local
+              improvements.
+            </p>
 
-            {/* Newsletter */}
-            <motion.div className="space-y-4">
-              <h4 className="text-lg font-semibold text-foreground mb-2">
-                Stay Updated
-              </h4>
-              <p className="text-sm text-muted-foreground">
+            {/* Existing newsletter — behavior preserved */}
+            <div className="space-y-2 pt-1">
+              <p className="civic-footer-heading">Stay updated</p>
+              <p className="civic-footer-muted text-xs leading-relaxed">
                 Get the latest updates on civic improvements and community
                 initiatives.
               </p>
-              <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
-                <motion.div className="flex-1 relative">
-                  <Input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="glass-effect border-border/50 focus:border-primary focus:shadow-[0_0_20px_hsl(var(--primary)/0.3)] transition-all duration-300 bg-background/80 backdrop-blur-sm"
-                    required
-                    onFocus={() => setIsHovered(true)}
-                    onBlur={() => setIsHovered(false)}
-                  />
-                  {!email && !isHovered && (
-                    <motion.span className="absolute inset-0 flex items-center px-3 text-muted-foreground/60 animate-pulse">
-                      ✨ Enter your email...
-                    </motion.span>
-                  )}
-                </motion.div>
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex max-w-sm gap-2"
+              >
+                <Input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  required
+                  aria-label="Email for updates"
+                  className="civic-footer-input h-9"
+                />
                 <Button
                   type="submit"
                   size="sm"
-                  className="btn-civic-primary"
+                  className="h-9 shrink-0 bg-[hsl(var(--footer-accent))] text-white hover:bg-[hsl(var(--footer-accent)/0.9)]"
                   disabled={isSubscribed}
                 >
-                  {isSubscribed ? "Subscribed!" : "Subscribe"}{" "}
-                  <Send className="h-4 w-4 ml-1" />
+                  {isSubscribed ? "Subscribed!" : "Subscribe"}
+                  <Send className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               </form>
-            </motion.div>
-          </motion.div>
-
-          {/* Quick Navigation, Support, Legal */}
-          {Object.entries(footerLinks).map(([section, links], idx) => (
-            <motion.div
-              className="space-y-6"
-              key={section}
-              variants={itemVariants}
-            >
-              <h4 className="text-lg font-bold text-foreground tracking-tight">
-                {section.charAt(0).toUpperCase() + section.slice(1)}
-              </h4>
-              <div className="w-8 h-0.5 bg-gradient-to-r from-primary to-transparent"></div>
-              <ul className="space-y-4">
-                {links.map((link, index) => (
-                  <motion.li key={index}>
-                    <motion.a
-                      href={link.href}
-                      className="text-muted-foreground font-medium flex items-center group relative overflow-hidden rounded-lg px-3 py-2 -mx-3"
-                      variants={linkVariants}
-                      initial="rest"
-                      whileHover="hover"
-                    >
-                      <ArrowRight className="h-3 w-3 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-300" />
-                      {link.label}
-                    </motion.a>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bottom Section */}
-        <motion.div
-          className="border-t border-border/50 mt-16 pt-8 flex flex-col lg:flex-row justify-between items-center gap-6"
-          variants={itemVariants}
-        >
-          <div className="text-center lg:text-left">
-            <p className="text-sm text-muted-foreground">
-              © 2025 CivicReport. Built for Academic PPD lab. All
-              rights reserved.
-            </p>
-            <p className="text-xs text-muted-foreground/70 mt-1">
-              Developed by Team Technophiles with ❤️ for better governance
-            </p>
+            </div>
           </div>
 
-          {/* Social Media */}
-          <div className="flex items-center space-x-2">
-            <p className="text-sm text-muted-foreground mr-4 hidden sm:block">
-              Follow us:
-            </p>
-            <div className="flex items-center space-x-1">
-              {socialLinks.map(({ Icon, href }, i) => (
-                <motion.a
-                  key={i}
-                  href={href}
-                  className="p-2 rounded-lg text-muted-foreground"
-                  variants={socialIconVariants}
-                  initial="rest"
-                  whileHover="hover"
+          {/* Quick Links */}
+          <div>
+            <h3 className="civic-footer-heading mb-4">Quick Links</h3>
+            <ul className="space-y-2.5">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="text-sm">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Platform */}
+          <div>
+            <h3 className="civic-footer-heading mb-4">Platform</h3>
+            <ul className="space-y-2.5">
+              {platformLinks.map((link) => (
+                <li key={`${link.label}-${link.href}`}>
+                  <a href={link.href} className="text-sm">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact — verified project details only */}
+          <div>
+            <h3 className="civic-footer-heading mb-4">Contact</h3>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <a
+                  href="mailto:support@civicreport.gov.in"
+                  className="inline-flex items-start gap-2"
                 >
-                  <Icon className="h-5 w-5" />
-                </motion.a>
+                  <Mail
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--footer-accent))]"
+                    aria-hidden="true"
+                  />
+                  <span>support@civicreport.gov.in</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:admin@civicreport.gov.in"
+                  className="inline-flex items-start gap-2"
+                >
+                  <Mail
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--footer-accent))]"
+                    aria-hidden="true"
+                  />
+                  <span>admin@civicreport.gov.in</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+917735248493"
+                  className="inline-flex items-start gap-2"
+                >
+                  <Phone
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--footer-success))]"
+                    aria-hidden="true"
+                  />
+                  <span>+91 77352 48493</span>
+                </a>
+              </li>
+              <li>
+                <a href="/contact" className="inline-flex items-start gap-2">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--footer-accent))]"
+                    aria-hidden="true"
+                  />
+                  <span>Contact page</span>
+                </a>
+              </li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {socialLinks.map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="civic-footer-social inline-flex h-9 w-9 items-center justify-center rounded-md"
+                  {...(href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.footer>
+
+      {/* C. Bottom legal bar */}
+      <Separator className="bg-[hsl(var(--footer-border))]" />
+      <div className="container mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="civic-footer-muted text-sm">
+              © 2025 CivicReport. Built for Academic PPD lab. All rights
+              reserved.
+            </p>
+            <p className="civic-footer-muted mt-1 text-xs">
+              Developed by Team Technophiles for better governance
+            </p>
+          </div>
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap gap-x-4 gap-y-2 text-sm"
+          >
+            {legalLinks.map((link) => (
+              <a key={link.label} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
   );
 };
