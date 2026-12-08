@@ -1,24 +1,57 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Shield, Mic, User } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, Mic, User } from "lucide-react";
 import { NotificationDropdown } from "@/components/Notifications/NotificationDropdown";
 import { ThemeToggle } from "@/components/Theme/ThemeToggle";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { getToken, authApi } from "@/lib/api";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
-// Knowledge base from chatbot for answering queries
 const FAQs = [
-  { q: /hello|hi|hey/i, a: "Hi! I'm Civic. I can help you report issues, find the map, and answer questions about this app." },
-  { q: /report|issue|complaint/i, a: "To report an issue, go to Report Issue, fill details, attach a photo, and submit. You'll get updates in your dashboard." },
-  { q: /map|explore/i, a: "Open Map Explorer to view reported issues on the map and filter by category or status." },
-  { q: /login|sign ?in/i, a: "Use Login to access your account. New users can sign up from the Signup page." },
-  { q: /privacy|data/i, a: "We respect your privacy. Read our Privacy Policy page for details on data usage and storage." },
-  { q: /contact|support|help/i, a: "You can reach the team via the Contact page. Provide a brief description and your email." },
-  { q: /categories|types|what can i report/i, a: "You can report roads, streetlights, garbage, drainage, buildings, and other civic infrastructure issues." },
-  { q: /photo|image|picture|upload/i, a: "Please upload clear images (JPEG/PNG/WebP). Avoid photos with faces for privacy. Max size is shown on the form." },
-  { q: /dashboard|account|my reports/i, a: "Open your Account or Dashboard to track the civic issues you have submitted." },
+  {
+    q: /hello|hi|hey/i,
+    a: "Hi! I'm Civic. I can help you report issues, find the map, and answer questions about this app.",
+  },
+  {
+    q: /report|issue|complaint/i,
+    a: "To report an issue, go to Report Issue, fill details, attach a photo, and submit. You'll get updates in your dashboard.",
+  },
+  {
+    q: /map|explore/i,
+    a: "Open Map Explorer to view reported issues on the map and filter by category or status.",
+  },
+  {
+    q: /login|sign ?in/i,
+    a: "Use Login to access your account. New users can sign up from the Signup page.",
+  },
+  {
+    q: /privacy|data/i,
+    a: "We respect your privacy. Read our Privacy Policy page for details on data usage and storage.",
+  },
+  {
+    q: /contact|support|help/i,
+    a: "You can reach the team via the Contact page. Provide a brief description and your email.",
+  },
+  {
+    q: /categories|types|what can i report/i,
+    a: "You can report roads, streetlights, garbage, drainage, buildings, and other civic infrastructure issues.",
+  },
+  {
+    q: /photo|image|picture|upload/i,
+    a: "Please upload clear images (JPEG/PNG/WebP). Avoid photos with faces for privacy. Max size is shown on the form.",
+  },
+  {
+    q: /dashboard|account|my reports/i,
+    a: "Open your Account or Dashboard to track the civic issues you have submitted.",
+  },
 ];
 
 function answerFromKnowledgeBase(message: string): string {
@@ -26,6 +59,33 @@ function answerFromKnowledgeBase(message: string): string {
     if (item.q.test(message)) return item.a;
   }
   return "I'm Civic. Tell me what you need help with: reporting an issue, using the map, logging in, or privacy/contact info.";
+}
+
+/** Flat civic mark — map pin over a block; no gradient tile. */
+function CivicWordmarkMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={cn("h-5 w-5 text-primary", className)}
+    >
+      <rect
+        x="4"
+        y="10"
+        width="16"
+        height="10"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <path
+        d="M12 3.5C9.5 3.5 7.5 5.5 7.5 8c0 3.2 4.5 7.5 4.5 7.5S16.5 11.2 16.5 8c0-2.5-2-4.5-4.5-4.5z"
+        fill="currentColor"
+      />
+      <circle cx="12" cy="8" r="1.6" className="fill-background" />
+    </svg>
+  );
 }
 
 export const Header = () => {
@@ -46,7 +106,9 @@ export const Header = () => {
       const { data, error } = await authApi.me();
       if (!error && data?.user) {
         setIsLoggedIn(true);
-        setUserName(data.profile?.name || data.user.email?.split("@")[0] || "User");
+        setUserName(
+          data.profile?.name || data.user.email?.split("@")[0] || "User"
+        );
       } else {
         setIsLoggedIn(false);
         setUserName(null);
@@ -61,11 +123,10 @@ export const Header = () => {
     return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-
   const startListening = () => {
     const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       alert(
@@ -126,165 +187,161 @@ export const Header = () => {
     }
   };
 
+  const navItems = [
+    { href: "/report", label: t("header.reportIssue") },
+    { href: "/map", label: t("header.mapExplorer") },
+    { href: "/about", label: t("header.about") },
+    { href: "/contact", label: t("header.contact") },
+  ] as const;
+
   const navLinkClass =
-    "whitespace-nowrap text-sm font-medium text-foreground/90 hover:text-primary transition-colors";
+    "whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+  const goAuth = () => {
+    window.location.href = isLoggedIn ? "/account" : "/login";
+    setIsMobileMenuOpen(false);
+  };
 
   return (
-    <header className="theme-surface sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-14 sm:h-16 items-center gap-3">
-          {/* Logo & Brand — visual brand preserved; not a document H1 */}
-          <a href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md gradient-civic">
-              <Shield className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
-            </div>
-            <div className="hidden min-w-0 sm:block">
-              <p className="truncate text-base font-semibold leading-tight text-foreground">
-                {t("header.brand")}
-              </p>
-              <p className="truncate text-[11px] leading-tight text-muted-foreground">
-                {t("header.tagline")}
-              </p>
-            </div>
+        <div className="flex h-14 items-center gap-4 sm:h-16 sm:gap-6">
+          <a
+            href="/"
+            className="flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <CivicWordmarkMark />
+            <span className="truncate text-[15px] font-medium tracking-tight text-foreground">
+              {t("header.brand")}
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
           <nav
-            className="ml-4 hidden items-center gap-5 lg:gap-6 md:flex"
+            className="ml-2 hidden items-center gap-6 md:flex lg:gap-8"
             aria-label="Primary"
           >
-            <a href="/report" className={navLinkClass}>
-              {t("header.reportIssue")}
-            </a>
-            <a href="/map" className={navLinkClass}>
-              {t("header.mapExplorer")}
-            </a>
-            <a href="/about" className={navLinkClass}>
-              {t("header.about")}
-            </a>
-            <a href="/contact" className={navLinkClass}>
-              {t("header.contact")}
-            </a>
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} className={navLinkClass}>
+                {item.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Actions */}
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <NotificationDropdown />
-            <ThemeToggle />
-            <LanguageSwitcher />
+          <div className="ml-auto flex shrink-0 items-center gap-1">
+            <div className="hidden items-center gap-1 sm:flex">
+              <NotificationDropdown />
+              <ThemeToggle />
+              <LanguageSwitcher />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={startListening}
+                title={isListening ? "Listening..." : t("header.askCivic")}
+                aria-label={t("header.askCivic")}
+                aria-pressed={isListening}
+                className={cn(
+                  "h-9 w-9 text-muted-foreground hover:text-foreground",
+                  isListening && "text-destructive hover:text-destructive"
+                )}
+              >
+                <Mic className="h-4 w-4" strokeWidth={1.5} />
+              </Button>
+            </div>
 
-            <Button
-              variant={isListening ? "destructive" : "outline"}
-              size="icon"
-              onClick={startListening}
-              title={isListening ? "Listening..." : t("header.askCivic")}
-              aria-label={t("header.askCivic")}
-              className="hidden h-9 w-9 sm:inline-flex"
-            >
-              <Mic className="h-4 w-4" />
-            </Button>
+            <div className="flex items-center gap-1 sm:hidden">
+              <ThemeToggle />
+            </div>
 
             {isLoggedIn ? (
               <Button
-                className="hidden sm:inline-flex btn-civic-primary h-9 gap-2 px-3"
-                onClick={() => (window.location.href = "/account")}
+                variant="ghost"
+                className="hidden h-9 gap-2 px-2.5 text-sm font-medium text-foreground sm:inline-flex"
+                onClick={goAuth}
               >
-                <User className="h-4 w-4" />
+                <User className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 <span className="max-w-[8rem] truncate">
                   {userName || t("header.myAccount")}
                 </span>
               </Button>
             ) : (
               <Button
-                className="hidden sm:inline-flex btn-civic-primary h-9 px-3"
-                onClick={() => (window.location.href = "/login")}
+                className="hidden h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90 sm:inline-flex"
+                onClick={goAuth}
               >
                 {t("header.login")}
               </Button>
             )}
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-9 w-9 md:hidden"
-              onClick={toggleMobileMenu}
-              aria-expanded={isMobileMenuOpen}
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </Button>
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-9 w-9 md:hidden"
+                  aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                >
+                  <Menu className="h-5 w-5" strokeWidth={1.5} />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                className="flex w-full flex-col gap-0 border-border bg-background p-0 sm:max-w-sm"
+              >
+                <SheetHeader className="border-b border-border px-6 py-5 text-left">
+                  <SheetTitle className="flex items-center gap-2.5 text-base font-medium">
+                    <CivicWordmarkMark />
+                    {t("header.brand")}
+                  </SheetTitle>
+                </SheetHeader>
+
+                <nav
+                  className="flex flex-1 flex-col gap-1 px-3 py-4"
+                  aria-label="Mobile"
+                >
+                  {navItems.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+
+                <div className="mt-auto space-y-4 border-t border-border px-4 py-5">
+                  <div className="flex items-center gap-2">
+                    <NotificationDropdown />
+                    <LanguageSwitcher />
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className={cn(
+                        "h-9 w-9 text-muted-foreground",
+                        isListening && "text-destructive"
+                      )}
+                      onClick={startListening}
+                      aria-label={t("header.askCivic")}
+                      aria-pressed={isListening}
+                    >
+                      <Mic className="h-4 w-4" strokeWidth={1.5} />
+                    </Button>
+                  </div>
+
+                  <Button
+                    className="h-10 w-full rounded-md bg-primary text-primary-foreground shadow-none hover:bg-primary/90"
+                    onClick={goAuth}
+                  >
+                    {isLoggedIn
+                      ? userName || t("header.myAccount")
+                      : t("header.login")}
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden border-t border-border md:!hidden"
-            >
-              <nav className="flex flex-col gap-1 py-3" aria-label="Mobile">
-                <a
-                  href="/report"
-                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
-                >
-                  {t("header.reportIssue")}
-                </a>
-                <a
-                  href="/map"
-                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
-                >
-                  {t("header.mapExplorer")}
-                </a>
-                <a
-                  href="/about"
-                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
-                >
-                  {t("header.about")}
-                </a>
-                <a
-                  href="/contact"
-                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
-                >
-                  {t("header.contact")}
-                </a>
-                <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
-                  <Button
-                    variant={isListening ? "destructive" : "outline"}
-                    className="w-full justify-start gap-2 sm:hidden"
-                    onClick={startListening}
-                    aria-label={t("header.askCivic")}
-                  >
-                    <Mic className="h-4 w-4" />
-                    {t("header.askCivic")}
-                  </Button>
-                  {isLoggedIn ? (
-                    <Button
-                      className="btn-civic-primary w-full gap-2"
-                      onClick={() => (window.location.href = "/account")}
-                    >
-                      <User className="h-4 w-4" />
-                      {userName || t("header.myAccount")}
-                    </Button>
-                  ) : (
-                    <Button
-                      className="btn-civic-primary w-full"
-                      onClick={() => (window.location.href = "/login")}
-                    >
-                      {t("header.login")}
-                    </Button>
-                  )}
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </header>
   );

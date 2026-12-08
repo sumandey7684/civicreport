@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import "./WelcomeModal.css";
 
 const WelcomeModal: React.FC = () => {
   const [showWelcome, setShowWelcome] = useState(false);
@@ -35,30 +33,29 @@ const WelcomeModal: React.FC = () => {
     <>
       {showWelcome && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="welcome-title"
         >
-          <div className="animate-fade-in-down w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--shadow-elevated)] sm:p-8">
-            <div className="mb-5 flex justify-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-md gradient-civic">
-                <Shield className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
-              </div>
-            </div>
+          <div className="w-full max-w-md border border-border bg-card p-6 sm:p-8">
+            <p className="text-xs font-medium text-muted-foreground">
+              CivicReport
+            </p>
             <h2
               id="welcome-title"
-              className="text-center text-2xl font-semibold tracking-tight text-foreground"
+              className="mt-3 text-2xl font-medium tracking-tight text-foreground"
             >
-              Welcome to CivicReport
+              Report what needs fixing
             </h2>
-            <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">
-              Report civic issues, track progress, and help improve your community.
-              Continue to review how we handle your information.
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              File civic issues with photos and location, follow progress, and
+              keep a public record of what gets resolved. Continue to review how
+              we handle your information.
             </p>
             <Button
               onClick={handleEnterWelcome}
-              className="btn-civic-primary mt-6 h-11 w-full"
+              className="mt-8 h-11 w-full rounded-md bg-primary text-primary-foreground shadow-none hover:bg-primary/90"
             >
               Continue
             </Button>
@@ -68,34 +65,48 @@ const WelcomeModal: React.FC = () => {
 
       {showPrivacy && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="privacy-title"
         >
-          <div className="animate-fade-in-down w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--shadow-elevated)] sm:p-8">
+          <div className="w-full max-w-md border border-border bg-card p-6 sm:p-8">
+            <p className="text-xs font-medium text-muted-foreground">
+              Before you continue
+            </p>
             <h2
               id="privacy-title"
-              className="text-center text-2xl font-semibold tracking-tight text-foreground"
+              className="mt-3 text-2xl font-medium tracking-tight text-foreground"
             >
-              Privacy Policy
+              Privacy policy
             </h2>
-            <div className="mt-4 max-h-48 overflow-y-auto text-left text-sm leading-relaxed text-muted-foreground">
+            <div className="mt-4 max-h-48 overflow-y-auto text-sm leading-relaxed text-muted-foreground">
               <ol className="list-decimal space-y-3 pl-5">
                 <li>
-                  By using CivicReport, you agree to the collection and use of your
-                  information in accordance with this policy. Your data will only be
-                  used for improving community services and will not be shared with
-                  unauthorized parties.
+                  By using CivicReport, you agree to the collection and use of
+                  your information in accordance with this policy. Your data
+                  will only be used for improving community services and will
+                  not be shared with unauthorized parties.
                 </li>
                 <li>
-                  Please review this policy carefully before continuing. Continuing
-                  confirms that you understand and accept these terms.
+                  Please review this policy carefully before continuing.
+                  Continuing confirms that you understand and accept these
+                  terms.
                 </li>
               </ol>
+              <p className="mt-4">
+                Full details are available on the{" "}
+                <a
+                  href="/privacy-policy"
+                  className="text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Privacy Policy
+                </a>{" "}
+                page.
+              </p>
             </div>
 
-            <div className="mt-5 flex items-start justify-center gap-2">
+            <div className="mt-6 flex items-start gap-2.5">
               <input
                 type="checkbox"
                 id="accept"
@@ -114,7 +125,7 @@ const WelcomeModal: React.FC = () => {
             <Button
               onClick={handleAcceptPrivacy}
               disabled={!accepted}
-              className="btn-civic-primary mt-6 h-11 w-full disabled:opacity-50"
+              className="mt-6 h-11 w-full rounded-md bg-primary text-primary-foreground shadow-none hover:bg-primary/90 disabled:opacity-50"
             >
               Accept and continue
             </Button>
