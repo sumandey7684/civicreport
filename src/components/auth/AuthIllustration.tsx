@@ -25,7 +25,7 @@ export function AuthIllustration({ className }: AuthIllustrationProps) {
         width="424"
         height="248"
         rx="4"
-        className="fill-[hsl(214_28%_92%)] dark:fill-[hsl(220_16%_16%)]"
+        className="fill-[hsl(214_28%_92%)] dark:fill-[#0A0A0A]"
       />
       <rect
         x="28"
@@ -33,14 +33,14 @@ export function AuthIllustration({ className }: AuthIllustrationProps) {
         width="424"
         height="248"
         rx="4"
-        className="stroke-[hsl(215_25%_70%)] dark:stroke-[hsl(215_16%_32%)]"
+        className="stroke-[hsl(215_25%_70%)] dark:stroke-[#292929]"
         strokeWidth="1"
         opacity="0.55"
       />
 
       {/* Quiet street grid inside the plane */}
       <g
-        className="stroke-[hsl(215_30%_68%)] dark:stroke-[hsl(215_14%_36%)]"
+        className="stroke-[hsl(215_30%_68%)] dark:stroke-[#292929]"
         strokeWidth="1"
         opacity="0.35"
       >
@@ -337,7 +337,7 @@ export function AuthIllustration({ className }: AuthIllustrationProps) {
           width="118"
           height="28"
           rx="2"
-          className="fill-[hsl(0_0%_100%)] dark:fill-[hsl(220_18%_14%)]"
+          className="fill-[hsl(0_0%_100%)] dark:fill-[#0A0A0A]"
           opacity="0.92"
         />
         <rect
@@ -346,7 +346,7 @@ export function AuthIllustration({ className }: AuthIllustrationProps) {
           width="118"
           height="28"
           rx="2"
-          className="stroke-[hsl(215_25%_70%)] dark:stroke-[hsl(215_14%_36%)]"
+          className="stroke-[hsl(215_25%_70%)] dark:stroke-[#292929]"
           strokeWidth="1"
           opacity="0.5"
         />
@@ -354,7 +354,7 @@ export function AuthIllustration({ className }: AuthIllustrationProps) {
         <text
           x="26"
           y="18"
-          className="fill-[hsl(220_20%_28%)] dark:fill-[hsl(210_20%_88%)]"
+          className="fill-[hsl(220_20%_28%)] dark:fill-[#E5E5E5]"
           style={{ fontSize: "11px", fontFamily: "ui-sans-serif, system-ui, sans-serif" }}
         >
           Open reports

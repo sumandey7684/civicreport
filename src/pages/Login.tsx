@@ -45,7 +45,7 @@ const signupValidators = {
 };
 
 const inputClass =
-  "h-11 rounded-lg border-border/80 bg-background shadow-none focus-visible:ring-1 focus-visible:ring-ring";
+  "h-11 rounded-lg border-border/80 bg-background shadow-none focus-visible:ring-1 focus-visible:ring-ring dark:border-[#292929] dark:bg-[#0A0A0A]";
 
 const Login = () => {
   const navigate = useNavigate();

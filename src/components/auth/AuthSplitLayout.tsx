@@ -20,25 +20,25 @@ export function AuthSplitLayout({
   return (
     <div
       className={cn(
-        "bg-background text-foreground lg:h-[100svh] lg:overflow-hidden",
+        "bg-background text-foreground dark:bg-black lg:h-[100svh] lg:overflow-hidden",
         className
       )}
     >
       <div className="grid min-h-[100svh] lg:h-[100svh] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        {/* Left brand — pale plan surface */}
+        {/* Left brand — pale in light, pure black in dark */}
         <div
           className={cn(
-            "relative border-b border-border/70 lg:h-full lg:border-b-0 lg:border-r",
-            "bg-[hsl(214_24%_96%)] dark:bg-[hsl(220_18%_10%)]"
+            "relative border-b border-border/70 dark:border-[#292929] lg:h-full lg:border-b-0 lg:border-r",
+            "bg-[hsl(214_24%_96%)] dark:bg-black"
           )}
         >
           {brandPanel ?? <AuthBrandPanel className="lg:h-full" />}
         </div>
 
-        {/* Right form — quiet white / card surface */}
+        {/* Right form — card in light, pure black in dark */}
         <div
           className={cn(
-            "relative flex bg-card",
+            "relative flex bg-card dark:bg-black",
             scrollForm
               ? "items-start overflow-y-auto"
               : "items-center lg:overflow-hidden",

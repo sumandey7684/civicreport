@@ -17,7 +17,7 @@ export function AuthFloatingCard({
   return (
     <div
       className={cn(
-        "rounded-md border border-border/60 bg-card/95 px-3 py-2 text-xs leading-snug text-muted-foreground shadow-none",
+        "rounded-md border border-border/60 bg-card/95 px-3 py-2 text-xs leading-snug text-muted-foreground shadow-none dark:border-[#292929] dark:bg-[#0A0A0A]",
         className
       )}
     >
