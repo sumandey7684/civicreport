@@ -18,7 +18,7 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ onAgree }) => {
       <div className="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-[var(--shadow-elevated)] sm:p-8">
         <h2
           id="standalone-privacy-title"
-          className="text-center text-2xl font-semibold tracking-tight text-foreground"
+          className="type-h2 text-center text-foreground"
         >
           Privacy Policy
         </h2>

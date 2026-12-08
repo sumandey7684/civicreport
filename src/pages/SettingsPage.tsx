@@ -137,7 +137,7 @@ const SettingsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-gray-100 via-white to-gray-200 p-8">
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg p-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">⚙️ Settings</h2>
+        <h2 className="type-h1 mb-6 text-foreground">Settings</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Name */}

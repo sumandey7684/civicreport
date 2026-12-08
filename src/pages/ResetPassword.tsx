@@ -50,7 +50,7 @@ const ResetPassword = () => {
       <main className="pt-20 pb-12 flex items-center justify-center">
         <Card className="max-w-md w-full glass-effect">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold">Reset Password</CardTitle>
+            <CardTitle>Reset Password</CardTitle>
           </CardHeader>
           <CardContent>
             {step === 1 && (

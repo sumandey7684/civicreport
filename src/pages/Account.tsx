@@ -119,7 +119,7 @@ const Account: React.FC = () => {
       {/* Header */}
       <header className="bg-white shadow-md sticky top-0 z-20">
         <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
-          <h1 className="text-2xl font-bold text-gray-800">My Account</h1>
+          <h1 className="type-h1 text-foreground">My Account</h1>
           <nav className="space-x-6">
             <Link
               to="/account"
@@ -154,7 +154,7 @@ const Account: React.FC = () => {
               </Avatar>
               <div className="flex-1">
                 <div className="flex items-center space-x-3 mb-2">
-                  <h2 className="text-3xl font-extrabold text-gray-900">
+                  <h2 className="type-h2 text-foreground">
                     {profile?.name || profile?.email?.split('@')[0] || "User"}
                   </h2>
                   <Badge variant="secondary">Citizen</Badge>
@@ -209,7 +209,7 @@ const Account: React.FC = () => {
                     <div key={issue.id} className="rounded-xl border border-gray-200 p-4">
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div>
-                          <h3 className="font-semibold text-gray-900">{issue.title}</h3>
+                          <h3 className="type-h4 text-foreground">{issue.title}</h3>
                           <p className="mt-1 text-sm text-gray-600">
                             {issue.description || "No description provided."}
                           </p>
@@ -242,8 +242,8 @@ const Account: React.FC = () => {
               <div className="flex items-center space-x-4">
                 <MapPin className="h-8 w-8 text-blue-600" />
                 <div>
-                  <p className="text-2xl font-bold text-gray-900">{stats.reportsSubmitted}</p>
-                  <p className="text-gray-600">Reports Submitted</p>
+                  <p className="type-h3 type-data text-foreground">{stats.reportsSubmitted}</p>
+                  <p className="type-body-sm text-muted-foreground">Reports Submitted</p>
                 </div>
               </div>
             </CardContent>
@@ -253,8 +253,8 @@ const Account: React.FC = () => {
               <div className="flex items-center space-x-4">
                 <Award className="h-8 w-8 text-green-600" />
                 <div>
-                  <p className="text-2xl font-bold text-gray-900">{stats.rewardsEarned}</p>
-                  <p className="text-gray-600">Rewards Earned</p>
+                  <p className="type-h3 type-data text-foreground">{stats.rewardsEarned}</p>
+                  <p className="type-body-sm text-muted-foreground">Rewards Earned</p>
                 </div>
               </div>
             </CardContent>
@@ -264,8 +264,8 @@ const Account: React.FC = () => {
               <div className="flex items-center space-x-4">
                 <Activity className="h-8 w-8 text-purple-600" />
                 <div>
-                  <p className="text-2xl font-bold text-gray-900">{stats.issuesResolved}</p>
-                  <p className="text-gray-600">Issues Resolved</p>
+                  <p className="type-h3 type-data text-foreground">{stats.issuesResolved}</p>
+                  <p className="type-body-sm text-muted-foreground">Issues Resolved</p>
                 </div>
               </div>
             </CardContent>

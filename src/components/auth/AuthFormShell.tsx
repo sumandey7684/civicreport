@@ -33,7 +33,7 @@ export function AuthFormShell({
       ) : null}
 
       <header className="mb-8 space-y-2">
-        <h1 className="text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
+        <h1 className="type-h1 text-foreground">
           {title}
         </h1>
         {description ? (

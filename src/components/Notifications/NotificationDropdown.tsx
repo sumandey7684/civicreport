@@ -126,7 +126,7 @@ export const NotificationDropdown = () => {
               <div className="glass-effect rounded-lg border border-border shadow-lg">
                 {/* Header */}
                 <div className="flex items-center justify-between p-4 border-b border-border">
-                  <h3 className="text-lg font-semibold text-foreground">Notifications</h3>
+                  <h3 className="type-h3 text-foreground">Notifications</h3>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -225,7 +225,7 @@ export const NotificationDropdown = () => {
           >
             <div className="glass-effect rounded-xl border border-border shadow-2xl w-full max-w-lg mx-auto">
               <div className="flex items-center justify-between p-4 border-b border-border">
-                <h3 className="text-lg font-semibold text-foreground">All Notifications</h3>
+                <h3 className="type-h3 text-foreground">All Notifications</h3>
                 <Button size="sm" variant="ghost" onClick={() => setShowAll(false)} className="h-8 w-8 p-0">
                   <X className="h-4 w-4" />
                 </Button>

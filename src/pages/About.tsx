@@ -100,11 +100,12 @@ const About = () => {
                 </p>
                 <h1
                   id="about-heading"
-                  className="mt-3 max-w-2xl text-3xl font-medium tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+                  className="type-display mt-3 max-w-2xl text-foreground"
                 >
-                  Civic reporting for neighborhoods that need a public record
+                  Civic reporting for neighborhoods that need a{" "}
+                  <span className="type-editorial italic">public record</span>
                 </h1>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                <p className="type-body-lg mt-5 max-w-xl text-muted-foreground">
                   CivicReport helps citizens file civic problems with photos and
                   location, browse what is already on the map, and follow status
                   from an authenticated account.
@@ -149,7 +150,7 @@ const About = () => {
                 </p>
                 <h2
                   id="purpose-heading"
-                  className="mt-3 max-w-xs text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                  className="type-h2 mt-3 max-w-xs text-foreground"
                 >
                   Bridge citizens and the issues they report
                 </h2>
@@ -184,7 +185,7 @@ const About = () => {
                 </p>
                 <h2
                   id="principles-heading"
-                  className="mt-3 max-w-sm text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                  className="type-h2 mt-3 max-w-sm text-foreground"
                 >
                   Transparency, participation, and follow-through
                 </h2>
@@ -210,7 +211,7 @@ const About = () => {
                     </span>
                   </div>
                   <div className="sm:col-span-4">
-                    <h3 className="text-base font-medium text-foreground sm:text-lg">
+                    <h3 className="type-h3 text-foreground">
                       {item.title}
                     </h3>
                   </div>
@@ -237,7 +238,7 @@ const About = () => {
               </p>
               <h2
                 id="how-heading"
-                className="mt-3 text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                className="type-h2 mt-3 text-foreground"
               >
                 From a filed report to a status you can check
               </h2>
@@ -259,7 +260,7 @@ const About = () => {
                     </span>
                   </div>
                   <div className="sm:col-span-4">
-                    <h3 className="text-lg font-medium tracking-tight text-foreground">
+                    <h3 className="type-h3 text-foreground">
                       {step.title}
                     </h3>
                   </div>
@@ -286,7 +287,7 @@ const About = () => {
                 </p>
                 <h2
                   id="about-cta-heading"
-                  className="mt-3 max-w-xl text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+                  className="type-h2 mt-3 max-w-xl text-foreground"
                 >
                   Put a local issue on record
                 </h2>

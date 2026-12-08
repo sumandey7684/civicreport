@@ -159,7 +159,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "10px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             CR-2041 · Ward 12
@@ -170,7 +170,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-foreground"
             style={{
               fontSize: "13px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
               fontWeight: 500,
             }}
           >
@@ -182,7 +182,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-primary"
             style={{
               fontSize: "11px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             In progress
@@ -206,7 +206,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "11px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Issue journey
@@ -217,7 +217,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-foreground"
             style={{
               fontSize: "14px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
               fontWeight: 500,
             }}
           >
@@ -256,7 +256,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-foreground"
             style={{
               fontSize: "12px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
               fontWeight: 500,
             }}
           >
@@ -268,7 +268,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "10px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Photo and location filed
@@ -289,7 +289,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-foreground"
             style={{
               fontSize: "12px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
               fontWeight: 500,
             }}
           >
@@ -301,7 +301,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "10px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Routed to local team
@@ -322,7 +322,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-foreground"
             style={{
               fontSize: "12px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
               fontWeight: 500,
             }}
           >
@@ -334,7 +334,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "10px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Work scheduled on site
@@ -354,7 +354,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "12px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Resolved
@@ -365,7 +365,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
             className="fill-muted-foreground"
             style={{
               fontSize: "10px",
-              fontFamily: "ui-sans-serif, system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             Stays on the public record

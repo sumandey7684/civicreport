@@ -14,8 +14,60 @@ export default {
     },
     extend: {
       fontFamily: {
-        inter: ['Inter', 'system-ui', 'sans-serif'],
-        poppins: ['Poppins', 'system-ui', 'sans-serif'],
+        /** Primary UI + reading — Google Sans Flex */
+        sans: [
+          '"Google Sans Flex"',
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif",
+        ],
+        /** Headings / hierarchy — Poppins */
+        heading: ["Poppins", "system-ui", "sans-serif"],
+        poppins: ["Poppins", "system-ui", "sans-serif"],
+        /** Editorial accent — Playfair Display (selective) */
+        editorial: ['"Playfair Display"', "Georgia", "Times New Roman", "serif"],
+        /** Legacy alias — maps old `font-inter` to the UI stack */
+        inter: [
+          '"Google Sans Flex"',
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace",
+        ],
+      },
+      fontSize: {
+        /* Central scale — pairs with CSS vars in index.css */
+        "type-caption": [
+          "0.75rem",
+          { lineHeight: "1.35", letterSpacing: "0.01em", fontWeight: "400" },
+        ],
+        "type-label": [
+          "0.8125rem",
+          { lineHeight: "1.4", letterSpacing: "0.01em", fontWeight: "500" },
+        ],
+        "type-body-sm": [
+          "0.875rem",
+          { lineHeight: "1.55", letterSpacing: "0", fontWeight: "400" },
+        ],
+        "type-body": [
+          "1rem",
+          { lineHeight: "1.65", letterSpacing: "0", fontWeight: "400" },
+        ],
+        "type-body-lg": [
+          "1.0625rem",
+          { lineHeight: "1.65", letterSpacing: "0", fontWeight: "400" },
+        ],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -74,7 +74,7 @@ function WardDetailBody({
           <p className="text-xs font-medium text-muted-foreground">
             Ward {ward.id}
           </p>
-          <h2 className="mt-1 text-lg font-medium tracking-tight text-foreground">
+          <h2 className="type-h3 mt-1 text-foreground">
             {ward.name.replace(/^Ward \d+ - /, "")}
           </h2>
         </div>
@@ -190,10 +190,10 @@ const MapExplorer = () => {
                 >
                   Back to home
                 </button>
-                <h1 className="mt-3 text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+                <h1 className="type-h1 mt-3 text-foreground">
                   Map explorer
                 </h1>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="type-body mt-2 text-muted-foreground">
                   Browse Bhubaneswar wards on the map. Search or filter markers,
                   then open a ward to inspect its sample issue count.
                 </p>

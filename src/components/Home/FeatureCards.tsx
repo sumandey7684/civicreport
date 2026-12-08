@@ -63,7 +63,7 @@ export const FeatureCards = () => {
             </p>
             <h2
               id="features-heading"
-              className="mt-3 max-w-sm text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+              className="type-h2 mt-3 max-w-sm text-foreground"
             >
               Tools for filing and following civic issues
             </h2>
@@ -89,7 +89,7 @@ export const FeatureCards = () => {
               </div>
 
               <div className="sm:col-span-4">
-                <h3 className="text-base font-medium text-foreground sm:text-lg">
+                <h3 className="type-h3 text-foreground">
                   {item.title}
                 </h3>
               </div>

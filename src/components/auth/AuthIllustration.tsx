@@ -355,7 +355,7 @@ export function AuthIllustration({ className }: AuthIllustrationProps) {
           x="26"
           y="18"
           className="fill-[hsl(220_20%_28%)] dark:fill-[#E5E5E5]"
-          style={{ fontSize: "11px", fontFamily: "ui-sans-serif, system-ui, sans-serif" }}
+          style={{ fontSize: "11px", fontFamily: "var(--font-sans)" }}
         >
           Open reports
         </text>

@@ -55,7 +55,7 @@ export const Footer = () => {
               className="inline-flex items-center gap-2.5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <CivicWordmarkMark />
-              <span className="text-[15px] font-medium tracking-tight">
+              <span className="font-heading text-[15px] font-medium tracking-tight">
                 CivicReport
               </span>
             </a>

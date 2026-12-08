@@ -17,11 +17,12 @@ export const CTA = () => {
             </p>
             <h2
               id="cta-heading"
-              className="mt-3 max-w-xl text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+              className="type-h2 mt-3 max-w-xl text-foreground"
             >
-              File a report, then keep following it
+              File a report, then keep{" "}
+              <span className="type-editorial italic">following it</span>
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+            <p className="type-body-lg mt-4 max-w-lg text-muted-foreground">
               Add a photo and location to put an issue on record. Explore what
               neighbors have already filed, or open your account later to check
               status.

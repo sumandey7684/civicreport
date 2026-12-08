@@ -57,10 +57,10 @@ export const PrivacyPolicy = () => {
             transition={{ duration: 0.6 }}
             className="text-center space-y-4 mb-12"
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+            <h1 className="type-display text-foreground">
               Privacy Policy
             </h1>
-            <p className="text-muted-foreground text-lg">
+            <p className="type-body-lg text-muted-foreground">
               Last updated: September 2025
             </p>
           </motion.div>
@@ -76,10 +76,10 @@ export const PrivacyPolicy = () => {
                 viewport={{ once: true }}
                 className="rounded-2xl bg-card shadow-sm p-6 hover:shadow-md transition-shadow border"
               >
-                <h2 className="text-2xl font-semibold text-foreground mb-3">
+                <h2 className="type-h2 mb-3 text-foreground">
                   {section.title}
                 </h2>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="type-body text-muted-foreground">
                   {section.content}
                 </p>
               </motion.div>

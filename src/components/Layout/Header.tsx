@@ -195,7 +195,7 @@ export const Header = () => {
   ] as const;
 
   const navLinkClass =
-    "whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    "type-nav whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   const goAuth = () => {
     window.location.href = isLoggedIn ? "/account" : "/login";
@@ -211,7 +211,7 @@ export const Header = () => {
             className="flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <CivicWordmarkMark />
-            <span className="truncate text-[15px] font-medium tracking-tight text-foreground">
+            <span className="truncate font-heading text-[15px] font-medium tracking-tight text-foreground">
               {t("header.brand")}
             </span>
           </a>

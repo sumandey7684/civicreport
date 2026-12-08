@@ -75,6 +75,10 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 0 0% 9%;
     --sidebar-border: 0 0% 90%;
     --sidebar-ring: 215 85% 45%;
+    --font-sans: "Google Sans Flex", system-ui, -apple-system, "Segoe UI",
+      Roboto, sans-serif;
+    --font-heading: Poppins, system-ui, sans-serif;
+    --font-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
   }
 
   .dark {
@@ -137,20 +141,24 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-inter antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans, "Google Sans Flex", system-ui, sans-serif);
   }
 
-  /* Government Typography */
+  /* Aligned with src/index.css typography roles */
   .text-civic-heading {
-    @apply text-2xl font-bold tracking-tight text-foreground;
+    font-family: var(--font-heading, Poppins, system-ui, sans-serif);
+    @apply text-2xl font-medium tracking-tight text-foreground;
   }
-  
+
   .text-civic-subheading {
-    @apply text-lg font-semibold text-muted-foreground;
+    font-family: var(--font-sans, "Google Sans Flex", system-ui, sans-serif);
+    @apply text-lg font-medium text-muted-foreground;
   }
-  
+
   .text-civic-body {
-    @apply text-base text-foreground leading-relaxed;
+    font-family: var(--font-sans, "Google Sans Flex", system-ui, sans-serif);
+    @apply text-base leading-relaxed text-foreground;
   }
 }
 

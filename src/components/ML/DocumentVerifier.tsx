@@ -236,7 +236,7 @@ const DocumentVerifier: React.FC<DocumentVerifierProps> = ({ onVerified, onSkip 
             <div className="mx-auto mb-3 h-14 w-14 rounded-full bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-500/25">
               <ShieldCheck className="h-7 w-7 text-white" />
             </div>
-            <CardTitle className="text-2xl font-bold text-white">
+            <CardTitle className="text-white">
               {t("verification.title")}
             </CardTitle>
             <CardDescription className="text-blue-200/60">

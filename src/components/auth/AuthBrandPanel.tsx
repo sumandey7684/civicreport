@@ -44,18 +44,20 @@ export function AuthBrandPanel({ className }: AuthBrandPanelProps) {
       {/* Brand row — left-aligned editorial, not centered template stack */}
       <div className="relative z-10 flex items-center gap-2.5">
         <CivicMark />
-        <span className="text-[15px] font-medium tracking-tight text-foreground">
+        <span className="font-heading text-[15px] font-medium tracking-tight text-foreground">
           CivicReport
         </span>
       </div>
 
       {/* Copy sits in calm space above the map */}
       <div className="relative z-10 mt-10 max-w-md lg:mt-14">
-        <h2 className="text-[2rem] font-medium leading-[1.12] tracking-tight text-foreground sm:text-[2.35rem] lg:text-[2.6rem]">
+        <h2 className="type-display text-foreground">
           <span className="block">Your city,</span>
-          <span className="block text-primary">your record.</span>
+          <span className="type-editorial italic block text-primary">
+            your record.
+          </span>
         </h2>
-        <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
+        <p className="type-body mt-4 max-w-sm text-muted-foreground">
           Report civic problems, follow the route to resolution, and keep a
           public trail of what gets fixed.
         </p>

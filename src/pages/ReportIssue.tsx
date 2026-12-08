@@ -412,10 +412,10 @@ const ReportIssue = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-center"
               >
-                <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-4">
+                <h1 className="type-display mb-4 text-foreground">
                   Report Civic Issue
                 </h1>
-                <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                <p className="type-body-lg mx-auto max-w-3xl text-muted-foreground">
                   Help improve your community by reporting civic issues. Your
                   reports help authorities prioritize and resolve problems faster.
                 </p>
@@ -436,8 +436,8 @@ const ReportIssue = () => {
                     <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
                       <LogIn className="h-10 w-10 text-primary" />
                     </div>
-                    <CardTitle className="text-2xl">Please Login First</CardTitle>
-                    <CardDescription className="text-lg">
+                    <CardTitle>Please Login First</CardTitle>
+                    <CardDescription className="type-body-lg">
                       Please login first and report then for better functionality.
                     </CardDescription>
                   </CardHeader>
@@ -521,7 +521,7 @@ const ReportIssue = () => {
 
         {/* Report Issue Header with Voice Assistant on right */}
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold">Reported Issues</h2>
+          <h2 className="type-h2">Reported Issues</h2>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -642,7 +642,7 @@ const ReportIssue = () => {
             </button>
           </div>
         </div>
-        <h2 className="text-2xl font-bold mb-4">Reported Issues</h2>
+        <h2 className="type-h2 mb-4">Reported Issues</h2>
         <div className="space-y-4 mb-8">
           {issues.length === 0 ? (
             <div className="text-muted-foreground">No issues reported yet.</div>
@@ -685,10 +685,10 @@ const ReportIssue = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-4">
+            <h1 className="type-display mb-4 text-foreground">
               Report Civic Issue
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl">
+            <p className="type-body-lg max-w-3xl text-muted-foreground">
               Help improve your community by reporting civic issues. Your
               reports help authorities prioritize and resolve problems faster.
             </p>
@@ -705,7 +705,7 @@ const ReportIssue = () => {
           >
             <Card className="glass-effect border-0 shadow-[var(--shadow-elevated)]">
               <CardHeader>
-                <CardTitle className="text-2xl">Issue Details</CardTitle>
+                <CardTitle>Issue Details</CardTitle>
                 <CardDescription>
                   Please provide detailed information about the civic issue
                   you're reporting

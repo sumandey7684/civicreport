@@ -44,11 +44,11 @@ const WelcomeModal: React.FC = () => {
             </p>
             <h2
               id="welcome-title"
-              className="mt-3 text-2xl font-medium tracking-tight text-foreground"
+              className="type-h2 mt-3 text-foreground"
             >
               Report what needs fixing
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="type-body-sm mt-3 text-muted-foreground">
               File civic issues with photos and location, follow progress, and
               keep a public record of what gets resolved. Continue to review how
               we handle your information.
@@ -76,7 +76,7 @@ const WelcomeModal: React.FC = () => {
             </p>
             <h2
               id="privacy-title"
-              className="mt-3 text-2xl font-medium tracking-tight text-foreground"
+              className="type-h2 mt-3 text-foreground"
             >
               Privacy policy
             </h2>

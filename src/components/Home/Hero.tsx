@@ -23,15 +23,16 @@ export const Hero = () => {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-16">
           {/* Primary content */}
           <div className="flex flex-col justify-center lg:col-span-5">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground">
+            <p className="type-label text-muted-foreground">
               CivicReport
             </p>
 
-            <h1 className="mt-4 max-w-md text-3xl font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-              Follow a civic issue from report to resolution
+            <h1 className="type-display mt-4 max-w-md text-foreground">
+              Follow a civic issue from{" "}
+              <span className="type-editorial italic">report to resolution</span>
             </h1>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+            <p className="type-body-lg mt-5 max-w-md text-muted-foreground">
               File a problem with a photo and location. Track each status update
               as local teams work on it. The record stays open until the work is
               done.

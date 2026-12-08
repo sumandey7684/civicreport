@@ -193,7 +193,7 @@ const IssueDetector: React.FC<IssueDetectorProps> = ({ onDetectionComplete }) =>
         {/* Detection Results */}
         {analysisComplete && results.length > 0 && (
           <div className="space-y-3 animate-in slide-in-from-bottom-2">
-            <h4 className="text-sm font-semibold flex items-center gap-2">
+            <h4 className="type-h4 flex items-center gap-2">
               {results[0].category === "invalid" || results[0].category === "error" ? (
                 <><AlertTriangle className="h-4 w-4 text-red-500" /> Image not accepted</>
               ) : results[0].confidence > 0 ? (
@@ -219,7 +219,7 @@ const IssueDetector: React.FC<IssueDetectorProps> = ({ onDetectionComplete }) =>
                         style={{ width: `${Math.round(result.confidence * 100)}%` }}
                       />
                     </div>}
-                    {result.confidence > 0 && <span className="text-xs font-mono font-bold">{Math.round(result.confidence * 100)}%</span>}
+                    {result.confidence > 0 && <span className="font-mono text-xs font-medium tabular-nums">{Math.round(result.confidence * 100)}%</span>}
                   </div>
                 </div>
               ))}

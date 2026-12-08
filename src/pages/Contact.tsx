@@ -251,11 +251,12 @@ const Contact = () => {
                 </p>
                 <h1
                   id="contact-heading"
-                  className="mt-3 text-3xl font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
+                  className="type-display mt-3 text-foreground"
                 >
-                  Reach BMC or write to CivicReport
+                  Reach BMC or write to{" "}
+                  <span className="type-editorial italic">CivicReport</span>
                 </h1>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]">
+                <p className="type-body-lg mt-4 text-muted-foreground">
                   Tap a fast channel for municipal help, or send a platform
                   message with the form.
                 </p>
@@ -280,7 +281,7 @@ const Contact = () => {
                   <span className="block text-xs font-medium text-muted-foreground">
                     {action.label}
                   </span>
-                  <span className="mt-2 block text-lg font-medium tracking-tight text-foreground tabular-nums transition-colors group-hover:text-primary sm:text-xl">
+                  <span className="type-h3 mt-2 block tabular-nums text-foreground transition-colors group-hover:text-primary">
                     {action.value}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
@@ -304,7 +305,7 @@ const Contact = () => {
                       <p className="text-xs font-medium text-muted-foreground">
                         CivicReport
                       </p>
-                      <h2 className="mt-2 text-2xl font-medium tracking-tight text-foreground">
+                      <h2 className="type-h2 mt-2 text-foreground">
                         Send a message
                       </h2>
                     </div>
@@ -486,7 +487,7 @@ const Contact = () => {
                   <p className="text-xs font-medium text-muted-foreground">
                     Bhubaneswar Municipal Corporation
                   </p>
-                  <h2 className="mt-2 text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+                  <h2 className="type-h2 mt-2 text-foreground">
                     Office & channels
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -495,7 +496,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-medium text-muted-foreground">
+                  <h3 className="type-label text-muted-foreground">
                     Direct channels
                   </h3>
                   <ul className="mt-3 divide-y divide-border border-y border-border">
@@ -536,7 +537,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-medium text-muted-foreground">
+                  <h3 className="type-label text-muted-foreground">
                     Officers
                   </h3>
                   <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
