@@ -1,6 +1,5 @@
-
 import React, { useState, useRef, useEffect } from "react";
-import { MessageSquare, Send, Sparkles } from "lucide-react";
+import { MessageSquare, Send, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 // Simple local knowledge base for "Civic" assistant
@@ -82,7 +81,6 @@ const Chatbot = () => {
     setTyping(true);
     const command = navigationCommand(userMessage);
     if (command) navigate(command.path);
-    // Simulate thinking delay
     await new Promise((r) => setTimeout(r, 450));
     const reply = command?.reply || answerFromKnowledgeBase(userMessage);
     setMessages((msgs) => [...msgs, { sender: "bot", text: reply, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }]);
@@ -110,69 +108,58 @@ const Chatbot = () => {
     <>
       {!open && (
         <button
-          className="fixed bottom-6 right-6 rounded-2xl shadow-xl w-16 h-16 flex items-center justify-center z-50 transition-transform duration-300 hover:scale-110"
+          type="button"
+          className="civic-fab"
           onClick={() => setOpen(true)}
           aria-label="Open Civic chat"
-          style={{
-            background: "linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.15))",
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
-            border: "1px solid rgba(255,255,255,0.35)",
-            boxShadow: "0 10px 30px rgba(31,38,135,0.25)",
-          }}
         >
-          <MessageSquare className="text-indigo-600" size={28} />
+          <MessageSquare className="h-5 w-5" aria-hidden="true" />
         </button>
       )}
 
       {open && (
-        <div
-          className="fixed bottom-6 right-6 w-80 flex flex-col z-50 transition-all duration-300 rounded-3xl"
-          style={{
-            background: "linear-gradient(135deg, rgba(255,255,255,0.55), rgba(244,244,255,0.35))",
-            backdropFilter: "blur(10px)",
-            WebkitBackdropFilter: "blur(10px)",
-            border: "1px solid rgba(255,255,255,0.25)",
-            boxShadow: "0 12px 40px rgba(31,38,135,0.28)",
-          }}
-        >
-          <div className="px-4 py-3 border-b-0 font-bold flex justify-between items-center rounded-t-3xl bg-white/30 backdrop-blur-md shadow-sm">
+        <div className="civic-chat-panel" role="dialog" aria-label="Civic chat">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-xl flex items-center justify-center bg-white/60 border border-white/70 shadow-sm">
-                <MessageSquare className="text-indigo-600" size={18} />
+              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="tracking-wide">Civic</span>
-              <Sparkles className="text-indigo-500" size={16} />
+              <span className="text-sm font-semibold text-foreground">Civic</span>
             </div>
             <button
-              className="text-lg px-2 py-0 text-gray-600 hover:text-red-400"
+              type="button"
+              className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               onClick={() => setOpen(false)}
               aria-label="Close Civic chat"
             >
-              ×
+              <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-4 py-3 scrollbar-thin scrollbar-thumb-rounded scrollbar-thumb-gray-300" style={{ maxHeight: 360 }}>
+          <div className="flex-1 overflow-y-auto px-4 py-3" style={{ maxHeight: 360 }}>
             {messages.map((msg, idx) => (
               <div
                 key={idx}
                 className={`mb-2 flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`px-3 py-2 rounded-2xl text-sm max-w-[75%] shadow-sm ${
+                  className={`max-w-[75%] rounded-md px-3 py-2 text-sm shadow-[var(--shadow-card)] ${
                     msg.sender === "user"
-                      ? "bg-white/70 text-gray-900"
-                      : "bg-white/45 text-gray-800"
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border bg-muted text-foreground"
                   }`}
-                  style={{
-                    border: msg.sender === "user" ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(229,231,235,0.6)",
-                    backdropFilter: "blur(10px)",
-                  }}
                 >
                   <div className="leading-relaxed">{msg.text}</div>
                   {msg.time && (
-                    <div className="mt-1 text-[10px] text-gray-500 text-right">{msg.time}</div>
+                    <div
+                      className={`mt-1 text-right text-[10px] ${
+                        msg.sender === "user"
+                          ? "text-primary-foreground/70"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {msg.time}
+                    </div>
                   )}
                 </div>
               </div>
@@ -180,15 +167,13 @@ const Chatbot = () => {
 
             {typing && (
               <div className="mb-2 flex justify-start">
-                <div className="px-3 py-2 rounded-2xl text-sm max-w-[60%] bg-white/55 text-gray-700 shadow-sm" style={{ backdropFilter: "blur(10px)", border: "1px solid rgba(229,231,235,0.6)" }}>
-                  <div className="flex items-center gap-2">
-                    <MessageSquare className="text-indigo-600" size={14} />
-                    <span className="inline-flex gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: "120ms" }} />
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: "240ms" }} />
-                    </span>
-                  </div>
+                <div className="flex max-w-[60%] items-center gap-2 rounded-md border border-border bg-muted px-3 py-2 text-sm text-muted-foreground">
+                  <MessageSquare className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  <span className="inline-flex gap-1">
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground" style={{ animationDelay: "0ms" }} />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground" style={{ animationDelay: "120ms" }} />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground" style={{ animationDelay: "240ms" }} />
+                  </span>
                 </div>
               </div>
             )}
@@ -197,7 +182,8 @@ const Chatbot = () => {
               {quickPrompts.map((p) => (
                 <button
                   key={p}
-                  className="text-xs px-2 py-1 rounded-full bg-white/60 hover:bg-white/80 border border-white/70 text-gray-700"
+                  type="button"
+                  className="rounded-md border border-border bg-background px-2 py-1.5 text-left text-xs text-foreground transition-colors hover:bg-muted"
                   onClick={() => {
                     setMessages((m) => [...m, { sender: "user", text: p, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }]);
                     respondLocally(p);
@@ -211,9 +197,12 @@ const Chatbot = () => {
             <div ref={chatEndRef} />
           </div>
 
-          <form onSubmit={handleSend} className="flex items-center gap-2 border-t-0 bg-white/30 backdrop-blur-md rounded-b-3xl shadow-sm px-2 py-2">
+          <form
+            onSubmit={handleSend}
+            className="flex items-center gap-2 border-t border-border bg-card px-2 py-2"
+          >
             <input
-              className="flex-1 px-3 py-2 outline-none bg-white/60 rounded-xl text-black placeholder:text-gray-500 border border-white/70"
+              className="h-9 flex-1 rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -222,10 +211,10 @@ const Chatbot = () => {
             />
             <button
               type="submit"
-              className="px-3 py-2 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-500 to-pink-500 text-white font-semibold shadow-md hover:scale-105 transition-transform flex items-center gap-1"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
               disabled={loading}
             >
-              <Send size={16} />
+              <Send className="h-4 w-4" aria-hidden="true" />
               Send
             </button>
           </form>

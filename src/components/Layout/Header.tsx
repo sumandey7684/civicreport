@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Menu, X, MapPin, Users, Shield, Bell, Phone, User } from "lucide-react";
-import { motion } from "framer-motion";
+import { Menu, X, Shield, Mic, User } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { NotificationDropdown } from "@/components/Notifications/NotificationDropdown";
 import { ThemeToggle } from "@/components/Theme/ThemeToggle";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
@@ -36,7 +35,6 @@ export const Header = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
 
-  // Check auth state
   useEffect(() => {
     const checkAuth = async () => {
       const token = getToken();
@@ -56,7 +54,6 @@ export const Header = () => {
     };
     checkAuth();
 
-    // Re-check on storage changes (login/logout in other tabs)
     const handleStorage = (e: StorageEvent) => {
       if (e.key === "civic_auth_token") checkAuth();
     };
@@ -66,15 +63,14 @@ export const Header = () => {
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
-  // Speech recognition setup
-  const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-  const recognition = SpeechRecognition ? new SpeechRecognition() : null;
-
   const startListening = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
     if (!SpeechRecognition) {
-      alert("Speech recognition is not supported in this browser. Please use a modern browser like Google Chrome.");
+      alert(
+        "Speech recognition is not supported in this browser. Please use a modern browser like Google Chrome."
+      );
       return;
     }
 
@@ -92,11 +88,9 @@ export const Header = () => {
         const transcript = event.results[0][0].transcript;
         setIsListening(false);
         const answer = answerFromKnowledgeBase(transcript);
-        
-        // Use a more modern way to show results if possible, but keeping alert for consistency as requested
+
         alert(`You said: "${transcript}"\n\nAnswer: ${answer}`);
 
-        // Speech synthesis to read answer aloud
         if ("speechSynthesis" in window) {
           const utterance = new SpeechSynthesisUtterance(answer);
           window.speechSynthesis.speak(utterance);
@@ -106,16 +100,18 @@ export const Header = () => {
       recognition.onerror = (event: any) => {
         setIsListening(false);
         console.error("Speech Recognition Error:", event.error);
-        
+
         let message = "Error occurred in speech recognition: " + event.error;
-        if (event.error === 'network') {
-          message = "Network error. The speech service is unreachable. Please check your internet connection and try again.";
-        } else if (event.error === 'not-allowed') {
-          message = "Microphone access denied. Please allow microphone permissions in your browser.";
-        } else if (event.error === 'no-speech') {
-          return; // Ignore silence
+        if (event.error === "network") {
+          message =
+            "Network error. The speech service is unreachable. Please check your internet connection and try again.";
+        } else if (event.error === "not-allowed") {
+          message =
+            "Microphone access denied. Please allow microphone permissions in your browser.";
+        } else if (event.error === "no-speech") {
+          return;
         }
-        
+
         alert(message);
       };
 
@@ -130,97 +126,90 @@ export const Header = () => {
     }
   };
 
+  const navLinkClass =
+    "whitespace-nowrap text-sm font-medium text-foreground/90 hover:text-primary transition-colors";
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo & Brand */}
-          <div className="flex items-center space-x-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg gradient-civic">
-              <Shield className="h-6 w-6 text-green-400" />
+    <header className="theme-surface sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-14 sm:h-16 items-center gap-3">
+          {/* Logo & Brand — visual brand preserved; not a document H1 */}
+          <a href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-md gradient-civic">
+              <Shield className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
             </div>
-            <div className="hidden sm:block">
-              <h1 className="text-xl font-bold text-foreground">{t("header.brand")}</h1>
-              <p className="text-xs text-muted-foreground">
+            <div className="hidden min-w-0 sm:block">
+              <p className="truncate text-base font-semibold leading-tight text-foreground">
+                {t("header.brand")}
+              </p>
+              <p className="truncate text-[11px] leading-tight text-muted-foreground">
                 {t("header.tagline")}
               </p>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <a
-              href="/report"
-              className="text-foreground hover:text-primary transition-colors font-medium"
-            >
+          <nav
+            className="ml-4 hidden items-center gap-5 lg:gap-6 md:flex"
+            aria-label="Primary"
+          >
+            <a href="/report" className={navLinkClass}>
               {t("header.reportIssue")}
             </a>
-            <a
-              href="/map"
-              className="text-foreground hover:text-primary transition-colors font-medium"
-            >
+            <a href="/map" className={navLinkClass}>
               {t("header.mapExplorer")}
             </a>
-            <a
-              href="/about"
-              className="text-foreground hover:text-primary transition-colors font-medium"
-            >
+            <a href="/about" className={navLinkClass}>
               {t("header.about")}
             </a>
-            <a
-              href="/contact"
-              className="text-foreground hover:text-primary transition-colors font-medium"
-            >
+            <a href="/contact" className={navLinkClass}>
               {t("header.contact")}
             </a>
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center space-x-4">
-            {/* Notifications */}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <NotificationDropdown />
-
-            {/* Theme Toggle */}
             <ThemeToggle />
-
-            {/* Language Switcher */}
             <LanguageSwitcher />
 
-            {/* Call Button */}
             <Button
               variant={isListening ? "destructive" : "outline"}
+              size="icon"
               onClick={startListening}
               title={isListening ? "Listening..." : t("header.askCivic")}
               aria-label={t("header.askCivic")}
-              className="hidden sm:flex"
+              className="hidden h-9 w-9 sm:inline-flex"
             >
-              <Phone className="h-5 w-5" />
+              <Mic className="h-4 w-4" />
             </Button>
 
-            {/* Login / Account Button */}
             {isLoggedIn ? (
               <Button
-                className="hidden sm:flex btn-civic-primary gap-2"
+                className="hidden sm:inline-flex btn-civic-primary h-9 gap-2 px-3"
                 onClick={() => (window.location.href = "/account")}
               >
                 <User className="h-4 w-4" />
-                {userName || t("header.myAccount")}
+                <span className="max-w-[8rem] truncate">
+                  {userName || t("header.myAccount")}
+                </span>
               </Button>
             ) : (
               <Button
-                className="hidden sm:flex btn-civic-primary"
+                className="hidden sm:inline-flex btn-civic-primary h-9 px-3"
                 onClick={() => (window.location.href = "/login")}
               >
                 {t("header.login")}
               </Button>
             )}
 
-            {/* Mobile Menu Button */}
             <Button
               variant="ghost"
-              size="sm"
-              className="md:hidden"
+              size="icon"
+              className="h-9 w-9 md:hidden"
               onClick={toggleMobileMenu}
+              aria-expanded={isMobileMenuOpen}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -232,59 +221,70 @@ export const Header = () => {
         </div>
 
         {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border mt-2 pt-4 pb-4"
-          >
-            <nav className="flex flex-col space-y-3">
-              <a
-                href="/report"
-                className="text-foreground hover:text-primary transition-colors font-medium py-2"
-              >
-                {t("header.reportIssue")}
-              </a>
-              <a
-                href="/map"
-                className="text-foreground hover:text-primary transition-colors font-medium py-2"
-              >
-                {t("header.mapExplorer")}
-              </a>
-              <a
-                href="/about"
-                className="text-foreground hover:text-primary transition-colors font-medium py-2"
-              >
-                {t("header.about")}
-              </a>
-              <a
-                href="/contact"
-                className="text-foreground hover:text-primary transition-colors font-medium py-2"
-              >
-                {t("header.contact")}
-              </a>
-              <div className="flex flex-col space-y-2 pt-4">
-                {isLoggedIn ? (
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden border-t border-border md:!hidden"
+            >
+              <nav className="flex flex-col gap-1 py-3" aria-label="Mobile">
+                <a
+                  href="/report"
+                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  {t("header.reportIssue")}
+                </a>
+                <a
+                  href="/map"
+                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  {t("header.mapExplorer")}
+                </a>
+                <a
+                  href="/about"
+                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  {t("header.about")}
+                </a>
+                <a
+                  href="/contact"
+                  className="rounded-md px-2 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  {t("header.contact")}
+                </a>
+                <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
                   <Button
-                    className="btn-civic-primary w-full gap-2"
-                    onClick={() => (window.location.href = "/account")}
+                    variant={isListening ? "destructive" : "outline"}
+                    className="w-full justify-start gap-2 sm:hidden"
+                    onClick={startListening}
+                    aria-label={t("header.askCivic")}
                   >
-                    <User className="h-4 w-4" />
-                    {userName || t("header.myAccount")}
+                    <Mic className="h-4 w-4" />
+                    {t("header.askCivic")}
                   </Button>
-                ) : (
-                  <Button
-                    className="btn-civic-primary w-full"
-                    onClick={() => (window.location.href = "/login")}
-                  >
-                    {t("header.login")}
-                  </Button>
-                )}
-              </div>
-            </nav>
-          </motion.div>
-        )}
+                  {isLoggedIn ? (
+                    <Button
+                      className="btn-civic-primary w-full gap-2"
+                      onClick={() => (window.location.href = "/account")}
+                    >
+                      <User className="h-4 w-4" />
+                      {userName || t("header.myAccount")}
+                    </Button>
+                  ) : (
+                    <Button
+                      className="btn-civic-primary w-full"
+                      onClick={() => (window.location.href = "/login")}
+                    >
+                      {t("header.login")}
+                    </Button>
+                  )}
+                </div>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );
