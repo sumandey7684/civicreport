@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Menu, Mic, User } from "lucide-react";
+import { Menu, Mic, User, FilePlus2, Map, Info, Mail } from "lucide-react";
 import { NotificationDropdown } from "@/components/Notifications/NotificationDropdown";
 import { ThemeToggle } from "@/components/Theme/ThemeToggle";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
@@ -10,6 +10,7 @@ import { getToken, authApi } from "@/lib/api";
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -207,10 +208,10 @@ export const Header = () => {
   };
 
   const navItems = [
-    { href: "/report", label: t("header.reportIssue") },
-    { href: "/map", label: t("header.mapExplorer") },
-    { href: "/about", label: t("header.about") },
-    { href: "/contact", label: t("header.contact") },
+    { href: "/report", label: t("header.reportIssue"), icon: FilePlus2 },
+    { href: "/map", label: t("header.mapExplorer"), icon: Map },
+    { href: "/about", label: t("header.about"), icon: Info },
+    { href: "/contact", label: t("header.contact"), icon: Mail },
   ] as const;
 
   const goAuth = () => {
@@ -346,75 +347,130 @@ export const Header = () => {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="flex w-full flex-col gap-0 border-border bg-background p-0 sm:max-w-sm"
+              className="flex w-[calc(100vw-1.5rem)] max-w-[340px] flex-col gap-0 border-l border-black/[0.08] bg-white/[0.94] p-0 shadow-[0_16px_44px_-12px_rgba(0,0,0,0.16)] backdrop-blur-xl data-[state=closed]:duration-150 data-[state=open]:duration-200 motion-reduce:transition-none motion-reduce:data-[state=closed]:animate-none motion-reduce:data-[state=open]:animate-none dark:border-white/[0.11] dark:bg-[#0a0a0a]/[0.94] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)] [&>button]:right-4 [&>button]:top-3.5 [&>button]:flex [&>button]:h-8 [&>button]:w-8 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-full [&>button]:text-muted-foreground [&>button]:opacity-100 [&>button]:transition-[color,background-color,transform] [&>button]:duration-150 [&>button:active]:scale-[0.95] [&>button:hover]:bg-foreground/[0.06] [&>button:hover]:text-foreground [&>button]:motion-reduce:transition-none"
             >
-              <SheetHeader className="border-b border-border px-6 py-5 text-left">
-                <SheetTitle className="flex items-center gap-2.5 text-base font-medium">
-                  <CivicWordmarkMark />
-                  {t("header.brand")}
+              <SheetHeader className="border-b border-black/[0.06] px-5 py-4 pr-14 text-left dark:border-white/[0.08]">
+                <SheetTitle className="text-[15px] font-medium">
+                  <Link
+                    to="/"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-2.5 rounded-full py-0.5 pr-1 font-heading tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <CivicWordmarkMark />
+                    <span>{t("header.brand")}</span>
+                  </Link>
                 </SheetTitle>
+                <SheetDescription className="sr-only">
+                  Primary navigation, preferences, and account access
+                </SheetDescription>
               </SheetHeader>
 
-              <nav
-                className="flex flex-1 flex-col gap-1 px-3 py-4"
-                aria-label="Mobile"
-              >
-                {navItems.map((item) => {
-                  const active = isRouteActive(location.pathname, item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      to={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "rounded-full px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        active
-                          ? "bg-primary/[0.10] text-primary dark:bg-primary/[0.18]"
-                          : "text-foreground hover:bg-muted"
-                      )}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
+              <div className="flex flex-1 flex-col overflow-y-auto px-4 py-4">
+                <p className="px-3 pb-2 text-xs font-medium text-muted-foreground">
+                  Navigation
+                </p>
+                <nav
+                  className="flex flex-col gap-1"
+                  aria-label="Mobile"
+                >
+                  {navItems.map((item) => {
+                    const active = isRouteActive(location.pathname, item.href);
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        to={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex min-h-[44px] items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                          active
+                            ? "bg-primary/[0.10] text-primary dark:bg-primary/[0.18]"
+                            : "text-foreground/85 hover:bg-foreground/[0.045] hover:text-foreground"
+                        )}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <span className="flex min-w-0 items-center gap-3">
+                          <Icon
+                            className={cn(
+                              "h-4 w-4 shrink-0",
+                              active ? "text-primary" : "text-muted-foreground"
+                            )}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                          />
+                        )}
+                      </Link>
+                    );
+                  })}
+                </nav>
 
-              <div className="mt-auto space-y-4 border-t border-border px-4 py-5">
-                <div className="flex items-center gap-2">
-                  <NotificationDropdown />
-                  <LanguageSwitcher />
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className={cn(
-                      "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
-                      isListening
-                        ? "bg-destructive/[0.12] text-destructive ring-1 ring-destructive/30 hover:bg-destructive/[0.16] hover:text-destructive dark:bg-destructive/20 dark:ring-destructive/40"
-                        : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
-                    )}
-                    onClick={startListening}
-                    title={isListening ? "Listening..." : t("header.askCivic")}
-                    aria-label={isListening ? "Listening..." : t("header.askCivic")}
-                    aria-pressed={isListening}
-                  >
-                    <Mic className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                    {isListening && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-destructive"
-                      />
-                    )}
-                  </Button>
+                <div className="mt-5 border-t border-black/[0.06] pt-5 dark:border-white/[0.08]">
+                  <p className="px-3 pb-2.5 text-xs font-medium text-muted-foreground">
+                    Controls
+                  </p>
+                  <div className="flex items-center justify-between gap-2 rounded-2xl border border-black/[0.07] bg-foreground/[0.025] px-3 py-2 dark:border-white/[0.09] dark:bg-white/[0.03]">
+                    <div className="flex items-center gap-1">
+                      <ThemeToggle />
+                      <LanguageSwitcher />
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className={cn(
+                          "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
+                          isListening
+                            ? "bg-destructive/[0.12] text-destructive ring-1 ring-destructive/30 hover:bg-destructive/[0.16] hover:text-destructive dark:bg-destructive/20 dark:ring-destructive/40"
+                            : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
+                        )}
+                        onClick={startListening}
+                        title={isListening ? "Listening..." : t("header.askCivic")}
+                        aria-label={isListening ? "Listening..." : t("header.askCivic")}
+                        aria-pressed={isListening}
+                      >
+                        <Mic className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                        {isListening && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-destructive"
+                          />
+                        )}
+                      </Button>
+                      <NotificationDropdown />
+                    </div>
+                  </div>
                 </div>
+              </div>
 
+              <div className="mt-auto border-t border-black/[0.06] px-4 py-4 dark:border-white/[0.08]">
                 <Button
-                  className="h-10 w-full rounded-full bg-primary text-primary-foreground shadow-none hover:bg-primary/90"
+                  className={cn(
+                    "h-11 w-full rounded-full text-sm font-medium shadow-none transition-[background-color,transform] duration-150 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100",
+                    isLoggedIn && isAccountActive
+                      ? "bg-primary/[0.12] text-primary hover:bg-primary/[0.18] dark:bg-primary/20"
+                      : "bg-primary text-primary-foreground hover:bg-primary/90"
+                  )}
                   onClick={goAuth}
                 >
-                  {isLoggedIn
-                    ? userName || t("header.myAccount")
-                    : t("header.login")}
+                  {isLoggedIn && (
+                    <User
+                      className="mr-2 h-4 w-4"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="truncate">
+                    {isLoggedIn
+                      ? userName || t("header.myAccount")
+                      : t("header.login")}
+                  </span>
                 </Button>
               </div>
             </SheetContent>
