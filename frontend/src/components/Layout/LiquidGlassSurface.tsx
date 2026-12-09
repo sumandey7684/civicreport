@@ -124,19 +124,22 @@ function generateOpticalMaps(
       const curve = clamp(1 - inside / rim, 0, 1);
       const i = 4 * (y * w + x);
 
-      // Subtle vertical cylindrical lens curvature across the capsule body
+      // Keep the flat interior optically upright (no vertical inversion or fold)
       let dx = 0;
-      let dy = -py * 0.055 * strength;
+      let dy = 0;
 
       if (curve > 0.001) {
-        const incident = Math.asin(clamp(curve, 0, 0.996));
+        // Outward convex-lens displacement (+nx, +ny) guarantees strict monotonicity
+        // (1 + d(dy)/dy > 1 everywhere), so background text and imagery smoothly
+        // compress/bend around the curved bevel without ever flipping upside down.
+        const incident = Math.asin(clamp(curve, 0, 0.94));
         const bend =
           Math.tan(incident - Math.asin(Math.sin(incident) / 1.48)) *
           rim *
           strength;
 
-        dx += -nx * bend;
-        dy += -ny * bend;
+        dx = nx * bend;
+        dy = ny * bend;
 
         // Sharp outer-rim Fresnel specular highlight (directional: strong top meniscus, restrained lower bounce)
         const nz = Math.sqrt(Math.max(0, 1 - curve * curve));
