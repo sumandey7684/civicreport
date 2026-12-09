@@ -30,6 +30,8 @@ interface OpticalMaps {
   displacementUrl: string;
   fresnelUrl: string;
   scale: number;
+  width: number;
+  height: number;
 }
 
 const clamp = (n: number, min: number, max: number) =>
@@ -102,7 +104,7 @@ function generateOpticalMaps(
   const highlight = clamp(edgeHighlight, 0, 1);
 
   // Max displacement distance (maps R/G channel range [0..255] around neutral 128)
-  const extent = Math.max(1, rim * 2.15 * Math.max(strength, 0.01));
+  const extent = Math.max(1, rim * 1.15 * Math.max(strength, 0.01));
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -124,15 +126,14 @@ function generateOpticalMaps(
       const curve = clamp(1 - inside / rim, 0, 1);
       const i = 4 * (y * w + x);
 
-      // Keep the flat interior optically upright (no vertical inversion or fold)
+      // Keep the flat interior strictly neutral (0px displacement)
       let dx = 0;
       let dy = 0;
 
       if (curve > 0.001) {
-        // Outward convex-lens displacement (+nx, +ny) guarantees strict monotonicity
-        // (1 + d(dy)/dy > 1 everywhere), so background text and imagery smoothly
-        // compress/bend around the curved bevel without ever flipping upside down.
-        const incident = Math.asin(clamp(curve, 0, 0.94));
+        // Gentle, strictly monotonic outward convex-lens refraction along the curved rim.
+        // Clamped so edge refraction stays localized and never wraps/mirrors content.
+        const incident = Math.asin(clamp(curve, 0, 0.9));
         const bend =
           Math.tan(incident - Math.asin(Math.sin(incident) / 1.48)) *
           rim *
@@ -163,8 +164,8 @@ function generateOpticalMaps(
         highlights.data[i + 3] = 0;
       }
 
-      pixels.data[i] = clamp(128 + (127 * dx) / extent, 0, 255);
-      pixels.data[i + 1] = clamp(128 + (127 * dy) / extent, 0, 255);
+      pixels.data[i] = Math.round(clamp(128 + (127 * dx) / extent, 0, 255));
+      pixels.data[i + 1] = Math.round(clamp(128 + (127 * dy) / extent, 0, 255));
       pixels.data[i + 2] = 128;
       pixels.data[i + 3] = 255;
     }
@@ -177,14 +178,16 @@ function generateOpticalMaps(
     displacementUrl: mapCanvas.toDataURL(),
     fresnelUrl: fresnelCanvas.toDataURL(),
     scale: 2 * extent,
+    width: Math.round(width),
+    height: Math.round(height),
   };
 }
 
 export function LiquidGlassSurface({
   children,
   className,
-  bevel = 0.28,
-  refraction = 0.95,
+  bevel = 0.24,
+  refraction = 0.55,
   edgeHighlight = 0.78,
   blur = 0.8,
   saturate = 135,
@@ -323,29 +326,33 @@ export function LiquidGlassSurface({
       data-liquid-mode={useSvgRefraction ? "svg-refraction" : "css-optical"}
       className={cn("civic-liquid-capsule", className)}
     >
-      {/* Hidden SVG live-DOM refraction filter (Chromium) */}
+      {/* Hidden SVG live-DOM refraction filter (Chromium).
+          Explicit userSpaceOnUse pixel dimensions matching the capsule are required
+          so Chromium resolves feImage across the full capsule instead of a 0x0 viewport. */}
       {useSvgRefraction && maps && (
         <svg
           aria-hidden="true"
-          width="0"
-          height="0"
-          className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+          width={maps.width}
+          height={maps.height}
+          className="pointer-events-none absolute left-0 top-0 opacity-0"
         >
           <defs>
             <filter
               id={filterId}
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
+              filterUnits="userSpaceOnUse"
+              primitiveUnits="userSpaceOnUse"
+              x={0}
+              y={0}
+              width={maps.width}
+              height={maps.height}
               colorInterpolationFilters="sRGB"
             >
               <feImage
                 href={maps.displacementUrl}
-                x="0%"
-                y="0%"
-                width="100%"
-                height="100%"
+                x={0}
+                y={0}
+                width={maps.width}
+                height={maps.height}
                 preserveAspectRatio="none"
                 result="displacementMap"
               />
