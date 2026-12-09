@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Bell, X, Check, Clock, AlertTriangle, CheckCircle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface Notification {
   id: string;
@@ -62,241 +62,289 @@ export const NotificationDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>(dummyNotifications);
   const [showAll, setShowAll] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
-  const unreadCount = notifications.filter(n => n.status === "unread").length;
+  const unreadCount = notifications.filter((n) => n.status === "unread").length;
 
-  const toggleNotification = () => setIsOpen(!isOpen);
+  useEffect(() => {
+    if (!isOpen && !showAll) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (showAll) {
+          setShowAll(false);
+        } else {
+          setIsOpen(false);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, showAll]);
+
+  const toggleNotification = () => setIsOpen((prev) => !prev);
 
   const markAsRead = (id: string) => {
-    setNotifications(prev => 
-      prev.map(n => n.id === id ? { ...n, status: "read" } : n)
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, status: "read" } : n))
     );
   };
 
   const markAsUnread = (id: string) => {
-    setNotifications(prev => 
-      prev.map(n => n.id === id ? { ...n, status: "unread" } : n)
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, status: "unread" } : n))
     );
   };
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case "warning": return <AlertTriangle className="h-4 w-4 text-amber-500" />;
-      case "success": return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case "error": return <AlertTriangle className="h-4 w-4 text-red-500" />;
-      default: return <Info className="h-4 w-4 text-blue-500" />;
+      case "warning":
+        return (
+          <AlertTriangle
+            className="h-4 w-4 text-amber-600 dark:text-amber-400"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        );
+      case "success":
+        return (
+          <CheckCircle
+            className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        );
+      case "error":
+        return (
+          <AlertTriangle
+            className="h-4 w-4 text-destructive"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        );
+      default:
+        return (
+          <Info
+            className="h-4 w-4 text-primary"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        );
     }
+  };
+
+  const renderNotificationItem = (notification: Notification) => {
+    const isUnread = notification.status === "unread";
+    return (
+      <div
+        key={notification.id}
+        className={cn(
+          "group rounded-xl border p-3 transition-colors duration-150 motion-reduce:transition-none",
+          isUnread
+            ? "border-primary/20 bg-primary/[0.06] dark:border-primary/25 dark:bg-primary/[0.12]"
+            : "border-transparent bg-transparent hover:bg-foreground/[0.04]"
+        )}
+      >
+        <div className="flex items-start gap-3">
+          <div className="mt-0.5 shrink-0">{getTypeIcon(notification.type)}</div>
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <h4
+                className={cn(
+                  "truncate text-sm font-medium",
+                  isUnread ? "text-foreground" : "text-muted-foreground"
+                )}
+              >
+                {notification.title}
+              </h4>
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-6 w-6 shrink-0 rounded-full text-muted-foreground opacity-60 transition-[opacity,background-color,color] duration-150 hover:bg-foreground/[0.08] hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none"
+                aria-label={isUnread ? "Mark as read" : "Mark as unread"}
+                title={isUnread ? "Mark as read" : "Mark as unread"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  isUnread
+                    ? markAsRead(notification.id)
+                    : markAsUnread(notification.id);
+                }}
+              >
+                <Check className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </Button>
+            </div>
+            <p className="mb-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+              {notification.description}
+            </p>
+            <div className="flex items-center gap-1 text-[11px] text-muted-foreground/80">
+              <Clock className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+              <span>{notification.timestamp}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   return (
     <div className="relative">
-      <Button 
-        size="sm" 
-        variant="ghost" 
-        className="relative hover:bg-muted/50 transition-colors"
+      <Button
+        size="icon"
+        variant="ghost"
+        className="relative h-8 w-8 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100"
         onClick={toggleNotification}
+        aria-label={
+          unreadCount > 0
+            ? `Notifications (${unreadCount} unread)`
+            : "Notifications"
+        }
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
+        title="Notifications"
       >
-        <Bell className="h-4 w-4" />
+        <Bell className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         {unreadCount > 0 && (
-          <Badge 
-            className="absolute -top-1 -right-1 h-5 w-5 text-xs bg-destructive text-destructive-foreground flex items-center justify-center"
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium leading-none text-destructive-foreground tabular-nums ring-2 ring-background"
           >
-            {unreadCount}
-          </Badge>
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </span>
         )}
       </Button>
 
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Backdrop */}
-            <div 
-              className="fixed inset-0 z-40" 
+            {/* Click-outside backdrop */}
+            <div
+              className="fixed inset-0 z-40"
               onClick={() => setIsOpen(false)}
             />
-            
-            {/* Dropdown */}
+
+            {/* Dropdown panel */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="absolute right-0 mt-2 w-80 z-50"
+              role="dialog"
+              aria-label="Notifications"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.14, ease: "easeOut" }}
+              className="absolute right-0 z-50 mt-2.5 w-80 max-w-[calc(100vw-2rem)]"
             >
-              <div className="glass-effect rounded-lg border border-border shadow-lg">
+              <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-white/[0.92] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md dark:border-white/[0.11] dark:bg-[#0a0a0a]/[0.92] dark:shadow-[0_14px_36px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]">
                 {/* Header */}
-                <div className="flex items-center justify-between p-4 border-b border-border">
-                  <h3 className="type-h3 text-foreground">Notifications</h3>
+                <div className="flex items-center justify-between border-b border-black/[0.06] px-4 py-3 dark:border-white/[0.08]">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-medium text-foreground">
+                      Notifications
+                    </h3>
+                    {unreadCount > 0 && (
+                      <span className="text-xs text-muted-foreground tabular-nums">
+                        {unreadCount} unread
+                      </span>
+                    )}
+                  </div>
                   <Button
-                    size="sm"
+                    size="icon"
                     variant="ghost"
                     onClick={() => setIsOpen(false)}
-                    className="h-8 w-8 p-0"
+                    className="h-7 w-7 rounded-full text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
+                    aria-label="Close notifications"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                   </Button>
                 </div>
 
                 {/* Notifications List */}
-                <ScrollArea className="max-h-96">
-                  <div className="p-3 premium-scrollbar overflow-y-auto max-h-96 rounded-xl glass-effect shadow-lg">
+                <ScrollArea className="max-h-80">
+                  <div className="p-2">
                     {notifications.length === 0 ? (
-                      <div className="text-center py-8 text-muted-foreground">
-                        <Bell className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>No notifications yet</p>
+                      <div className="py-8 text-center text-muted-foreground">
+                        <Bell
+                          className="mx-auto mb-3 h-8 w-8 opacity-40"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                        <p className="text-sm">No notifications yet</p>
                       </div>
                     ) : (
-                      <div className="space-y-2">
-                        {notifications.map((notification) => (
-                          <motion.div
-                            key={notification.id}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className={`p-3 rounded-lg border transition-all duration-200 hover:shadow-lg group cursor-pointer ${
-                              notification.status === "unread" 
-                                ? "bg-primary/10 border-primary/30" 
-                                : "bg-muted/40 border-border"
-                            }`}
-                            style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
-                          >
-                            <div className="flex items-start space-x-3">
-                              <div className="flex-shrink-0 mt-1">
-                                {getTypeIcon(notification.type)}
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center justify-between mb-1">
-                                  <h4 className={`text-sm font-medium truncate ${
-                                    notification.status === "unread" 
-                                      ? "text-foreground" 
-                                      : "text-muted-foreground"
-                                  }`}>
-                                    {notification.title}
-                                  </h4>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      notification.status === "unread" 
-                                        ? markAsRead(notification.id)
-                                        : markAsUnread(notification.id);
-                                    }}
-                                  >
-                                    <Check className="h-3 w-3" />
-                                  </Button>
-                                </div>
-                                <p className="text-xs text-muted-foreground line-clamp-2 mb-2">
-                                  {notification.description}
-                                </p>
-                                <div className="flex items-center text-xs text-muted-foreground">
-                                  <Clock className="h-3 w-3 mr-1" />
-                                  {notification.timestamp}
-                                </div>
-                              </div>
-                            </div>
-                          </motion.div>
-                        ))}
+                      <div className="space-y-1">
+                        {notifications.map(renderNotificationItem)}
                       </div>
                     )}
                   </div>
                 </ScrollArea>
 
                 {/* Footer */}
-                <div className="p-3 border-t border-border">
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="w-full text-xs text-muted-foreground hover:text-foreground"
-                    onClick={() => setShowAll(true)}
+                <div className="border-t border-black/[0.06] p-2 dark:border-white/[0.08]">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 w-full rounded-lg text-xs font-medium text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground"
+                    onClick={() => {
+                      setIsOpen(false);
+                      setShowAll(true);
+                    }}
                   >
-                    View All Notifications
+                    View all notifications
                   </Button>
                 </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Full notifications modal */}
       <AnimatePresence>
         {showAll && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/30"
+            role="dialog"
+            aria-modal="true"
+            aria-label="All notifications"
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
+            onClick={() => setShowAll(false)}
           >
-            <div className="glass-effect rounded-xl border border-border shadow-2xl w-full max-w-lg mx-auto">
-              <div className="flex items-center justify-between p-4 border-b border-border">
-                <h3 className="type-h3 text-foreground">All Notifications</h3>
-                <Button size="sm" variant="ghost" onClick={() => setShowAll(false)} className="h-8 w-8 p-0">
-                  <X className="h-4 w-4" />
+            <div
+              className="w-full max-w-lg overflow-hidden rounded-2xl border border-black/[0.08] bg-white/95 shadow-[0_16px_44px_-12px_rgba(0,0,0,0.2)] backdrop-blur-md dark:border-white/[0.11] dark:bg-[#0a0a0a]/95 dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-black/[0.06] px-4 py-3.5 dark:border-white/[0.08]">
+                <h3 className="text-sm font-medium text-foreground">
+                  All notifications
+                </h3>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => setShowAll(false)}
+                  className="h-7 w-7 rounded-full text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
+                  aria-label="Close all notifications"
+                >
+                  <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 </Button>
               </div>
               <ScrollArea className="max-h-[70vh]">
-                <div className="p-4 space-y-3">
+                <div className="space-y-1 p-3">
                   {notifications.length === 0 ? (
-                    <div className="text-center py-8 text-muted-foreground">
-                      <Bell className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                      <p>No notifications yet</p>
+                    <div className="py-8 text-center text-muted-foreground">
+                      <Bell
+                        className="mx-auto mb-3 h-8 w-8 opacity-40"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <p className="text-sm">No notifications yet</p>
                     </div>
                   ) : (
-                    notifications.map((notification) => (
-                      <motion.div
-                        key={notification.id}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className={`p-3 rounded-lg border transition-all duration-200 hover:shadow-md group cursor-pointer ${
-                          notification.status === "unread"
-                            ? "bg-primary/5 border-primary/20"
-                            : "bg-muted/30 border-border"
-                        }`}
-                      >
-                        <div className="flex items-start space-x-3">
-                          <div className="flex-shrink-0 mt-1">
-                            {getTypeIcon(notification.type)}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between mb-1">
-                              <h4 className={`text-sm font-medium truncate ${
-                                notification.status === "unread"
-                                  ? "text-foreground"
-                                  : "text-muted-foreground"
-                              }`}>
-                                {notification.title}
-                              </h4>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  notification.status === "unread"
-                                    ? markAsRead(notification.id)
-                                    : markAsUnread(notification.id);
-                                }}
-                              >
-                                <Check className="h-3 w-3" />
-                              </Button>
-                            </div>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mb-2">
-                              {notification.description}
-                            </p>
-                            <div className="flex items-center text-xs text-muted-foreground">
-                              <Clock className="h-3 w-3 mr-1" />
-                              {notification.timestamp}
-                            </div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))
+                    notifications.map(renderNotificationItem)
                   )}
                 </div>
               </ScrollArea>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
-              </div>
-            </motion.div>
-          </>
         )}
       </AnimatePresence>
     </div>

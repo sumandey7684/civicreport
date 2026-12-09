@@ -270,7 +270,7 @@ export const Header = () => {
         {/* Right controls */}
         <div className="flex shrink-0 items-center gap-1">
           {/* Full utilities on lg+ */}
-          <div className="hidden items-center gap-0.5 lg:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <NotificationDropdown />
             <ThemeToggle />
             <LanguageSwitcher />
@@ -279,14 +279,22 @@ export const Header = () => {
               size="icon"
               onClick={startListening}
               title={isListening ? "Listening..." : t("header.askCivic")}
-              aria-label={t("header.askCivic")}
+              aria-label={isListening ? "Listening..." : t("header.askCivic")}
               aria-pressed={isListening}
               className={cn(
-                "h-9 w-9 rounded-full text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground",
-                isListening && "text-destructive hover:text-destructive"
+                "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
+                isListening
+                  ? "bg-destructive/[0.12] text-destructive ring-1 ring-destructive/30 hover:bg-destructive/[0.16] hover:text-destructive dark:bg-destructive/20 dark:ring-destructive/40"
+                  : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
               )}
             >
-              <Mic className="h-4 w-4" strokeWidth={1.5} />
+              <Mic className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              {isListening && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-destructive"
+                />
+              )}
             </Button>
           </div>
 
@@ -330,10 +338,10 @@ export const Header = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9 rounded-full text-foreground hover:bg-foreground/[0.06] lg:hidden"
+                className="h-8 w-8 rounded-full text-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100 lg:hidden"
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               >
-                <Menu className="h-5 w-5" strokeWidth={1.5} />
+                <Menu className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Button>
             </SheetTrigger>
             <SheetContent
@@ -380,14 +388,23 @@ export const Header = () => {
                     variant="ghost"
                     size="icon"
                     className={cn(
-                      "h-9 w-9 rounded-full text-muted-foreground",
-                      isListening && "text-destructive"
+                      "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
+                      isListening
+                        ? "bg-destructive/[0.12] text-destructive ring-1 ring-destructive/30 hover:bg-destructive/[0.16] hover:text-destructive dark:bg-destructive/20 dark:ring-destructive/40"
+                        : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
                     )}
                     onClick={startListening}
-                    aria-label={t("header.askCivic")}
+                    title={isListening ? "Listening..." : t("header.askCivic")}
+                    aria-label={isListening ? "Listening..." : t("header.askCivic")}
                     aria-pressed={isListening}
                   >
-                    <Mic className="h-4 w-4" strokeWidth={1.5} />
+                    <Mic className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                    {isListening && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-destructive"
+                      />
+                    )}
                   </Button>
                 </div>
 
