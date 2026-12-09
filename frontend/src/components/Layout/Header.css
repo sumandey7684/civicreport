@@ -44,20 +44,20 @@
   border-radius: inherit;
   overflow: hidden;
   pointer-events: none;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.03);
   transition: background-color 0.2s ease;
 }
 
 .civic-liquid-capsule.is-scrolled .civic-liquid-backdrop {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.09);
 }
 
 .dark .civic-liquid-backdrop {
-  background-color: rgba(8, 10, 14, 0.34);
+  background-color: rgba(8, 10, 14, 0.08);
 }
 
 .dark .civic-liquid-capsule.is-scrolled .civic-liquid-backdrop {
-  background-color: rgba(8, 10, 14, 0.44);
+  background-color: rgba(8, 10, 14, 0.17);
 }
 
 /* Layer 2 — Sharp directional Fresnel curved-bevel reflection */
