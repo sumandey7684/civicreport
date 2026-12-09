@@ -7,7 +7,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Check, Languages } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { NavLanguageIcon } from '@/components/Layout/NavbarIcons';
 import { cn } from '@/lib/utils';
 
 const languages = [
@@ -30,11 +31,11 @@ const LanguageSwitcher: React.FC = () => {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="h-8 gap-1.5 rounded-full px-2.5 text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
+          className="h-8 gap-1.5 rounded-full px-2.5 text-foreground/75 transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
           aria-label={`Language: ${currentLanguage.name}`}
           title={`Language: ${currentLanguage.name}`}
         >
-          <Languages className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <NavLanguageIcon className="h-4 w-4 shrink-0" />
           <span className="text-[11px] font-medium leading-none tracking-wide tabular-nums">
             {currentLanguage.short}
           </span>

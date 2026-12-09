@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Menu, Mic, User, FilePlus2, Map, Info, Mail } from "lucide-react";
 import { NotificationDropdown } from "@/components/Notifications/NotificationDropdown";
 import { ThemeToggle } from "@/components/Theme/ThemeToggle";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
@@ -17,6 +16,16 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { LiquidGlassSurface } from "./LiquidGlassSurface";
+import {
+  NavBrandIcon,
+  NavInfoIcon,
+  NavMailIcon,
+  NavMapIcon,
+  NavMenuIcon,
+  NavMicIcon,
+  NavReportIcon,
+  NavUserIcon,
+} from "./NavbarIcons";
 import "./Header.css";
 
 const FAQs = [
@@ -63,33 +72,6 @@ function answerFromKnowledgeBase(message: string): string {
     if (item.q.test(message)) return item.a;
   }
   return "I'm Civic. Tell me what you need help with: reporting an issue, using the map, logging in, or privacy/contact info.";
-}
-
-/** Flat civic mark — map pin over a block; no gradient tile. */
-function CivicWordmarkMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={cn("h-5 w-5 text-primary", className)}
-    >
-      <rect
-        x="4"
-        y="10"
-        width="16"
-        height="10"
-        rx="1.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      />
-      <path
-        d="M12 3.5C9.5 3.5 7.5 5.5 7.5 8c0 3.2 4.5 7.5 4.5 7.5S16.5 11.2 16.5 8c0-2.5-2-4.5-4.5-4.5z"
-        fill="currentColor"
-      />
-      <circle cx="12" cy="8" r="1.6" className="fill-background" />
-    </svg>
-  );
 }
 
 function isRouteActive(pathname: string, href: string): boolean {
@@ -209,10 +191,10 @@ export const Header = () => {
   };
 
   const navItems = [
-    { href: "/report", label: t("header.reportIssue"), icon: FilePlus2 },
-    { href: "/map", label: t("header.mapExplorer"), icon: Map },
-    { href: "/about", label: t("header.about"), icon: Info },
-    { href: "/contact", label: t("header.contact"), icon: Mail },
+    { href: "/report", label: t("header.reportIssue"), icon: NavReportIcon },
+    { href: "/map", label: t("header.mapExplorer"), icon: NavMapIcon },
+    { href: "/about", label: t("header.about"), icon: NavInfoIcon },
+    { href: "/contact", label: t("header.contact"), icon: NavMailIcon },
   ] as const;
 
   const goAuth = () => {
@@ -238,7 +220,7 @@ export const Header = () => {
           aria-current={location.pathname === "/" ? "page" : undefined}
           className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-full py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <CivicWordmarkMark />
+          <NavBrandIcon />
           <span className="truncate font-heading text-[15px] font-medium tracking-tight text-foreground">
             {t("header.brand")}
           </span>
@@ -287,10 +269,10 @@ export const Header = () => {
                 "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
                 isListening
                   ? "bg-destructive/[0.12] text-destructive ring-1 ring-destructive/30 hover:bg-destructive/[0.16] hover:text-destructive dark:bg-destructive/20 dark:ring-destructive/40"
-                  : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
+                  : "text-foreground/75 hover:bg-foreground/[0.06] hover:text-foreground"
               )}
             >
-              <Mic className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <NavMicIcon className="h-4 w-4" />
               {isListening && (
                 <span
                   aria-hidden="true"
@@ -320,7 +302,7 @@ export const Header = () => {
               )}
               onClick={goAuth}
             >
-              <User className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <NavUserIcon className="h-4 w-4" />
               <span className="max-w-[8rem] truncate">
                 {userName || t("header.myAccount")}
               </span>
@@ -343,7 +325,7 @@ export const Header = () => {
                 className="h-8 w-8 rounded-full text-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100 lg:hidden"
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               >
-                <Menu className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <NavMenuIcon className="h-4 w-4" />
               </Button>
             </SheetTrigger>
             <SheetContent
@@ -357,7 +339,7 @@ export const Header = () => {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="inline-flex items-center gap-2.5 rounded-full py-0.5 pr-1 font-heading tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <CivicWordmarkMark />
+                    <NavBrandIcon />
                     <span>{t("header.brand")}</span>
                   </Link>
                 </SheetTitle>
@@ -394,10 +376,8 @@ export const Header = () => {
                           <Icon
                             className={cn(
                               "h-4 w-4 shrink-0",
-                              active ? "text-primary" : "text-muted-foreground"
+                              active ? "text-primary" : "text-foreground/65"
                             )}
-                            strokeWidth={1.5}
-                            aria-hidden="true"
                           />
                           <span className="truncate">{item.label}</span>
                         </span>
@@ -429,14 +409,14 @@ export const Header = () => {
                           "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
                           isListening
                             ? "bg-destructive/[0.12] text-destructive ring-1 ring-destructive/30 hover:bg-destructive/[0.16] hover:text-destructive dark:bg-destructive/20 dark:ring-destructive/40"
-                            : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
+                            : "text-foreground/75 hover:bg-foreground/[0.06] hover:text-foreground"
                         )}
                         onClick={startListening}
                         title={isListening ? "Listening..." : t("header.askCivic")}
                         aria-label={isListening ? "Listening..." : t("header.askCivic")}
                         aria-pressed={isListening}
                       >
-                        <Mic className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                        <NavMicIcon className="h-4 w-4" />
                         {isListening && (
                           <span
                             aria-hidden="true"
@@ -460,13 +440,7 @@ export const Header = () => {
                   )}
                   onClick={goAuth}
                 >
-                  {isLoggedIn && (
-                    <User
-                      className="mr-2 h-4 w-4"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  )}
+                  {isLoggedIn && <NavUserIcon className="mr-2 h-4 w-4" />}
                   <span className="truncate">
                     {isLoggedIn
                       ? userName || t("header.myAccount")

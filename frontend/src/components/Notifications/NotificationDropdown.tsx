@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Bell, X, Check, Clock, AlertTriangle, CheckCircle, Info } from "lucide-react";
+import { X, Check, Clock, AlertTriangle, CheckCircle, Info } from "lucide-react";
+import { NavBellIcon } from "@/components/Layout/NavbarIcons";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -190,7 +191,12 @@ export const NotificationDropdown = () => {
       <Button
         size="icon"
         variant="ghost"
-        className="relative h-8 w-8 rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100"
+        className={cn(
+          "relative h-8 w-8 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
+          isOpen
+            ? "bg-foreground/[0.08] text-foreground"
+            : "text-foreground/75 hover:bg-foreground/[0.06] hover:text-foreground"
+        )}
         onClick={toggleNotification}
         aria-label={
           unreadCount > 0
@@ -201,7 +207,7 @@ export const NotificationDropdown = () => {
         aria-haspopup="dialog"
         title="Notifications"
       >
-        <Bell className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+        <NavBellIcon className="h-4 w-4" />
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
@@ -260,11 +266,7 @@ export const NotificationDropdown = () => {
                   <div className="p-2">
                     {notifications.length === 0 ? (
                       <div className="py-8 text-center text-muted-foreground">
-                        <Bell
-                          className="mx-auto mb-3 h-8 w-8 opacity-40"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
+                        <NavBellIcon className="mx-auto mb-3 h-8 w-8 opacity-40" />
                         <p className="text-sm">No notifications yet</p>
                       </div>
                     ) : (
@@ -331,11 +333,7 @@ export const NotificationDropdown = () => {
                 <div className="space-y-1 p-3">
                   {notifications.length === 0 ? (
                     <div className="py-8 text-center text-muted-foreground">
-                      <Bell
-                        className="mx-auto mb-3 h-8 w-8 opacity-40"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
+                      <NavBellIcon className="mx-auto mb-3 h-8 w-8 opacity-40" />
                       <p className="text-sm">No notifications yet</p>
                     </div>
                   ) : (
