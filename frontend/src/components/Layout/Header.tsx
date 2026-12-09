@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Menu, Mic, User } from "lucide-react";
@@ -14,6 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import "./Header.css";
 
 const FAQs = [
   {
@@ -88,12 +90,20 @@ function CivicWordmarkMark({ className }: { className?: string }) {
   );
 }
 
+function isRouteActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export const Header = () => {
   const { t } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -121,6 +131,15 @@ export const Header = () => {
     };
     window.addEventListener("storage", handleStorage);
     return () => window.removeEventListener("storage", handleStorage);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const startListening = () => {
@@ -194,153 +213,195 @@ export const Header = () => {
     { href: "/contact", label: t("header.contact") },
   ] as const;
 
-  const navLinkClass =
-    "type-nav whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-
   const goAuth = () => {
-    window.location.href = isLoggedIn ? "/account" : "/login";
+    navigate(isLoggedIn ? "/account" : "/login");
     setIsMobileMenuOpen(false);
   };
 
+  const isAccountActive =
+    isRouteActive(location.pathname, "/account") ||
+    isRouteActive(location.pathname, "/settings");
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-14 items-center gap-4 sm:h-16 sm:gap-6">
-          <a
-            href="/"
-            className="flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <CivicWordmarkMark />
-            <span className="truncate font-heading text-[15px] font-medium tracking-tight text-foreground">
-              {t("header.brand")}
-            </span>
-          </a>
+    <header className="pointer-events-none sticky top-0 z-50 w-full px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={cn(
+          "civic-nav-capsule pointer-events-auto mx-auto flex h-[52px] w-full max-w-6xl items-center justify-between gap-2 rounded-full px-2.5 pl-4 sm:h-14 sm:gap-3 sm:px-3 sm:pl-5",
+          isScrolled && "is-scrolled"
+        )}
+      >
+        {/* Brand */}
+        <Link
+          to="/"
+          aria-current={location.pathname === "/" ? "page" : undefined}
+          className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-full py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <CivicWordmarkMark />
+          <span className="truncate font-heading text-[15px] font-medium tracking-tight text-foreground">
+            {t("header.brand")}
+          </span>
+        </Link>
 
-          <nav
-            className="ml-2 hidden items-center gap-6 md:flex lg:gap-8"
-            aria-label="Primary"
-          >
-            {navItems.map((item) => (
-              <a key={item.href} href={item.href} className={navLinkClass}>
+        {/* Primary navigation (tablet & desktop) */}
+        <nav
+          className="hidden items-center gap-0.5 md:flex lg:gap-1"
+          aria-label="Primary"
+        >
+          {navItems.map((item) => {
+            const active = isRouteActive(location.pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "type-nav whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-3.5",
+                  active
+                    ? "bg-primary/[0.10] text-primary dark:bg-primary/[0.18]"
+                    : "text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground"
+                )}
+              >
                 {item.label}
-              </a>
-            ))}
-          </nav>
+              </Link>
+            );
+          })}
+        </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1">
-            <div className="hidden items-center gap-1 sm:flex">
-              <NotificationDropdown />
-              <ThemeToggle />
-              <LanguageSwitcher />
+        {/* Right controls */}
+        <div className="flex shrink-0 items-center gap-1">
+          {/* Full utilities on lg+ */}
+          <div className="hidden items-center gap-0.5 lg:flex">
+            <NotificationDropdown />
+            <ThemeToggle />
+            <LanguageSwitcher />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={startListening}
+              title={isListening ? "Listening..." : t("header.askCivic")}
+              aria-label={t("header.askCivic")}
+              aria-pressed={isListening}
+              className={cn(
+                "h-9 w-9 rounded-full text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground",
+                isListening && "text-destructive hover:text-destructive"
+              )}
+            >
+              <Mic className="h-4 w-4" strokeWidth={1.5} />
+            </Button>
+          </div>
+
+          {/* Compact utility on mobile & tablet (<lg) */}
+          <div className="flex items-center lg:hidden">
+            <ThemeToggle />
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="mx-1 hidden h-4 w-px bg-border/80 md:inline-block"
+          />
+
+          {/* Auth CTA (tablet & desktop) */}
+          {isLoggedIn ? (
+            <Button
+              variant="ghost"
+              className={cn(
+                "hidden h-9 gap-2 rounded-full px-3 text-sm font-medium text-foreground hover:bg-foreground/[0.06] md:inline-flex",
+                isAccountActive && "bg-primary/[0.10] text-primary dark:bg-primary/[0.18]"
+              )}
+              onClick={goAuth}
+            >
+              <User className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <span className="max-w-[8rem] truncate">
+                {userName || t("header.myAccount")}
+              </span>
+            </Button>
+          ) : (
+            <Button
+              className="hidden h-9 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90 md:inline-flex"
+              onClick={goAuth}
+            >
+              {t("header.login")}
+            </Button>
+          )}
+
+          {/* Sheet trigger (<lg: holds secondary utilities on tablet, full nav on mobile) */}
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={startListening}
-                title={isListening ? "Listening..." : t("header.askCivic")}
-                aria-label={t("header.askCivic")}
-                aria-pressed={isListening}
-                className={cn(
-                  "h-9 w-9 text-muted-foreground hover:text-foreground",
-                  isListening && "text-destructive hover:text-destructive"
-                )}
+                className="h-9 w-9 rounded-full text-foreground hover:bg-foreground/[0.06] lg:hidden"
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               >
-                <Mic className="h-4 w-4" strokeWidth={1.5} />
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
               </Button>
-            </div>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="flex w-full flex-col gap-0 border-border bg-background p-0 sm:max-w-sm"
+            >
+              <SheetHeader className="border-b border-border px-6 py-5 text-left">
+                <SheetTitle className="flex items-center gap-2.5 text-base font-medium">
+                  <CivicWordmarkMark />
+                  {t("header.brand")}
+                </SheetTitle>
+              </SheetHeader>
 
-            <div className="flex items-center gap-1 sm:hidden">
-              <ThemeToggle />
-            </div>
-
-            {isLoggedIn ? (
-              <Button
-                variant="ghost"
-                className="hidden h-9 gap-2 px-2.5 text-sm font-medium text-foreground sm:inline-flex"
-                onClick={goAuth}
+              <nav
+                className="flex flex-1 flex-col gap-1 px-3 py-4"
+                aria-label="Mobile"
               >
-                <User className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                <span className="max-w-[8rem] truncate">
-                  {userName || t("header.myAccount")}
-                </span>
-              </Button>
-            ) : (
-              <Button
-                className="hidden h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary/90 sm:inline-flex"
-                onClick={goAuth}
-              >
-                {t("header.login")}
-              </Button>
-            )}
-
-            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 md:hidden"
-                  aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                >
-                  <Menu className="h-5 w-5" strokeWidth={1.5} />
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                side="right"
-                className="flex w-full flex-col gap-0 border-border bg-background p-0 sm:max-w-sm"
-              >
-                <SheetHeader className="border-b border-border px-6 py-5 text-left">
-                  <SheetTitle className="flex items-center gap-2.5 text-base font-medium">
-                    <CivicWordmarkMark />
-                    {t("header.brand")}
-                  </SheetTitle>
-                </SheetHeader>
-
-                <nav
-                  className="flex flex-1 flex-col gap-1 px-3 py-4"
-                  aria-label="Mobile"
-                >
-                  {navItems.map((item) => (
-                    <a
+                {navItems.map((item) => {
+                  const active = isRouteActive(location.pathname, item.href);
+                  return (
+                    <Link
                       key={item.href}
-                      href={item.href}
-                      className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      to={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "rounded-full px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        active
+                          ? "bg-primary/[0.10] text-primary dark:bg-primary/[0.18]"
+                          : "text-foreground hover:bg-muted"
+                      )}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {item.label}
-                    </a>
-                  ))}
-                </nav>
+                    </Link>
+                  );
+                })}
+              </nav>
 
-                <div className="mt-auto space-y-4 border-t border-border px-4 py-5">
-                  <div className="flex items-center gap-2">
-                    <NotificationDropdown />
-                    <LanguageSwitcher />
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className={cn(
-                        "h-9 w-9 text-muted-foreground",
-                        isListening && "text-destructive"
-                      )}
-                      onClick={startListening}
-                      aria-label={t("header.askCivic")}
-                      aria-pressed={isListening}
-                    >
-                      <Mic className="h-4 w-4" strokeWidth={1.5} />
-                    </Button>
-                  </div>
-
+              <div className="mt-auto space-y-4 border-t border-border px-4 py-5">
+                <div className="flex items-center gap-2">
+                  <NotificationDropdown />
+                  <LanguageSwitcher />
                   <Button
-                    className="h-10 w-full rounded-md bg-primary text-primary-foreground shadow-none hover:bg-primary/90"
-                    onClick={goAuth}
+                    variant="ghost"
+                    size="icon"
+                    className={cn(
+                      "h-9 w-9 rounded-full text-muted-foreground",
+                      isListening && "text-destructive"
+                    )}
+                    onClick={startListening}
+                    aria-label={t("header.askCivic")}
+                    aria-pressed={isListening}
                   >
-                    {isLoggedIn
-                      ? userName || t("header.myAccount")
-                      : t("header.login")}
+                    <Mic className="h-4 w-4" strokeWidth={1.5} />
                   </Button>
                 </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+
+                <Button
+                  className="h-10 w-full rounded-full bg-primary text-primary-foreground shadow-none hover:bg-primary/90"
+                  onClick={goAuth}
+                >
+                  {isLoggedIn
+                    ? userName || t("header.myAccount")
+                    : t("header.login")}
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
