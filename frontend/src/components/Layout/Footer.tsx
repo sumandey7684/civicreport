@@ -63,20 +63,46 @@ export const Footer = () => {
               Report civic issues with photos and location, then follow them
               toward resolution.
             </p>
-            <div className="mt-4 space-y-1 text-sm text-muted-foreground">
-              <a
-                href="mailto:support@civicreport.gov.in"
-                className="block transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                support@civicreport.gov.in
-              </a>
-              <a
-                href="tel:+917735248493"
-                className="block transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                +91 77352 48493
-              </a>
-            </div>
+            <address className="mt-4 not-italic space-y-2.5 text-sm text-muted-foreground">
+              <div>
+                <p className="font-medium text-foreground">
+                  Bhubaneswar Municipal Corporation
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  Bhubaneswar Municipal Corporation, BMC - ICOMC Tower, Unit-IX,
+                  In front of Satya Nagar Kali Temple on Janpath, Bhubaneswar -
+                  751022, Odisha, India.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <a
+                  href="mailto:info@bmc.gov.in"
+                  className="block transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Info Email: info@bmc.gov.in
+                </a>
+                <a
+                  href="mailto:grievance@bmc.gov.in"
+                  className="block transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Grievance Email: grievance@bmc.gov.in
+                </a>
+                <a
+                  href="tel:1929"
+                  className="block transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Helpline: 1929
+                </a>
+                <a
+                  href="https://www.bmc.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Official Website: www.bmc.gov.in
+                </a>
+              </div>
+            </address>
           </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:gap-12 lg:gap-16">
