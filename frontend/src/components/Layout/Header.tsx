@@ -16,6 +16,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { LiquidGlassSurface } from "./LiquidGlassSurface";
 import "./Header.css";
 
 const FAQs = [
@@ -225,9 +226,9 @@ export const Header = () => {
 
   return (
     <header className="pointer-events-none sticky top-0 z-50 w-full px-3 pt-3 sm:px-6 sm:pt-4">
-      <div
+      <LiquidGlassSurface
         className={cn(
-          "civic-nav-capsule pointer-events-auto mx-auto flex h-[52px] w-full max-w-6xl items-center justify-between gap-2 rounded-full px-2.5 pl-4 sm:h-14 sm:gap-3 sm:px-3 sm:pl-5",
+          "pointer-events-auto mx-auto flex h-[52px] w-full max-w-6xl items-center justify-between gap-2 rounded-full px-2.5 pl-4 sm:h-14 sm:gap-3 sm:px-3 sm:pl-5",
           isScrolled && "is-scrolled"
         )}
       >
@@ -476,7 +477,7 @@ export const Header = () => {
             </SheetContent>
           </Sheet>
         </div>
-      </div>
+      </LiquidGlassSurface>
     </header>
   );
 };

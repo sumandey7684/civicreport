@@ -1,45 +1,170 @@
-/* Floating capsule navbar — restrained liquid-glass surface */
+/* Phase 3A — Bespoke Liquid Glass optical surface for the floating navbar capsule */
 
-.civic-nav-capsule {
-  background-color: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+.civic-liquid-capsule {
+  position: relative;
+  isolation: isolate;
   box-shadow:
-    0 4px 20px -6px rgba(0, 0, 0, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    0 10px 30px -12px rgba(15, 23, 42, 0.14),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.045);
+  transition: box-shadow 0.22s ease;
 }
 
-.civic-nav-capsule.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.9);
-  border-color: rgba(0, 0, 0, 0.11);
+.civic-liquid-capsule.is-scrolled {
   box-shadow:
-    0 6px 24px -8px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 14px 36px -12px rgba(15, 23, 42, 0.18),
+    0 3px 10px -3px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.06);
 }
 
-.dark .civic-nav-capsule {
-  background-color: rgba(10, 10, 10, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+.dark .civic-liquid-capsule {
   box-shadow:
-    0 6px 24px -8px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 14px 36px -12px rgba(0, 0, 0, 0.85),
+    0 2px 10px -2px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06);
 }
 
-.dark .civic-nav-capsule.is-scrolled {
-  background-color: rgba(10, 10, 10, 0.88);
-  border-color: rgba(255, 255, 255, 0.15);
+.dark .civic-liquid-capsule.is-scrolled {
   box-shadow:
-    0 8px 28px -8px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 18px 42px -12px rgba(0, 0, 0, 0.92),
+    0 4px 12px -3px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Layer 1 — Clear translucent optical body + SVG/CSS backdrop */
+.civic-liquid-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.34) 55%,
+    rgba(245, 248, 252, 0.44) 100%
+  );
+  transition: background 0.22s ease;
+}
+
+.civic-liquid-capsule.is-scrolled .civic-liquid-backdrop {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.54) 55%,
+    rgba(245, 248, 252, 0.64) 100%
+  );
+}
+
+.dark .civic-liquid-backdrop {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(16, 16, 20, 0.44) 48%,
+    rgba(10, 10, 14, 0.54) 100%
+  );
+}
+
+.dark .civic-liquid-capsule.is-scrolled .civic-liquid-backdrop {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(14, 14, 18, 0.62) 48%,
+    rgba(10, 10, 14, 0.72) 100%
+  );
+}
+
+/* Layer 2 — SDF Schlick Fresnel curved bevel glaze */
+.civic-liquid-fresnel {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.52;
+}
+
+.dark .civic-liquid-fresnel {
+  opacity: 0.36;
+}
+
+/* Layer 3 — Directional 1px specular rim via mask-composite */
+.civic-liquid-rim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(15, 23, 42, 0.13) 34%,
+    rgba(15, 23, 42, 0.1) 68%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.dark .civic-liquid-rim {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.09) 38%,
+    rgba(255, 255, 255, 0.06) 68%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+}
+
+/* Layer 4 — Pointer-responsive caustic reflection (fine pointer only) */
+.civic-liquid-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    220px circle at var(--lg-x, 50%) var(--lg-y, 0%),
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.14) 42%,
+    transparent 72%
+  );
+}
+
+.dark .civic-liquid-sheen {
+  background: radial-gradient(
+    220px circle at var(--lg-x, 50%) var(--lg-y, 0%),
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 42%,
+    transparent 72%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .civic-nav-capsule {
+  .civic-liquid-capsule,
+  .civic-liquid-backdrop,
+  .civic-liquid-sheen {
     transition: none;
+  }
+
+  .civic-liquid-sheen {
+    display: none;
   }
 }
