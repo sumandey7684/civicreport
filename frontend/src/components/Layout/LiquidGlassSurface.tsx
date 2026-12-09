@@ -12,17 +12,17 @@ import { cn } from "@/lib/utils";
 export interface LiquidGlassSurfaceProps {
   children: ReactNode;
   className?: string;
-  /** Thickness of the rounded glass bevel as a fraction of the shorter side (0.05–0.45). */
+  /** Thickness of the rounded glass bevel as a fraction of the shorter side (0.05–0.48). */
   bevel?: number;
-  /** Strength of live-DOM Snell's-law edge refraction (0–1.5). */
+  /** Strength of live-DOM Snell's-law edge refraction (0–2.0). */
   refraction?: number;
   /** Fresnel bevel highlight intensity (0–1). */
   edgeHighlight?: number;
-  /** Backdrop blur radius in CSS pixels. */
+  /** Micro-frost radius in CSS pixels (keep very low, 0–2px, for clear optical glass). */
   blur?: number;
-  /** Backdrop saturation percentage (e.g. 180 = 180%). */
+  /** Backdrop saturation percentage (e.g. 135 = 135%). */
   saturate?: number;
-  /** Enable subtle pointer-responsive caustic reflection on fine pointers. */
+  /** Enable subtle pointer-responsive specular reflection on fine pointers. */
   interactiveSheen?: boolean;
 }
 
@@ -37,9 +37,9 @@ const clamp = (n: number, min: number, max: number) =>
 
 /**
  * Chromium supports SVG filter references inside `backdrop-filter: url(#id)`.
- * Firefox & Safari reject or ignore `url(...)` inside `backdrop-filter`,
- * so we feature-gate the SVG url() strictly to Chromium and give Firefox/Safari
- * a pure CSS optical fallback that never drops blur/saturation.
+ * Firefox & Safari reject `url(...)` inside `backdrop-filter`, so we feature-gate
+ * the SVG filter strictly to Chromium and give Firefox/Safari a clear CSS optical
+ * surface (low blur + specular rim + Fresnel bevel) instead of frosted glass.
  */
 function supportsSvgBackdropFilter(): boolean {
   if (typeof window === "undefined" || typeof navigator === "undefined") {
@@ -57,12 +57,16 @@ function supportsSvgBackdropFilter(): boolean {
 
 /**
  * Computes a rounded-rectangle signed distance field (SDF) normal + Snell's law
- * refraction (IOR = 1.48) displacement map and directional Schlick Fresnel bevel map.
+ * refraction (IOR = 1.48) displacement map and tight directional Fresnel rim map.
  *
- * Adapted for horizontal live-DOM glass capsules:
- * - Refraction is confined strictly to the curved rim (`curve > 0`) so interior
- *   text and icons remain optically neutral and razor-sharp.
- * - Canvas resolution is capped at 360px on the longest edge (~1ms compute).
+ * Designed specifically for a wide, slender horizontal glass capsule:
+ * - Preserves full vertical resolution (up to 96px) while capping horizontal
+ *   resolution at 576px so the upper/lower curved meniscus is razor-sharp (~2ms).
+ * - Confines strong bending to the curved bevel (`curve > 0`) plus subtle
+ *   vertical cylindrical lens curvature across the glass body so lines and map
+ *   features visibly bend as they pass behind the capsule.
+ * - Concentrates Fresnel highlights tightly along the curved upper meniscus and
+ *   a restrained lower-edge bounce rather than creating a cloudy interior band.
  */
 function generateOpticalMaps(
   width: number,
@@ -74,9 +78,8 @@ function generateOpticalMaps(
 ): OpticalMaps | null {
   if (typeof document === "undefined" || width <= 0 || height <= 0) return null;
 
-  const factor = Math.min(1, 360 / Math.max(width, height));
-  const w = Math.max(2, Math.round(width * factor));
-  const h = Math.max(2, Math.round(height * factor));
+  const w = clamp(Math.round(width), 2, 576);
+  const h = clamp(Math.round(height), 2, 96);
 
   const mapCanvas = document.createElement("canvas");
   mapCanvas.width = w;
@@ -94,12 +97,12 @@ function generateOpticalMaps(
   const highlights = fresnelCtx.createImageData(w, h);
 
   const r = clamp(radius, 1, Math.min(width, height) / 2);
-  const rim = Math.max(2, Math.min(width, height) * clamp(bevel, 0.05, 0.45));
-  const strength = clamp(refraction, 0, 1.5);
+  const rim = Math.max(2, Math.min(width, height) * clamp(bevel, 0.05, 0.48));
+  const strength = clamp(refraction, 0, 2);
   const highlight = clamp(edgeHighlight, 0, 1);
 
-  // Maximum physical pixel displacement along the rim
-  const extent = Math.max(1, rim * 1.85 * Math.max(strength, 0.01));
+  // Max displacement distance (maps R/G channel range [0..255] around neutral 128)
+  const extent = Math.max(1, rim * 2.15 * Math.max(strength, 0.01));
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -117,9 +120,13 @@ function generateOpticalMaps(
       const nx = Math.sign(px) * (len ? ax / len : Number(qx > qy));
       const ny = Math.sign(py) * (len ? ay / len : Number(qy >= qx));
 
-      // 0 inside flat interior, ramping smoothly to 1 at outer curved rim
+      // 0 inside flat core, ramping to 1 at outer curved glass edge
       const curve = clamp(1 - inside / rim, 0, 1);
       const i = 4 * (y * w + x);
+
+      // Subtle vertical cylindrical lens curvature across the capsule body
+      let dx = 0;
+      let dy = -py * 0.055 * strength;
 
       if (curve > 0.001) {
         const incident = Math.asin(clamp(curve, 0, 0.996));
@@ -128,40 +135,35 @@ function generateOpticalMaps(
           rim *
           strength;
 
-        const dx = -nx * bend;
-        const dy = -ny * bend;
+        dx += -nx * bend;
+        dy += -ny * bend;
 
-        pixels.data[i] = clamp(128 + (127 * dx) / extent, 0, 255);
-        pixels.data[i + 1] = clamp(128 + (127 * dy) / extent, 0, 255);
-        pixels.data[i + 2] = 128;
-        pixels.data[i + 3] = 255;
-
-        // Directional Schlick Fresnel profile (stronger on top-left meniscus)
+        // Sharp outer-rim Fresnel specular highlight (directional: strong top meniscus, restrained lower bounce)
         const nz = Math.sqrt(Math.max(0, 1 - curve * curve));
-        const fresnel = 0.045 + 0.955 * (1 - nz) ** 5;
-        const directionalBias = clamp(
-          0.62 + 0.38 * (-ny * 0.85 - nx * 0.32),
-          0.25,
-          1.15
-        );
+        const fresnel = Math.pow(1 - nz, 5);
+        const topLight = clamp(-ny * 0.9 - nx * 0.25, 0, 1);
+        const bottomBounce = clamp(ny * 0.85 + nx * 0.2, 0, 1) * 0.36;
+        const directional = Math.max(topLight, bottomBounce, 0.14);
+
+        const rimBand = Math.pow(curve, 2.6);
         const alpha = clamp(
-          255 * curve * 0.62 * fresnel * highlight * directionalBias,
+          255 * rimBand * fresnel * highlight * directional * 0.95,
           0,
           255
         );
 
-        highlights.data[i] = 248;
-        highlights.data[i + 1] = 251;
+        highlights.data[i] = 255;
+        highlights.data[i + 1] = 255;
         highlights.data[i + 2] = 255;
         highlights.data[i + 3] = alpha;
       } else {
-        // Optically neutral interior (R=128, G=128 => zero displacement)
-        pixels.data[i] = 128;
-        pixels.data[i + 1] = 128;
-        pixels.data[i + 2] = 128;
-        pixels.data[i + 3] = 255;
         highlights.data[i + 3] = 0;
       }
+
+      pixels.data[i] = clamp(128 + (127 * dx) / extent, 0, 255);
+      pixels.data[i + 1] = clamp(128 + (127 * dy) / extent, 0, 255);
+      pixels.data[i + 2] = 128;
+      pixels.data[i + 3] = 255;
     }
   }
 
@@ -178,11 +180,11 @@ function generateOpticalMaps(
 export function LiquidGlassSurface({
   children,
   className,
-  bevel = 0.22,
-  refraction = 0.7,
-  edgeHighlight = 0.6,
-  blur = 9,
-  saturate = 185,
+  bevel = 0.28,
+  refraction = 0.95,
+  edgeHighlight = 0.78,
+  blur = 0.8,
+  saturate = 135,
   interactiveSheen = true,
 }: LiquidGlassSurfaceProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -209,7 +211,6 @@ export function LiquidGlassSurface({
     const node = hostRef.current;
     if (!node) return;
 
-    // Reset cached geometry when optical parameters change
     lastSizeRef.current = { w: 0, h: 0, r: 0 };
 
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -227,7 +228,6 @@ export function LiquidGlassSurface({
       const h = Math.round(rect.height);
       const r = Math.round(radius);
 
-      // Skip redundant recomputation for sub-pixel jitter
       if (
         Math.abs(lastSizeRef.current.w - w) <= 1 &&
         Math.abs(lastSizeRef.current.h - h) <= 1 &&
@@ -253,7 +253,6 @@ export function LiquidGlassSurface({
       timer = setTimeout(compute, 120);
     };
 
-    // Initial synchronous paint so optical layers appear immediately
     compute();
 
     const observer = new ResizeObserver(scheduleCompute);
@@ -307,10 +306,11 @@ export function LiquidGlassSurface({
   const useSvgRefraction =
     svgBackdropSupported && refraction > 0 && Boolean(maps);
 
-  const cssBackdrop = `blur(${blur}px) saturate(${saturate}%)`;
+  const blurStr = blur > 0 ? `blur(${blur}px) ` : "";
+  const cssFallbackBackdrop = `blur(${Math.max(blur, 2)}px) saturate(${saturate}%)`;
   const activeBackdrop = useSvgRefraction
-    ? `url("#${filterId}") ${cssBackdrop}`
-    : cssBackdrop;
+    ? `${blurStr}url("#${filterId}") saturate(${saturate}%)`
+    : cssFallbackBackdrop;
 
   return (
     <div
@@ -320,7 +320,7 @@ export function LiquidGlassSurface({
       data-liquid-mode={useSvgRefraction ? "svg-refraction" : "css-optical"}
       className={cn("civic-liquid-capsule", className)}
     >
-      {/* Hidden SVG refraction filter (Chromium live-DOM bevel optics) */}
+      {/* Hidden SVG live-DOM refraction filter (Chromium) */}
       {useSvgRefraction && maps && (
         <svg
           aria-hidden="true"
@@ -358,17 +358,17 @@ export function LiquidGlassSurface({
         </svg>
       )}
 
-      {/* Layer 1: Clear optical glass body + backdrop refraction/blur */}
+      {/* Layer 1: Clear optical glass body + live-DOM displacement refraction */}
       <span
         aria-hidden="true"
         className="civic-liquid-backdrop"
         style={{
           backdropFilter: activeBackdrop,
-          WebkitBackdropFilter: cssBackdrop,
+          WebkitBackdropFilter: cssFallbackBackdrop,
         }}
       />
 
-      {/* Layer 2: SDF Fresnel bevel glaze */}
+      {/* Layer 2: Tight directional Fresnel curved-bevel glint */}
       {maps && (
         <span
           aria-hidden="true"
@@ -379,10 +379,10 @@ export function LiquidGlassSurface({
         />
       )}
 
-      {/* Layer 3: Directional specular 1px rim mask */}
+      {/* Layer 3: Razor-thin directional specular rim (top highlight + lower caustic) */}
       <span aria-hidden="true" className="civic-liquid-rim" />
 
-      {/* Layer 4: Subtle pointer-responsive caustic sheen (fine pointer only) */}
+      {/* Layer 4: Subtle pointer-responsive specular glint (fine pointer only) */}
       {interactiveSheen && !prefersReducedMotion && (
         <span
           ref={sheenRef}

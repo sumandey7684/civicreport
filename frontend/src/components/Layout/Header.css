@@ -1,41 +1,42 @@
-/* Phase 3A — Bespoke Liquid Glass optical surface for the floating navbar capsule */
+/* Phase 3A — Clear optical Liquid Glass material (macOS / visionOS inspired) */
 
 .civic-liquid-capsule {
   position: relative;
   isolation: isolate;
+  /* Thin directional meniscus + grounded depth — zero milky halo or glow */
   box-shadow:
-    0 10px 30px -12px rgba(15, 23, 42, 0.14),
-    0 2px 8px -2px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
-    inset 0 -1px 1px rgba(15, 23, 42, 0.045);
-  transition: box-shadow 0.22s ease;
+    0 10px 28px -12px rgba(15, 23, 42, 0.14),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+  transition: box-shadow 0.2s ease;
 }
 
 .civic-liquid-capsule.is-scrolled {
   box-shadow:
-    0 14px 36px -12px rgba(15, 23, 42, 0.18),
-    0 3px 10px -3px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
-    inset 0 -1px 1px rgba(15, 23, 42, 0.06);
+    0 14px 34px -12px rgba(15, 23, 42, 0.18),
+    0 3px 8px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.1);
 }
 
 .dark .civic-liquid-capsule {
   box-shadow:
     0 14px 36px -12px rgba(0, 0, 0, 0.85),
-    0 2px 10px -2px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+    0 2px 8px -2px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .dark .civic-liquid-capsule.is-scrolled {
   box-shadow:
     0 18px 42px -12px rgba(0, 0, 0, 0.92),
-    0 4px 12px -3px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.26),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+    0 4px 10px -2px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Layer 1 — Clear translucent optical body + SVG/CSS backdrop */
+/* Layer 1 — Ultra-clear optical glass body (no milky white/blue wash) */
 .civic-liquid-backdrop {
   position: absolute;
   inset: 0;
@@ -43,43 +44,23 @@
   border-radius: inherit;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(255, 255, 255, 0.34) 55%,
-    rgba(245, 248, 252, 0.44) 100%
-  );
-  transition: background 0.22s ease;
+  background-color: rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s ease;
 }
 
 .civic-liquid-capsule.is-scrolled .civic-liquid-backdrop {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(255, 255, 255, 0.54) 55%,
-    rgba(245, 248, 252, 0.64) 100%
-  );
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .dark .civic-liquid-backdrop {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(16, 16, 20, 0.44) 48%,
-    rgba(10, 10, 14, 0.54) 100%
-  );
+  background-color: rgba(8, 10, 14, 0.34);
 }
 
 .dark .civic-liquid-capsule.is-scrolled .civic-liquid-backdrop {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(14, 14, 18, 0.62) 48%,
-    rgba(10, 10, 14, 0.72) 100%
-  );
+  background-color: rgba(8, 10, 14, 0.44);
 }
 
-/* Layer 2 — SDF Schlick Fresnel curved bevel glaze */
+/* Layer 2 — Sharp directional Fresnel curved-bevel reflection */
 .civic-liquid-fresnel {
   position: absolute;
   inset: 0;
@@ -88,14 +69,14 @@
   pointer-events: none;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  opacity: 0.52;
+  opacity: 0.75;
 }
 
 .dark .civic-liquid-fresnel {
-  opacity: 0.36;
+  opacity: 0.58;
 }
 
-/* Layer 3 — Directional 1px specular rim via mask-composite */
+/* Layer 3 — Thin directional 1px specular glass edge (top highlight + lower caustic) */
 .civic-liquid-rim {
   position: absolute;
   inset: 0;
@@ -104,11 +85,11 @@
   padding: 1px;
   pointer-events: none;
   background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(15, 23, 42, 0.13) 34%,
-    rgba(15, 23, 42, 0.1) 68%,
-    rgba(255, 255, 255, 0.78) 100%
+    168deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(15, 23, 42, 0.16) 36%,
+    rgba(15, 23, 42, 0.14) 68%,
+    rgba(255, 255, 255, 0.85) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -122,15 +103,15 @@
 
 .dark .civic-liquid-rim {
   background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.09) 38%,
-    rgba(255, 255, 255, 0.06) 68%,
-    rgba(255, 255, 255, 0.22) 100%
+    168deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.1) 36%,
+    rgba(255, 255, 255, 0.08) 68%,
+    rgba(255, 255, 255, 0.28) 100%
   );
 }
 
-/* Layer 4 — Pointer-responsive caustic reflection (fine pointer only) */
+/* Layer 4 — Pointer-responsive specular glint (fine pointer only) */
 .civic-liquid-sheen {
   position: absolute;
   inset: 0;
@@ -139,22 +120,41 @@
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
   background: radial-gradient(
-    220px circle at var(--lg-x, 50%) var(--lg-y, 0%),
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.14) 42%,
-    transparent 72%
+    180px circle at var(--lg-x, 50%) var(--lg-y, 0%),
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 44%,
+    transparent 70%
   );
 }
 
 .dark .civic-liquid-sheen {
   background: radial-gradient(
-    220px circle at var(--lg-x, 50%) var(--lg-y, 0%),
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.04) 42%,
-    transparent 72%
+    180px circle at var(--lg-x, 50%) var(--lg-y, 0%),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 44%,
+    transparent 70%
   );
+}
+
+/* Crisp foreground legibility over clear refracted backgrounds (no glow) */
+.civic-liquid-capsule nav a,
+.civic-liquid-capsule > a {
+  text-shadow: 0 0.5px 1px rgba(255, 255, 255, 0.6);
+}
+
+.dark .civic-liquid-capsule nav a,
+.dark .civic-liquid-capsule > a {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.dark .civic-liquid-capsule nav a:not([aria-current="page"]) {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dark .civic-liquid-capsule nav a:not([aria-current="page"]):hover {
+  color: rgba(255, 255, 255, 0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {
