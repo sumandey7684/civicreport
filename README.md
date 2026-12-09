@@ -41,56 +41,60 @@ Civic Pulse is a personal web application that explores clean and green initiati
 2. Install dependencies:
 
    ```bash
-   npm install
+   pnpm --dir frontend install
+   pnpm --dir backend install
    ```
 
-   Or with Bun:
+3. Configure environment variables:
 
-   ```bash
-   bun install
-   ```
-
-3. Configure environment variables. Create a `.env` file in the project root:
+   - Frontend: create `frontend/.env` (see `frontend/.env.example`):
 
    ```env
+   VITE_API_URL=http://localhost:4000
    VITE_SUPABASE_URL=your_supabase_url
    VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
    ```
 
-   Do not commit `.env`. See `.env.example` for the full list of required variables.
+   - Backend: create `backend/.env` (see `backend/.env.example`) and place `backend/key.json` locally if using Google Cloud Vision.
 
-4. Start the development server:
+   Do not commit `.env` or `key.json`.
 
-   ```bash
-   npm run dev
-   ```
-
-   Or with Bun:
+4. Start the development servers from the repository root:
 
    ```bash
-   bun run dev
+   pnpm run dev           # Frontend (Vite, port 8080)
+   pnpm run server:start  # Backend (Node, port 4000)
    ```
 
-5. Open `http://localhost:5173` in your browser.
+5. Open `http://localhost:8080` in your browser.
 
 ## Project Structure
 
 ```
 civic-report/
-├── public/              Static assets
-├── src/
-│   ├── components/      Reusable UI components
-│   ├── hooks/           Custom React hooks
-│   ├── integrations/    External service integrations
-│   ├── lib/             Utilities and helpers
-│   ├── pages/           Application pages
-│   ├── App.tsx          Root application component
-│   └── main.tsx         Application entry point
-├── supabase/            Supabase configuration and migrations
-├── components.json      shadcn/ui configuration
-├── tailwind.config.ts   Tailwind CSS configuration
-├── vite.config.ts       Vite configuration
-└── package.json         Dependencies and scripts
+├── frontend/
+│   ├── public/              Static assets & translations
+│   ├── src/
+│   │   ├── components/      Reusable UI components
+│   │   ├── hooks/           Custom React hooks
+│   │   ├── integrations/    External service integrations
+│   │   ├── lib/             Utilities and helpers
+│   │   ├── pages/           Application pages
+│   │   ├── App.tsx          Root application component
+│   │   └── main.tsx         Application entry point
+│   ├── components.json      shadcn/ui configuration
+│   ├── tailwind.config.ts   Tailwind CSS configuration
+│   ├── vite.config.ts       Vite configuration
+│   └── package.json         Frontend dependencies and scripts
+├── backend/
+│   ├── auth-server.js       Active API entry point
+│   ├── db.js                Database connection
+│   ├── run-schema.js        Schema runner
+│   ├── sql/                 PostgreSQL schema files
+│   ├── supabase/            Supabase configuration and migrations
+│   ├── scripts/             Standalone backend scripts
+│   └── package.json         Backend dependencies and scripts
+└── package.json             Root orchestration scripts
 ```
 
 ## Contributing

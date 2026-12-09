@@ -17,7 +17,7 @@ const pool = new pg.Pool({
 
 async function runSchema() {
   try {
-    const sql = readFileSync(join(__dirname, "..", "neon_schema.sql"), "utf8");
+    const sql = readFileSync(join(__dirname, "sql", "neon_schema.sql"), "utf8");
     await pool.query(sql);
     console.log("✅ Schema created successfully!");
     

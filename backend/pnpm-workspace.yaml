@@ -1,0 +1,7 @@
+# Backend pnpm 12+ config.
+# Explicitly allow only the packages whose lifecycle scripts this backend needs.
+# Keeps blockExoticSubdeps / ignored-builds security enabled for everything else.
+allowBuilds:
+  '@google/genai': true
+  protobufjs: true
+  sharp: true

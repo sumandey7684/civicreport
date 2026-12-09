@@ -8,30 +8,30 @@ Civic Pulse is a web application for SIH 2025 promoting clean and green technolo
 
 ## Development Commands
 
-### Frontend Development
-- `npm run dev` or `bun run dev` - Start Vite development server (port 5173)
-- `npm run build` or `bun build` - Build for production
-- `npm run preview` - Preview production build locally
-- `npm run lint` - Run ESLint
+### Frontend Development (root or `/frontend` directory)
+- `pnpm run dev` - Start Vite development server (port 8080)
+- `pnpm run build` - Build for production
+- `pnpm run preview` - Preview production build locally
+- `pnpm run lint` - Run ESLint
 
-### Backend Development (in `/server` directory)
-- `npm run dev` - Start server with nodemon (port 5000)
-- `npm start` - Start production server
+### Backend Development (root or `/backend` directory)
+- `pnpm run server:start` or `pnpm --dir backend dev` - Start active backend server (`backend/auth-server.js`, port 4000)
+- `pnpm run db:setup` - Run PostgreSQL schema (`backend/sql/neon_schema.sql`)
 
 ### Environment Setup
 The application requires environment variables:
-- Frontend: Create `.env` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
-- Backend: Create `server/.env` with database and API credentials
-- Backend also requires `server/key.json` for Google Cloud Vision API
+- Frontend: Create `frontend/.env` with `VITE_API_URL` (and optional `VITE_SUPABASE_*`, `VITE_GOOGLE_MAPS_API_KEY`)
+- Backend: Create `backend/.env` with database and API credentials
+- Backend also requires `backend/key.json` for Google Cloud Vision API
 
 ## Architecture
 
 ### Frontend Structure
 The React application follows a standard component-based architecture:
 
-- **Router Configuration**: Uses React Router for SPA routing with routes defined in `App.tsx`
-- **Page Components**: Located in `src/pages/` - each major route has its own page component
-- **Reusable Components**: Organized in `src/components/` with subdirectories:
+- **Router Configuration**: Uses React Router for SPA routing with routes defined in `frontend/src/App.tsx`
+- **Page Components**: Located in `frontend/src/pages/` - each major route has its own page component
+- **Reusable Components**: Organized in `frontend/src/components/` with subdirectories:
   - `Home/` - Landing page sections (Hero, Features, Stats, CTA, Chatbot)
   - `Layout/` - Header and Footer components
   - `Notifications/` - Notification system components
@@ -41,16 +41,12 @@ The React application follows a standard component-based architecture:
 - **Styling**: Tailwind CSS with custom design system including dark mode support
 
 ### Backend Structure
-Express.js server with modular route organization:
+Express.js server with modular route organization in `backend/`:
 
-- **Main Server**: `server/index.js` handles CORS, JSON parsing, and route mounting
-- **Google Cloud Vision**: Image analysis endpoint at `/vision` for OCR and label detection  
-- **Modular APIs**: Separate files for notifications (`notifications.js`) and contact (`contact.js`)
-- **Database**: MongoDB via Mongoose ODM
-- **External Services**: Twilio for SMS, Nodemailer for email
-
-### Key Integrations
-- **Supabase**: Primary database and authentication (config in `supabase/config.toml`)
+- **Active Auth/Issues Server**: `backend/auth-server.js` (port 4000) with PostgreSQL (`backend/db.js`) and schema in `backend/sql/neon_schema.sql`
+- **Legacy Server**: `backend/index.js` handles CORS, JSON parsing, and route mounting for notifications (`backend/notifications.js`) and contact (`backend/contact.js`)
+- **Google Cloud Vision**: Image analysis via `backend/key.json`
+- **Supabase Config**: `backend/supabase/config.toml`
 - **Google Cloud Vision**: Image processing and OCR capabilities
 - **Google Maps**: Map exploration functionality with `@react-google-maps/api`
 - **Leaflet**: Alternative mapping solution with `react-leaflet`

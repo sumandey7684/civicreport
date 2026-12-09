@@ -1,0 +1,16 @@
+{
+  "name": "civic-report-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm --dir frontend dev",
+    "build": "pnpm --dir frontend build",
+    "preview": "pnpm --dir frontend preview",
+    "lint": "pnpm --dir frontend lint",
+    "frontend:install": "pnpm --dir frontend install",
+    "start": "pnpm --dir backend start",
+    "server:install": "pnpm --dir backend install",
+    "server:start": "pnpm --dir backend start",
+    "db:setup": "node backend/run-schema.js"
+  }
+}
