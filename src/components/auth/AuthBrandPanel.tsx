@@ -53,7 +53,7 @@ export function AuthBrandPanel({ className }: AuthBrandPanelProps) {
       <div className="relative z-10 mt-10 max-w-md lg:mt-14">
         <h2 className="type-display text-foreground">
           <span className="block">Your city,</span>
-          <span className="type-editorial italic block text-primary">
+          <span className="type-editorial italic block">
             your record.
           </span>
         </h2>
