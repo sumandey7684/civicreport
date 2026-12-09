@@ -150,7 +150,7 @@ export const Footer = () => {
       <div className="border-t border-border">
         <div className="container mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p className="text-xs text-muted-foreground">
-            © 2025 CivicReport. Built for Academic PPD lab.
+            © 2026 CivicReport | Digital Civic Grievance Reporting Platform.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
             <a
